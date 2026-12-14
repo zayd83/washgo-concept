@@ -6,214 +6,234 @@
 <title>Wash & Go | Handwas en detailing aan de Aelbrechtskade, Rotterdam</title>
 <meta name="description" content="Handwas en auto detailing in Rotterdam-West. Rij gewoon binnen of boek een vaste tijd. Quick service vanaf €50, elke dag open.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1c1d1f">
+<meta name="theme-color" content="#111214">
 <link rel="icon" href="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/6fff9e79-7f6b-4384-64ff-f1de1f481f00/publicContain">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
+  --night:#111214;
   --asphalt:#1c1d1f;
-  --asphalt2:#26282b;
   --foam:#f2f4f3;
   --concrete:#dfe3e2;
-  --chrome:#6d747a;
+  --mute:#596066;
   --red:#d7191f;
   --red-dark:#a90f14;
-  --ink:#1c1d1f;
+  --ink:#16171a;
   --sign:"Big Shoulders Display", Impact, sans-serif;
   --body:"Instrument Sans", system-ui, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
 body{background:var(--foam);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
 img,iframe{display:block;max-width:100%}
 a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 ::selection{background:var(--red);color:#fff}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid transparent;transition:background .15s, transform .1s}
-.btn:active{transform:translateY(1px)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid transparent;transition:background .15s, transform .12s}
+.btn:active{transform:scale(.98)}
 .btn-red{background:var(--red);color:#fff}
 .btn-red:hover{background:var(--red-dark)}
-.btn-line{border-color:currentColor;background:transparent}
-.btn-line:hover{background:rgba(127,127,127,.12)}
-.wa-ico{width:20px;height:20px;flex:none}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-line{border-color:currentColor}
+.btn-line:hover{background:rgba(127,127,127,.15)}
+
+/* TikTok as silent footage */
+.clip{position:absolute;inset:0;overflow:hidden;background:#000}
+.clip iframe{position:absolute;top:50%;left:50%;width:max(100%, calc(var(--h,100vh) * .5625));aspect-ratio:9/16;height:auto;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.clip:after{content:"";position:absolute;inset:0}
 
 /* concept strip */
-.concept{background:#fff;font-size:13.5px;text-align:center;padding:9px 16px;border-bottom:1px solid var(--concrete)}
+.concept{position:relative;z-index:70;background:#fff;font-size:13.5px;text-align:center;padding:9px 16px}
+.concept a{font-weight:700;color:var(--red)}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(242,244,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--concrete)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 26px/1 var(--sign);letter-spacing:.01em}
-.brand img{width:44px;height:44px;object-fit:contain;filter:invert(1) brightness(.2)}
-.nav ul{display:none;list-style:none;gap:28px;font-weight:500;font-size:15px}
-.nav ul a{text-decoration:none}
-.nav ul a:hover{color:var(--red)}
-.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.nav{position:fixed;left:0;right:0;top:38px;z-index:60;transition:top .25s, background .25s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 26px/1 var(--sign);color:#fff;letter-spacing:.02em}
+.brand img{width:42px;height:42px;object-fit:contain}
+.nav ul{display:none;list-style:none;gap:30px;font-weight:600;font-size:15px;color:#fff}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.nav.solid{top:0;background:rgba(17,18,20,.94);backdrop-filter:blur(10px)}
 
-/* HERO: garage */
-.hero{position:relative;background:var(--asphalt);color:#fff;overflow:hidden;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;
-  background:
-   radial-gradient(120% 70% at 70% 0%, rgba(255,255,255,.10), transparent 60%),
-   repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 120px);}
-.door-lip{height:26px;background:
-   linear-gradient(#f4f6f5,#d9dedd);border-bottom:6px solid var(--red);box-shadow:0 6px 18px rgba(0,0,0,.45);position:relative;z-index:2}
-.hero-in{display:grid;gap:40px;padding:48px 0 0}
-.status{display:flex;align-items:center;gap:10px;font-size:15px;color:#c9ced1}
-.lamp{width:10px;height:10px;border-radius:50%;background:#3ddc6f;flex:none}
-.lamp.off{background:#7b8186}
-.hero h1{font:900 clamp(64px,13vw,168px)/.86 var(--sign);text-transform:uppercase;letter-spacing:-.01em;margin:22px 0 22px}
+/* HERO */
+.hero{position:relative;height:100svh;min-height:620px;color:#fff;--h:max(100svh,620px);overflow:hidden;touch-action:pan-y}
+.hero .clip:after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.78) 100%)}
+#foam,#wiper{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding-bottom:34px;pointer-events:none}
+.hero-txt .wrap{display:grid;gap:22px;align-items:end}
+.hero-txt a,.hero-txt button{pointer-events:auto}
+.hero h1{font:900 clamp(66px,14vw,200px)/.84 var(--sign);text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 4px 40px rgba(0,0,0,.35)}
 .hero h1 span{display:block}
-.hero p.intro{max-width:30ch;font-size:19px;color:#dfe3e5}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .btn-line{color:#fff}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:34px 0 40px;font-size:15px;color:#c9ced1}
-.facts strong{color:#fff;font-weight:600}
+.hero-side{display:grid;gap:16px;max-width:380px}
+.status{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.lamp{width:10px;height:10px;border-radius:50%;background:#3ddc6f;box-shadow:0 0 12px #3ddc6f;flex:none}
+.lamp.off{background:#8a9095;box-shadow:none}
+.hero-side p{color:#e7eaec;font-size:17px}
+.hero-side .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero-side .btn-line{color:#fff}
+.wipe-hint{position:absolute;z-index:3;top:120px;right:24px;font:600 26px/1 Caveat,cursive;color:#fff;transform:rotate(-4deg);opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.wipe-hint.on{opacity:1}
 
-.bay{position:relative;align-self:end;justify-self:center;width:min(340px,100%);}
-.bay .frame{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.bay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.bay .cap{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9ced1;padding:12px 2px 26px}
-.bay .cap strong{color:#fff}
-
-/* the roller door that opens on load */
-.door{position:absolute;inset:26px 0 0 0;z-index:5;pointer-events:none;
-  background:repeating-linear-gradient(180deg,#eef1f0 0 30px,#cfd5d4 30px 32px,#f7f9f8 32px 34px);
-  transform-origin:top;animation:roll 1.25s cubic-bezier(.7,0,.2,1) .35s forwards}
-.door:after{content:"";position:absolute;left:0;right:0;bottom:22%;height:46px;background:var(--red)}
-.door b{position:absolute;left:50%;bottom:calc(22% + 7px);transform:translateX(-50%);font:900 30px/1 var(--sign);color:#fff;letter-spacing:.04em;z-index:1;white-space:nowrap}
-@keyframes roll{to{transform:translateY(-101%)}}
-.no-intro .door{display:none}
-
-/* band */
-.band{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;border-top:2px solid var(--red-dark);border-bottom:2px solid var(--red-dark)}
-.band .track{display:inline-flex;gap:48px;padding:14px 0;font:800 24px/1 var(--sign);letter-spacing:.02em;animation:slide 38s linear infinite}
-.band .track span:after{content:"";display:inline-block;width:8px;height:8px;background:#fff;border-radius:50%;margin-left:48px;vertical-align:middle}
-@keyframes slide{to{transform:translateX(-50%)}}
+/* facts strip */
+.facts{background:var(--night);color:#fff;border-bottom:1px solid #26282b}
+.facts .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+.fact{padding:22px 0;border-right:1px solid #26282b;padding-left:18px}
+.fact:nth-child(2n){border-right:0}
+.fact b{display:block;font:900 34px/1 var(--sign)}
+.fact span{font-size:14px;color:#a8aeb2}
 
 section{scroll-margin-top:70px}
-.sec{padding:96px 0}
-.sec-head{max-width:720px;margin-bottom:40px}
-.sec-head h2{font:900 clamp(42px,6.4vw,80px)/.92 var(--sign);text-transform:uppercase}
-.sec-head p{margin-top:16px;color:#4a5055;max-width:56ch}
+.h2{font:900 clamp(46px,7.4vw,104px)/.88 var(--sign);text-transform:uppercase}
+.lead{font-size:18px;color:#3d4246;max-width:52ch;margin-top:18px}
 
-/* PRICE BOARD */
-.board{background:#232527;color:#f5f5f2;border-radius:8px;padding:28px 22px;
-  background-image:repeating-linear-gradient(180deg, transparent 0 21px, rgba(0,0,0,.35) 21px 23px, rgba(255,255,255,.04) 23px 24px);
-  box-shadow:inset 0 0 0 10px #18191b, 0 24px 50px rgba(28,29,31,.25)}
-.board-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:2px solid rgba(255,255,255,.18);padding-bottom:14px;margin-bottom:6px;font:800 22px/1 var(--sign);letter-spacing:.06em;text-transform:uppercase}
-.board-top small{font:500 14px/1.3 var(--body);letter-spacing:0;text-transform:none;color:#b7bcbf}
-.row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:16px 0;border-bottom:1px dashed rgba(255,255,255,.16);align-items:center}
-.row:last-child{border-bottom:0}
-.row .name{font:800 30px/1 var(--sign);text-transform:uppercase;letter-spacing:.03em}
-.row .what{grid-column:1/-1;font-size:14.5px;color:#b7bcbf;max-width:60ch}
-.row .price{font:800 30px/1 var(--sign);text-align:right;white-space:nowrap}
-.row .price small{font:600 13px var(--body);color:#b7bcbf;margin-right:6px}
-.row .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chip{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:6px;padding:9px 12px;font-size:14px;font-weight:600}
-.chip:hover{background:#fff;color:var(--ink)}
-.board-note{margin-top:18px;font-size:14px;color:#4a5055}
+/* FOR YOU WALL */
+.fy{background:var(--night);color:#fff;padding:110px 0 120px;overflow:hidden}
+.fy-top{display:grid;gap:20px;align-items:end;margin-bottom:56px}
+.count{font:900 clamp(72px,15vw,210px)/.8 var(--sign);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.fy-top p{color:#a8aeb2;max-width:44ch;font-size:18px}
+.wall{display:flex;gap:18px;justify-content:center;perspective:1400px;padding:0 20px}
+.phone{position:relative;flex:none;width:min(240px,58vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.08);transform:translateY(var(--ty,0)) rotateY(var(--ry,0deg));transition:transform .2s linear}
+.phone .clip{--h:auto}
+.phone .clip iframe{width:100%}
+.phone figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));display:flex;justify-content:space-between;align-items:end;font-size:13px}
+.phone figcaption b{font:900 26px/1 var(--sign)}
+.wall-row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 20px 20px}
+.wall-row::-webkit-scrollbar{display:none}
+.wall-row .phone{scroll-snap-align:center}
+.fy-foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:46px;padding-top:26px;border-top:1px solid #2a2c30}
+.fy-foot p{color:#a8aeb2}
+.fy .btn-line{color:#fff}
+
+/* PRICES */
+.prices{padding:110px 0;background:var(--foam)}
+.switch{display:inline-flex;background:#fff;border-radius:999px;padding:5px;margin:34px 0 30px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.switch button{padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute)}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tiers{display:grid;gap:14px}
+.tier{position:relative;background:#fff;border-radius:18px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;transition:border-color .15s, transform .15s}
+.tier:hover{border-color:var(--ink)}
+.tier h3{font:900 34px/1 var(--sign);text-transform:uppercase}
+.tier .dur{font-size:14px;color:var(--mute)}
+.tier .pr{font:900 54px/1 var(--sign);margin:14px 0 6px;display:flex;align-items:baseline;gap:6px}
+.tier .pr small{font:600 14px var(--body);color:var(--mute)}
+.tier ul{list-style:none;font-size:15px;color:#3d4246;display:grid;gap:6px;margin:8px 0 18px}
+.tier li{padding-left:20px;position:relative}
+.tier li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;border:2px solid var(--red)}
+.tier .btn{margin-top:auto}
+.tier.dark{background:var(--asphalt);color:#fff}
+.tier.dark .dur,.tier.dark .pr small{color:#a8aeb2}
+.tier.dark ul{color:#d5d9db}
+.veh-pick{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.veh-pick button{border:1.5px solid var(--concrete);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600}
+.veh-pick button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stamp-note{display:inline-block;transform:rotate(-3deg);border:2px solid var(--red);color:var(--red);border-radius:8px;padding:6px 10px;font:800 15px/1.1 var(--sign);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px}
+.pas-intro{max-width:60ch;color:#3d4246;margin-bottom:18px}
+[hidden]{display:none!important}
 
 /* BOOKING */
-.booking{background:var(--concrete)}
-.book{display:grid;gap:28px;align-items:start}
+.booking{background:var(--night);color:#fff;padding:110px 0}
+.booking .lead{color:#a8aeb2}
+.book{display:grid;gap:26px;margin-top:46px;align-items:start}
 .book>*{min-width:0}
-html,body{overflow-x:clip}
-.steps{background:#fff;border-radius:10px;padding:8px 22px 22px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.step{border-bottom:1px solid var(--concrete);padding:20px 0}
-.step:last-of-type{border-bottom:0}
-.step h3{display:flex;align-items:center;gap:12px;font:800 26px/1 var(--sign);text-transform:uppercase;letter-spacing:.02em;margin-bottom:14px}
-.step h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:800 17px/1 var(--sign)}
-.step.done h3 i{background:var(--red)}
-.opts{display:grid;gap:8px}
-.opts.three{grid-template-columns:repeat(3,1fr)}
-.opt{position:relative;text-align:left;border:2px solid var(--concrete);background:#fff;border-radius:8px;padding:12px 14px;transition:border-color .12s}
-.opt:hover{border-color:#aeb5b6}
-.opt[aria-pressed="true"]{border-color:var(--ink);background:#f7f8f8}
-.opt em{font-style:normal}
-.opt strong{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
-.opt span{font-size:14px;color:#596066}
-.opt .p{font:800 20px/1 var(--sign);white-space:nowrap}
-.opt span{display:block;margin-top:2px}
-.opt:disabled{opacity:.4;cursor:not-allowed}
-.veh svg{width:44px;height:22px;margin-bottom:6px}
-.check{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border:2px dashed var(--concrete);border-radius:8px;font-size:15px}
+.panel{background:#1b1c1f;border-radius:22px;padding:26px 22px;border:1px solid #2a2c30}
+.step{padding:22px 0;border-bottom:1px solid #2a2c30}
+.step:first-child{padding-top:0}
+.step:last-child{border-bottom:0;padding-bottom:0}
+.step h3{display:flex;align-items:center;gap:12px;font:800 24px/1 var(--sign);text-transform:uppercase;letter-spacing:.03em;margin-bottom:16px}
+.step h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #4a4d52;font:800 16px/1 var(--sign)}
+.step.done h3 i{background:var(--red);border-color:var(--red)}
+.car-stage{position:relative;height:150px;margin-bottom:12px}
+.car-stage svg{width:100%;height:100%}
+.car-stage path.body{fill:#2b2d31;stroke:#d5d9db;stroke-width:2.2;transition:d .5s cubic-bezier(.6,0,.2,1)}
+.car-stage .wheel{fill:#111214;stroke:#d5d9db;stroke-width:2.2;transition:cx .5s cubic-bezier(.6,0,.2,1)}
+.car-stage .glint{fill:url(#glint);opacity:0}
+.car-stage.shine .glint{animation:glint 1.1s ease-out}
+@keyframes glint{0%{opacity:1;transform:translateX(-60%)}100%{opacity:1;transform:translateX(160%)}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#111214;border-radius:14px;padding:5px}
+.seg button{padding:12px 6px;border-radius:10px;font-weight:600;font-size:15px;color:#a8aeb2}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.pk{display:grid;gap:8px}
+.pk button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;border:1.5px solid #34363b;border-radius:14px;padding:14px 16px;transition:border-color .12s, background .12s}
+.pk button:hover{border-color:#6b7076}
+.pk button[aria-pressed="true"]{border-color:#fff;background:#25272b}
+.pk strong{font-weight:600}
+.pk em{font-style:normal;font:800 22px/1 var(--sign);text-align:right}
+.pk span{grid-column:1/-1;font-size:14px;color:#a8aeb2}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px 16px;border:1.5px dashed #4a4d52;border-radius:14px;font-size:15px}
 .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red)}
-.hint{font-size:14px;color:#596066;margin-top:10px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.day{flex:none;width:66px;scroll-snap-align:start;border:2px solid var(--concrete);background:#fff;border-radius:8px;padding:8px 4px;text-align:center}
-.day small{display:block;font-size:12px;color:#596066;text-transform:lowercase}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#3a3d42 transparent}
+.day{flex:none;width:64px;scroll-snap-align:start;border:1.5px solid #34363b;border-radius:14px;padding:9px 4px;text-align:center}
+.day small{display:block;font-size:12px;color:#a8aeb2}
 .day b{display:block;font:800 26px/1.05 var(--sign)}
-.day[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-.day[aria-pressed="true"] small{color:#c9ced1}
-.day:disabled{opacity:.35;cursor:not-allowed}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:14px}
-.time{border:2px solid var(--concrete);background:#fff;border-radius:8px;padding:10px 0;font-weight:600}
-.time[aria-pressed="true"]{border-color:var(--red);background:var(--red);color:#fff}
+.day[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.day[aria-pressed="true"] small{color:var(--mute)}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:14px}
+.time{border:1.5px solid #34363b;border-radius:12px;padding:11px 0;font-weight:600}
+.time[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.hint{font-size:14px;color:#a8aeb2;margin-top:12px}
 .fields{display:grid;gap:12px}
-.fields label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.fields input,.fields textarea{font:inherit;font-size:16px;border:2px solid var(--concrete);border-radius:8px;padding:12px 14px;background:#fff}
-.fields input:focus,.fields textarea:focus{border-color:var(--ink);outline:none}
-.err{color:var(--red-dark);font-size:14px;font-weight:600;margin-top:10px;min-height:1em}
+.fields label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d5d9db}
+.fields input{font:inherit;font-size:16px;border:1.5px solid #34363b;border-radius:12px;padding:13px 14px;background:#111214;color:#fff}
+.fields input:focus{border-color:#fff;outline:none}
+.err{color:#ff6b6f;font-size:14px;font-weight:600;margin-top:10px;min-height:1em}
 
-/* the wash ticket */
-.ticket{position:sticky;top:90px;background:#fffdf7;color:var(--ink);border-radius:4px;padding:26px 24px 22px;box-shadow:0 18px 40px rgba(28,29,31,.18);font-size:15px;
-  -webkit-mask:radial-gradient(circle 9px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 9px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
-.ticket:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,transparent 14px 22px);border-radius:4px 4px 0 0}
-.ticket h4{font:900 34px/1 var(--sign);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
-.ticket h4 small{font:600 13px var(--body);color:#596066}
+/* receipt */
+.ticket{position:sticky;top:84px;background:#fffdf7;color:var(--ink);border-radius:6px;padding:28px 24px 22px;box-shadow:0 30px 60px rgba(0,0,0,.5);font-size:15px;
+  -webkit-mask:radial-gradient(circle 10px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 10px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat}
+.ticket h4{font:900 36px/1 var(--sign);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.ticket h4 small{font:600 13px var(--body);color:var(--mute)}
 .ticket dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:18px 0;padding:16px 0;border-top:2px dashed #cfd3d3;border-bottom:2px dashed #cfd3d3}
-.ticket dt{color:#596066}
+.ticket dt{color:var(--mute)}
 .ticket dd{text-align:right;font-weight:600}
 .ticket dd.empty{color:#a3a9ab;font-weight:400}
-.total{display:flex;justify-content:space-between;align-items:baseline;font:900 40px/1 var(--sign)}
-.total small{font:500 14px var(--body);color:#596066}
-.ticket .pay{font-size:13.5px;color:#596066;margin-top:8px}
+.total{display:flex;justify-content:space-between;align-items:center}
+.total small{font-size:14px;color:var(--mute)}
+.odo{display:inline-flex;align-items:center;background:var(--night);color:#fff;border-radius:8px;padding:6px 10px;font:900 40px/1 var(--sign)}
+.odo .d{display:inline-block;height:1em;overflow:hidden;width:.56em;text-align:center}
+.odo .d i{display:block;font-style:normal;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.odo .d i b{display:block;height:1em;font-weight:900}
+.odo .eur{margin-right:4px;color:#ff4d52}
+.ticket .pay{font-size:13.5px;color:var(--mute);margin-top:10px}
 .ticket .btn{width:100%;margin-top:18px}
-.ticket .btn[aria-disabled="true"]{background:#c9cecf;color:#fff;pointer-events:none}
-.stamp{display:none;position:absolute;right:18px;top:62px;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);padding:6px 10px;border-radius:6px;font:900 22px/1 var(--sign);text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+.ticket .btn[aria-disabled="true"]{background:#c9cecf;pointer-events:none}
+.stamp{display:none;position:absolute;right:16px;top:64px;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);padding:6px 10px;border-radius:6px;font:900 22px/1 var(--sign);text-transform:uppercase;letter-spacing:.04em}
 .ticket.ok .stamp{display:block;animation:stamp .25s ease-out}
-@keyframes stamp{from{transform:rotate(-12deg) scale(1.6);opacity:0}}
-.walkin{margin-top:18px;font-size:15px;color:#3d4246}
-.walkin a{font-weight:700}
+@keyframes stamp{from{transform:rotate(-12deg) scale(1.7);opacity:0}}
+.walkin{margin-top:16px;font-size:14.5px;color:#3d4246}
 
-/* TIKTOK */
-.tt{background:var(--asphalt);color:#fff}
-.tt .sec-head p{color:#b7bcbf}
-.reel{scrollbar-width:thin;scrollbar-color:#55595d transparent;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-right:-20px;padding-right:20px}
-.reel figure{flex:none;width:min(280px,72vw);scroll-snap-align:start}
-.reel .frame{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#0f1011;position:relative}
-.reel .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.reel figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-size:14px;color:#b7bcbf}
-.reel figcaption strong{font:800 24px/1 var(--sign);color:#fff}
-.tt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding-top:24px;border-top:1px solid #3a3d40}
-.tt-foot p{color:#b7bcbf;max-width:52ch}
-.tt .btn-line{color:#fff}
+/* REVIEWS */
+.revs{padding:110px 0 100px;background:var(--foam);overflow:hidden}
+.score{display:flex;align-items:center;gap:18px;margin-top:22px}
+.score b{font:900 96px/.8 var(--sign)}
+.score span{color:var(--mute);font-size:15px}
+.stars{color:#f5b301;letter-spacing:3px;font-size:18px}
+.marquee{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite;margin-top:46px}
+.marquee.rev{animation-direction:reverse;margin-top:16px}
+.marquee:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{width:360px;flex:none;background:#fff;border-radius:18px;padding:22px 22px 18px}
+.rv p{font-size:16.5px;margin:8px 0 12px}
+.rv small{color:var(--mute)}
+.photos{display:grid;gap:14px;margin-top:70px}
+.photos figure{border-radius:18px;overflow:hidden;background:var(--concrete);aspect-ratio:4/5}
+.photos img{width:100%;height:100%;object-fit:cover}
+.note{font:600 30px/1.1 Caveat,cursive;color:var(--red-dark);display:inline-block;transform:rotate(-3deg)}
 
-/* WORK + REVIEWS */
-.work{display:grid;gap:14px}
-.work .ph{border-radius:8px;overflow:hidden;background:var(--concrete)}
-.work .ph img{width:100%;height:100%;object-fit:cover}
-.note{font:600 30px/1.1 Caveat,cursive;color:var(--red-dark);transform:rotate(-3deg);display:inline-block;margin:10px 0 4px}
-.quotes{display:grid;gap:26px;margin-top:8px}
-blockquote{font-size:19px;line-height:1.45;max-width:48ch}
-blockquote cite{display:block;font-style:normal;font-size:14px;color:#596066;margin-top:8px}
-.big-q{font:800 clamp(30px,3.6vw,44px)/1.04 var(--sign);text-transform:uppercase;max-width:22ch}
-.g{display:inline-flex;align-items:center;gap:8px;font-weight:600;margin-top:16px}
-.g b{font:900 40px/1 var(--sign)}
-
-/* VISIT */
-.visit{background:#fff;border-top:1px solid var(--concrete)}
-.visit-in{display:grid;gap:34px}
-.addr{font:900 clamp(44px,6vw,76px)/.92 var(--sign);text-transform:uppercase}
+/* VISIT + FINAL */
+.visit{background:#fff;padding:100px 0}
+.visit-in{display:grid;gap:40px}
+.addr{font:900 clamp(48px,7vw,96px)/.88 var(--sign);text-transform:uppercase}
 .hours{width:100%;border-collapse:collapse;font-size:16px}
-.hours td{padding:11px 0;border-bottom:1px solid var(--concrete)}
+.hours td{padding:12px 0;border-bottom:1px solid var(--concrete)}
 .hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .hours tr.today td{font-weight:700}
 .hours tr.today td:first-child:after{content:" vandaag";color:var(--red);font-weight:600}
@@ -223,52 +243,56 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font:800 26px/1 var(--sign);color:var(--red)}
 details[open] summary:after{content:"–"}
 details p{margin-top:10px;color:#3d4246;max-width:62ch}
-
-footer{background:var(--asphalt);color:#b7bcbf;padding:40px 0 120px;font-size:14px}
+.final{position:relative;height:88svh;min-height:520px;color:#fff;--h:max(88svh,520px);display:flex;align-items:center;justify-content:center;text-align:center}
+.final .clip:after{background:rgba(0,0,0,.55)}
+.final .in{position:relative;z-index:2;padding:0 20px}
+.final h2{font:900 clamp(70px,15vw,220px)/.82 var(--sign);text-transform:uppercase}
+.final p{margin:20px auto 28px;max-width:40ch;font-size:18px;color:#e7eaec}
+footer{background:var(--night);color:#a8aeb2;padding:42px 0 120px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-footer strong{color:#fff;font:900 26px/1 var(--sign);display:block;margin-bottom:6px}
+footer strong{color:#fff;font:900 28px/1 var(--sign);display:block;margin-bottom:6px}
 footer a{color:#fff}
-
-.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.dock .btn{box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.dock .btn-line{background:#fff;color:var(--ink);border-color:#fff}
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:65;display:grid;grid-template-columns:1fr 1.3fr;gap:8px;transform:translateY(140%);transition:transform .3s}
+.dock.on{transform:none}
+.dock .btn{box-shadow:0 12px 30px rgba(0,0,0,.4)}
 
 @media (min-width:760px){
-  .opts.two{grid-template-columns:1fr 1fr}
-  .row{grid-template-columns:1fr auto auto;}
-  .row .act{grid-column:auto;margin-top:0;justify-content:flex-end}
-  .row .what{grid-column:1/2}
-  .work{grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto}
-  .work .ph.a{grid-row:1/3;aspect-ratio:3/4}
-  .work .ph.b,.work .ph.c{aspect-ratio:4/3}
-  .board{padding:34px 36px}
+  .facts .wrap{grid-template-columns:repeat(4,1fr)}
+  .fact:nth-child(2n){border-right:1px solid #26282b}
+  .fact:last-child{border-right:0}
+  .tiers{grid-template-columns:repeat(3,1fr)}
+  .tiers.two{grid-template-columns:repeat(2,1fr);max-width:860px}
+  .photos{grid-template-columns:1.2fr 1fr 1fr}
 }
 @media (min-width:1000px){
   .nav ul{display:flex}
-  .hero-in{grid-template-columns:1.25fr .75fr;align-items:end;padding-top:64px}
-  .book{grid-template-columns:1.35fr .65fr}
-  .wq{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .hero-txt .wrap{grid-template-columns:1fr auto}
+  .fy-top{grid-template-columns:1fr auto}
+  .book{grid-template-columns:1.4fr .8fr}
+  .panel{padding:34px 34px}
   .visit-in{grid-template-columns:1.1fr .9fr}
   .dock{display:none}
-  footer{padding-bottom:40px}
+  footer{padding-bottom:42px}
+  .wall-row{display:none}
 }
+@media (max-width:999px){ .wall.desk{display:none} }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .door{display:none}
+  #foam,#wiper,.wipe-hint{display:none}
 }
 </style>
 </head>
 <body>
 
-<div class="concept"><strong>Concept van Monoline</strong> voor Wash & Go. Een demo, nog niet de echte site.</div>
+<div class="concept">Concept van Monoline voor Wash & Go. <a href="waarom.html">Waarom deze site meer klanten oplevert</a></div>
 
-<nav class="nav" aria-label="Hoofdmenu">
+<nav class="nav" id="nav" aria-label="Hoofdmenu">
   <div class="wrap">
     <a class="brand" href="#top"><img src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/6fff9e79-7f6b-4384-64ff-f1de1f481f00/publicContain" alt="">Wash & Go</a>
     <ul>
+      <li><a href="#tiktok">Op TikTok</a></li>
       <li><a href="#prijzen">Prijzen</a></li>
       <li><a href="#boeken">Boeken</a></li>
-      <li><a href="#tiktok">TikTok</a></li>
       <li><a href="#langskomen">Route en tijden</a></li>
     </ul>
     <a class="btn btn-red" href="#boeken">Boek een tijd</a>
@@ -276,110 +300,191 @@ footer a{color:#fff}
 </nav>
 
 <header class="hero" id="top">
-  <div class="door-lip" aria-hidden="true"></div>
-  <div class="door" aria-hidden="true"><b>WASH & GO</b></div>
-  <div class="wrap hero-in">
-    <div>
-      <p class="status"><span class="lamp" id="lamp"></span><span id="openTxt">Elke dag open</span></p>
+  <div class="clip" data-tt="7664579309692259586" data-now="1"></div>
+  <canvas id="foam" aria-hidden="true"></canvas>
+  <canvas id="wiper" aria-hidden="true"></canvas>
+  <span class="wipe-hint" id="hint">veeg zelf verder</span>
+  <div class="hero-txt">
+    <div class="wrap">
       <h1><span>Rij binnen.</span><span>Rij schoon</span><span>weg.</span></h1>
-      <p class="intro">Handwas en detailing aan de Aelbrechtskade. Kom gewoon langs, of boek een vaste tijd en sla de rij over.</p>
-      <div class="ctas">
-        <a class="btn btn-red" href="#boeken">Boek een tijd</a>
-        <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route naar de garage</a>
+      <div class="hero-side">
+        <p class="status"><span class="lamp" id="lamp"></span><span id="openTxt">Elke dag open</span></p>
+        <p>Handwas en detailing aan de Aelbrechtskade in Rotterdam. Kom gewoon langs, of zet je auto in de agenda en sla de rij over.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="#boeken">Boek een tijd</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route</a>
+        </div>
       </div>
-      <p class="facts"><span><strong>4,9</strong> op Google</span><span><strong>1,7 miljoen</strong> likes op TikTok</span><span><strong>Quick service</strong> vanaf €50</span></p>
-    </div>
-    <div class="bay">
-      <div class="frame"><iframe title="TikTok-video van Wash & Go" loading="lazy" src="https://www.tiktok.com/player/v1/7657540930072775958?music_info=0&description=0&rel=0" allow="fullscreen; encrypted-media"></iframe></div>
-      <div class="cap"><span>Deze ging rond</span><strong>1,5 mln views</strong></div>
     </div>
   </div>
 </header>
 
-<div class="band" aria-hidden="true"><div class="track" id="track"><span>Geen afspraak nodig</span><span>Thee terwijl je wacht</span><span>Ook SUV's en busjes</span><span>7 dagen per week open</span><span>Aelbrechtskade 12B</span><span>Geen afspraak nodig</span><span>Thee terwijl je wacht</span><span>Ook SUV's en busjes</span><span>7 dagen per week open</span><span>Aelbrechtskade 12B</span></div></div>
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>4,9</b><span>gemiddeld op Google</span></div>
+    <div class="fact"><b>Geen afspraak</b><span>rij gewoon binnen</span></div>
+    <div class="fact"><b>45 min</b><span>quick service, met thee</span></div>
+    <div class="fact"><b>7 dagen</b><span>per week open</span></div>
+  </div>
+</div>
 
 <main>
 
-<section class="sec" id="prijzen">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Het prijsbord</h2>
-      <p>Dezelfde prijzen als aan de muur in de garage. Kies wat je auto nodig heeft, dan zet je hem meteen in de agenda.</p>
+<section class="fy" id="tiktok">
+  <div class="wrap fy-top">
+    <div>
+      <div class="count" id="count" data-to="1700000">1.700.000</div>
+      <h2 class="h2" style="font-size:clamp(34px,4.6vw,64px);margin-top:12px">likes op TikTok</h2>
     </div>
-    <div class="board" role="table" aria-label="Prijzen">
-      <div class="board-top" role="row"><span role="columnheader">Wasbeurt</span><small role="columnheader">prijs vanaf, inclusief btw</small></div>
+    <p>Grote kans dat je deze auto's al voorbij zag komen op je For You. Dit is wat er bij ons binnenrijdt, zonder filter.</p>
+  </div>
 
-      <div class="row" role="row">
-        <div class="name" role="cell">Quick service</div>
-        <div class="price" role="cell">€50</div>
-        <div class="act"><button class="chip" data-pick="quick" data-veh="auto">Auto €50</button><button class="chip" data-pick="quick" data-veh="suv">SUV €70</button><button class="chip" data-pick="quick" data-veh="bus">Busje €90</button></div>
-        <div class="what" role="cell">Buitenkant wassen en drogen, stofzuigen, ramen en dashboard. Klaar in 45 tot 60 minuten.</div>
-      </div>
-      <div class="row" role="row">
-        <div class="name" role="cell">Brons</div>
-        <div class="price" role="cell">€90</div>
-        <div class="act"><button class="chip" data-pick="brons">Boek Brons</button></div>
-        <div class="what" role="cell">Alles van de quick service, plus interieurbehandeling, wax en banden zwart. 1,5 tot 2 uur.</div>
-      </div>
-      <div class="row" role="row">
-        <div class="name" role="cell">Zilver</div>
-        <div class="price" role="cell">€250</div>
-        <div class="act"><button class="chip" data-pick="zilver">Boek Zilver</button></div>
-        <div class="what" role="cell">Grondige binnen- en buitenreiniging, bekleding diep gereinigd. 2 tot 3 uur.</div>
-      </div>
-      <div class="row" role="row">
-        <div class="name" role="cell">Goud</div>
-        <div class="price" role="cell">€500</div>
-        <div class="act"><button class="chip" data-pick="goud">Boek Goud</button></div>
-        <div class="what" role="cell">Complete detailing: polijsten, waxen, ozonbehandeling en een beschermende coating. 4 tot 5 uur.</div>
-      </div>
-      <div class="row" role="row">
-        <div class="name" role="cell">Diamant</div>
-        <div class="price" role="cell"><small>vanaf</small>€500</div>
-        <div class="act"><button class="chip" data-pick="diamant">Boek Diamant</button></div>
-        <div class="what" role="cell">Alles van Goud, plus keramische coating met 2 jaar bescherming en de motorruimte. We halen je auto gratis op en brengen hem terug. 6 tot 8 uur.</div>
-      </div>
-    </div>
-    <p class="board-note">Zilver, Goud en Diamant boek je minstens een dag van tevoren, zodat er een plek in de garage vrij is.</p>
+  <div class="wall desk" id="wall">
+    <figure class="phone" style="--ry:14deg;--ty:40px"><div class="clip" data-tt="7717633519408762134"></div><figcaption><span>Bijna failliet</span><b>306K</b></figcaption></figure>
+    <figure class="phone" style="--ry:7deg;--ty:10px"><div class="clip" data-tt="7657540930072775958"></div><figcaption><span>1 of 200</span><b>1,5 mln</b></figcaption></figure>
+    <figure class="phone" style="--ty:-10px"><div class="clip" data-tt="7717073748234407190"></div><figcaption><span>How it's done</span><b>38K</b></figcaption></figure>
+    <figure class="phone" style="--ry:-7deg;--ty:10px"><div class="clip" data-tt="7717690477012667670"></div><figcaption><span>Uit de garage</span><b>71K</b></figcaption></figure>
+    <figure class="phone" style="--ry:-14deg;--ty:40px"><div class="clip" data-tt="7718530127541308694"></div><figcaption><span>Nieuwe week</span><b>63K</b></figcaption></figure>
+  </div>
+  <div class="wall-row" id="wallRow">
+    <figure class="phone"><div class="clip" data-tt="7657540930072775958"></div><figcaption><span>1 of 200</span><b>1,5 mln</b></figcaption></figure>
+    <figure class="phone"><div class="clip" data-tt="7717633519408762134"></div><figcaption><span>Bijna failliet</span><b>306K</b></figcaption></figure>
+    <figure class="phone"><div class="clip" data-tt="7717690477012667670"></div><figcaption><span>Uit de garage</span><b>71K</b></figcaption></figure>
+  </div>
+
+  <div class="wrap fy-foot">
+    <p>Wil je jouw auto in de volgende video? Zeg het als je binnenrijdt.</p>
+    <a class="btn btn-line" href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">Volg @washandgo.nl</a>
   </div>
 </section>
 
-<section class="sec booking" id="boeken">
+<section class="prices" id="prijzen">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Zet je auto in de agenda</h2>
-      <p>Vier keuzes en je hebt een vaste tijd. Je ziet meteen wat het kost en hoe lang het duurt. Betalen doe je ter plekke.</p>
+    <h2 class="h2">Wat mag het zijn?</h2>
+    <p class="lead">Eerlijke prijzen, dezelfde als in de garage. Kies je wasbeurt en zet hem meteen in de agenda.</p>
+    <div class="switch" role="group" aria-label="Soort prijs">
+      <button type="button" data-mode="los" aria-pressed="true">Losse wasbeurt</button>
+      <button type="button" data-mode="pas" aria-pressed="false">Wash & Go Pas</button>
     </div>
 
+    <div id="losView">
+      <div class="tiers">
+        <article class="tier">
+          <h3>Quick service</h3>
+          <div class="dur" id="qDur">45 tot 60 minuten</div>
+          <div class="veh-pick" role="group" aria-label="Type auto">
+            <button type="button" data-qv="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-qv="suv" aria-pressed="false">SUV</button>
+            <button type="button" data-qv="bus" aria-pressed="false">Busje</button>
+          </div>
+          <div class="pr" id="qPrice">€50</div>
+          <ul><li>Buitenkant wassen en drogen</li><li>Stofzuigen, ramen, dashboard</li><li>Geen afspraak nodig</li></ul>
+          <button class="btn btn-red" data-pick="quick">Boek quick service</button>
+        </article>
+        <article class="tier">
+          <h3>Brons</h3>
+          <div class="dur">1,5 tot 2 uur</div>
+          <div class="pr"><small>vanaf</small>€90</div>
+          <ul><li>Alles van quick service</li><li>Interieurbehandeling</li><li>Wax en banden zwart</li></ul>
+          <button class="btn btn-line" data-pick="brons">Boek Brons</button>
+        </article>
+        <article class="tier">
+          <h3>Zilver</h3>
+          <div class="dur">2 tot 3 uur</div>
+          <div class="pr"><small>vanaf</small>€250</div>
+          <ul><li>Grondig binnen en buiten</li><li>Bekleding diep gereinigd</li><li>Ophalen kan, €15 per rit</li></ul>
+          <button class="btn btn-line" data-pick="zilver">Boek Zilver</button>
+        </article>
+      </div>
+      <div class="tiers two" style="margin-top:14px">
+        <article class="tier dark">
+          <h3>Goud</h3>
+          <div class="dur">4 tot 5 uur, complete detailing</div>
+          <div class="pr">€500</div>
+          <ul><li>Polijsten en waxen</li><li>Ozonbehandeling</li><li>Beschermende coating</li></ul>
+          <button class="btn btn-white" data-pick="goud">Plan Goud in</button>
+        </article>
+        <article class="tier dark">
+          <h3>Diamant</h3>
+          <div class="dur">6 tot 8 uur, als nieuw</div>
+          <div class="pr"><small>vanaf</small>€500</div>
+          <ul><li>Keramische coating, 2 jaar</li><li>Motorruimte</li><li>Gratis ophalen en terugbrengen</li></ul>
+          <button class="btn btn-white" data-pick="diamant">Plan Diamant in</button>
+        </article>
+      </div>
+    </div>
+
+    <div id="pasView" hidden>
+      <span class="stamp-note">Voorstel van Monoline, voorbeeldprijzen</span>
+      <p class="pas-intro">Grote wasstraten in Amerika, zoals Quick Quack, zetten abonnementen voorop. Klanten komen vaker terug en jij weet elke maand wat er binnenkomt. Zo zou dat bij Wash & Go kunnen.</p>
+      <div class="tiers">
+        <article class="tier">
+          <h3>Pas 2</h3>
+          <div class="dur">2 quick services per maand</div>
+          <div class="pr">€89<small>per maand</small></div>
+          <ul><li>Je auto twee keer per maand schoon</li><li>Altijd voorrang bij drukte</li><li>Maandelijks opzegbaar</li></ul>
+          <a class="btn btn-line" href="#boeken">Interesse</a>
+        </article>
+        <article class="tier dark">
+          <h3>Pas onbeperkt</h3>
+          <div class="dur">elke week schoon</div>
+          <div class="pr">€149<small>per maand</small></div>
+          <ul><li>Onbeperkt quick service</li><li>10% korting op Zilver en Goud</li><li>Maandelijks opzegbaar</li></ul>
+          <a class="btn btn-white" href="#boeken">Interesse</a>
+        </article>
+        <article class="tier">
+          <h3>Zakelijk</h3>
+          <div class="dur">voor busjes en wagenparken</div>
+          <div class="pr"><small>op</small>maat</div>
+          <ul><li>Vaste dag per week</li><li>Eén factuur per maand</li><li>Ophalen kan</li></ul>
+          <a class="btn btn-line" href="#langskomen">Vraag aan</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="boeken">
+  <div class="wrap">
+    <h2 class="h2">Zet je auto<br>in de agenda</h2>
+    <p class="lead">Vier keuzes, een vaste tijd en je ziet meteen wat het kost. Betalen doe je ter plekke.</p>
     <div class="book">
-      <form class="steps" id="bookForm" novalidate>
-        <div class="step" id="s1">
+      <form class="panel" id="bookForm" novalidate>
+        <div class="step done" id="s1">
           <h3><i>1</i>Je auto</h3>
-          <div class="opts three" role="group" aria-label="Type auto">
-            <button type="button" class="opt veh" data-veh="auto" aria-pressed="true"><svg viewBox="0 0 44 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h38v-4l-6-1-5-6H14l-6 6-5 1z"/><circle cx="12" cy="17" r="3" fill="#fff"/><circle cx="32" cy="17" r="3" fill="#fff"/></svg><strong>Auto</strong></button>
-            <button type="button" class="opt veh" data-veh="suv" aria-pressed="false"><svg viewBox="0 0 44 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h38v-6l-5-1-4-6H11L7 9H3z"/><circle cx="12" cy="17" r="3" fill="#fff"/><circle cx="32" cy="17" r="3" fill="#fff"/></svg><strong>SUV</strong></button>
-            <button type="button" class="opt veh" data-veh="bus" aria-pressed="false"><svg viewBox="0 0 44 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h38V9l-6-6H3z"/><circle cx="11" cy="17" r="3" fill="#fff"/><circle cx="33" cy="17" r="3" fill="#fff"/></svg><strong>Busje</strong></button>
+          <div class="car-stage" id="carStage">
+            <svg viewBox="0 0 420 150" aria-hidden="true">
+              <defs><linearGradient id="glint" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <clipPath id="carClip"><path id="carClipPath" d=""/></clipPath></defs>
+              <path class="body" id="carBody" d="M30 112 L30 96 Q32 86 48 82 L104 72 L150 40 Q158 34 172 34 L268 34 Q282 34 292 44 L326 74 L376 82 Q392 86 392 98 L392 112 Z"/>
+              <rect class="glint" x="0" y="20" width="140" height="100" clip-path="url(#carClip)"/>
+              <circle class="wheel" id="w1" cx="110" cy="114" r="22"/>
+              <circle class="wheel" id="w2" cx="318" cy="114" r="22"/>
+              <line x1="10" y1="137" x2="410" y2="137" stroke="#34363b" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="seg" role="group" aria-label="Type auto">
+            <button type="button" data-veh="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-veh="suv" aria-pressed="false">SUV</button>
+            <button type="button" data-veh="bus" aria-pressed="false">Busje</button>
           </div>
         </div>
-
         <div class="step" id="s2">
           <h3><i>2</i>De wasbeurt</h3>
-          <div class="opts two" id="pkgs" role="group" aria-label="Wasbeurt"></div>
-          <label class="check" id="pickupBox" hidden><input type="checkbox" id="pickup"><span><strong>Ophalen en terugbrengen</strong><br>Binnen 15 km van de garage. €15 voor ophalen, €15 voor terugbrengen.</span></label>
+          <div class="pk" id="pkgs" role="group" aria-label="Wasbeurt"></div>
+          <label class="check" id="pickupBox" hidden><input type="checkbox" id="pickup"><span><strong>Ophalen en terugbrengen</strong><br>Binnen 15 km. €15 voor ophalen, €15 voor terugbrengen.</span></label>
         </div>
-
         <div class="step" id="s3">
           <h3><i>3</i>Dag en tijd</h3>
           <div class="days" id="days" role="group" aria-label="Dag"></div>
           <div class="times" id="times" role="group" aria-label="Tijd"></div>
           <p class="hint" id="timeHint"></p>
         </div>
-
         <div class="step" id="s4">
           <h3><i>4</i>Je gegevens</h3>
           <div class="fields">
-            <label>Naam<input id="fName" autocomplete="name" required></label>
-            <label>Telefoon<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label>Naam<input id="fName" autocomplete="name"></label>
+            <label>Telefoon<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel"></label>
             <label>Kenteken (handig, niet verplicht)<input id="fPlate" autocapitalize="characters" placeholder="bijv. 12-ABC-3"></label>
           </div>
           <p class="err" id="err" role="alert"></p>
@@ -390,71 +495,46 @@ footer a{color:#fff}
         <h4>Wasbon <small id="tNo">nog niet geboekt</small></h4>
         <span class="stamp">Geboekt</span>
         <dl>
-          <dt>Auto</dt><dd id="tVeh">Personenauto</dd>
+          <dt>Auto</dt><dd id="tVeh">Auto</dd>
           <dt>Wasbeurt</dt><dd id="tPkg" class="empty">kies hiernaast</dd>
           <dt>Duur</dt><dd id="tDur" class="empty">-</dd>
           <dt>Wanneer</dt><dd id="tWhen" class="empty">kies een tijd</dd>
           <dt>Ophalen</dt><dd id="tPick">nee</dd>
         </dl>
-        <div class="total"><small>Totaal vanaf</small><span id="tTotal">€0</span></div>
+        <div class="total"><small>Totaal vanaf</small><span class="odo" id="odo" aria-label="totaalprijs"></span></div>
         <p class="pay">Je betaalt ter plekke, met pin of contant.</p>
         <a class="btn btn-red" id="confirm" href="#" aria-disabled="true">Boeking bevestigen</a>
-        <p class="walkin">Geen zin in plannen? Voor de quick service kun je <a href="#langskomen">gewoon binnenrijden</a>.</p>
+        <p class="walkin">Alleen een quick service? Dan kun je ook gewoon binnenrijden.</p>
       </aside>
     </div>
   </div>
 </section>
 
-<section class="sec tt" id="tiktok">
+<section class="revs" id="reviews">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>1,7 miljoen likes vanuit één garage</h2>
-      <p>Op TikTok laten we elke week zien wat er binnenrijdt en hoe het weer naar buiten gaat. Dit zijn de video's die het hardst gingen.</p>
-    </div>
-    <div class="reel" id="reel">
-      <figure><div class="frame" data-tt="7657540930072775958"></div><figcaption><span>1 of 200</span><strong>1,5 mln</strong></figcaption></figure>
-      <figure><div class="frame" data-tt="7664579309692259586"></div><figcaption><span>First in the end</span><strong>850K</strong></figcaption></figure>
-      <figure><div class="frame" data-tt="7717633519408762134"></div><figcaption><span>Bijna failliet</span><strong>306K</strong></figcaption></figure>
-      <figure><div class="frame" data-tt="7717690477012667670"></div><figcaption><span>Uit de garage</span><strong>71K</strong></figcaption></figure>
-      <figure><div class="frame" data-tt="7717073748234407190"></div><figcaption><span>How it's done</span><strong>38K</strong></figcaption></figure>
-    </div>
-    <div class="tt-foot">
-      <p>Wil je je eigen auto in een video? Zeg het als je binnenrijdt.</p>
-      <a class="btn btn-line" href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">Volg @washandgo.nl</a>
-    </div>
+    <h2 class="h2">Wat Rotterdam zegt</h2>
+    <div class="score"><b>4,9</b><div><div class="stars">★★★★★</div><span>gemiddeld op Google</span></div></div>
+  </div>
+  <div class="marquee" id="mq1"></div>
+  <div class="marquee rev" id="mq2"></div>
+  <div class="wrap photos">
+    <figure><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/b98808dc-af7e-44e6-6944-9728abb77c00/publicContain" alt="Interieur van een Audi na detailing"></figure>
+    <figure><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/c618fc25-b862-4eb6-c2a6-96b6c9d45600/public" alt="Auto na een wasbeurt"></figure>
+    <figure><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/98cfd7fd-65ff-481e-1715-e9352ccddf00/public" alt="Gepolijste lak"></figure>
   </div>
 </section>
 
-<section class="sec" id="werk">
-  <div class="wrap wq">
-    <div class="work">
-      <div class="ph a"><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/b98808dc-af7e-44e6-6944-9728abb77c00/publicContain" alt="Interieur van een Audi na een detailbeurt"></div>
-      <div class="ph b"><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/c618fc25-b862-4eb6-c2a6-96b6c9d45600/public" alt="Auto na een wasbeurt"></div>
-      <div class="ph c"><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/98cfd7fd-65ff-481e-1715-e9352ccddf00/public" alt="Gepolijste lak"></div>
-    </div>
-    <div>
-      <span class="note">de thee staat klaar</span>
-      <p class="big-q">"Ik herkende mijn eigen auto niet meer"</p>
-      <div class="quotes">
-        <blockquote>"Terwijl ik mijn auto liet wassen kreeg ik een lekker theetje tijdens het wachten. Super vriendelijk en het resultaat was echt perfect."<cite>ABT, Google</cite></blockquote>
-        <blockquote>"Top service en een zeer goede prijs/kwaliteit verhouding. Babystoeltje wordt zelfs gedaan. Bij deze een vaste klant erbij!"<cite>Zaaks 010, Google</cite></blockquote>
-        <blockquote>"Vooral de vrije inloop maakt het extra fijn."<cite>Mark1996, Google</cite></blockquote>
-      </div>
-      <a class="g" href="https://www.google.com/search?q=Wash+%26+Go+Aelbrechtskade+Rotterdam" target="_blank" rel="noopener"><b>4,9</b> gemiddeld op Google, lees ze allemaal</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec visit" id="langskomen">
+<section class="visit" id="langskomen">
   <div class="wrap visit-in">
     <div>
       <p class="addr">Aelbrechtskade 12B<br>Rotterdam</p>
-      <p style="margin-top:14px;color:#3d4246;max-width:44ch">Rotterdam-West, postcode 3022 HK. Rij de garage in, wij nemen het van je over.</p>
+      <p class="lead">Rotterdam-West, 3022 HK. Rij de garage in, wij nemen het van je over. <span class="note">de thee staat klaar</span></p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px">
         <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route plannen</a>
         <a class="btn btn-line" href="tel:+31639318851">Bel 06 39 31 88 51</a>
+        <a class="btn btn-line" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <div style="margin-top:44px">
+      <div style="margin-top:40px">
         <details><summary>Moet ik een afspraak maken?</summary><p>Voor de quick service niet, rij gewoon binnen. Een vaste tijd boeken kan wel, dan hoef je niet te wachten. Zilver, Goud en Diamant boek je minstens een dag van tevoren.</p></details>
         <details><summary>Hoe lang duurt het?</summary><p>Een quick service duurt 45 tot 60 minuten, bij een SUV of busje 60 tot 75 minuten. Brons 1,5 tot 2 uur, Zilver 2 tot 3, Goud 4 tot 5 en Diamant 6 tot 8 uur.</p></details>
         <details><summary>Hoe betaal ik?</summary><p>Ter plekke met pin of contant.</p></details>
@@ -471,8 +551,16 @@ footer a{color:#fff}
         <tr data-d="6"><td>Zaterdag</td><td>09:00 tot 19:00</td></tr>
         <tr data-d="0"><td>Zondag</td><td>10:00 tot 18:00</td></tr>
       </table>
-      <a class="btn btn-red" id="waTop" style="margin-top:26px" href="#" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>App ons een vraag</a>
     </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="clip" data-tt="7717073748234407190"></div>
+  <div class="in">
+    <h2>Tot zo.</h2>
+    <p>De deur staat open tot <span id="closeTxt">19:00</span>. Rij binnen, of boek een tijd en sla de rij over.</p>
+    <a class="btn btn-red" href="#boeken">Boek een tijd</a>
   </div>
 </section>
 
@@ -486,179 +574,174 @@ footer a{color:#fff}
   </div>
 </footer>
 
-<div class="dock">
-  <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route</a>
+<div class="dock" id="dock">
+  <a class="btn btn-white" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route</a>
   <a class="btn btn-red" href="#boeken">Boek een tijd</a>
 </div>
 
 <script>
 (function(){
-  var PHONE='31639318851';
-  var TZ='Europe/Amsterdam';
+  var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PHONE='31639318851', TZ='Europe/Amsterdam';
   var HOURS={0:[10,18],1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19.5],6:[9,19]};
   var DAYN=['zo','ma','di','wo','do','vr','za'];
   var DAYL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
   var MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-  var VEH={auto:'Personenauto',suv:'Jeep of SUV',bus:'Busje of Vito'};
-  var PKG={
-    quick:{n:'Quick service',d:'Wassen, stofzuigen, ramen, dashboard',p:{auto:50,suv:70,bus:90},dur:{auto:1,suv:1.25,bus:1.25},durTxt:{auto:'45 tot 60 min',suv:'60 tot 75 min',bus:'60 tot 75 min'},vip:false},
-    brons:{n:'Brons',d:'Plus interieur, wax en banden',p:90,dur:2,durTxt:'1,5 tot 2 uur',vip:false,from:true},
-    zilver:{n:'Zilver',d:'Grondig binnen en buiten, bekleding',p:250,dur:3,durTxt:'2 tot 3 uur',vip:true,from:true,pick:true},
-    goud:{n:'Goud',d:'Polijsten, wax, ozon, coating',p:500,dur:5,durTxt:'4 tot 5 uur',vip:true,from:false,pick:true},
-    diamant:{n:'Diamant',d:'Keramische coating, ophalen gratis',p:500,dur:8,durTxt:'6 tot 8 uur',vip:true,from:true,pick:'free'}
-  };
-  var state={veh:'auto',pkg:null,day:null,time:null,pickup:false};
-
-  function wa(msg){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg)}
   function $(id){return document.getElementById(id)}
+  function wa(m){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m)}
   function fmtH(x){var h=Math.floor(x),m=Math.round((x-h)*60);return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
-  function nowAms(){
-    var o={};new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
-    var d=new Date(Date.UTC(+o.year,+o.month-1,+o.day));
-    return {date:d,dow:d.getUTCDay(),t:(+o.hour%24)+(+o.minute)/60};
-  }
+  function nowAms(){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});var d=new Date(Date.UTC(+o.year,+o.month-1,+o.day));return {date:d,dow:d.getUTCDay(),t:(+o.hour%24)+(+o.minute)/60}}
   var NOW=nowAms();
 
-  // door intro only once per session
-  try{ if(sessionStorage.getItem('wg-door')) document.documentElement.classList.add('no-intro'); sessionStorage.setItem('wg-door','1'); }catch(e){}
+  // ---------- TikTok clips as silent loops ----------
+  var Q='autoplay=1&loop=1&muted=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0';
+  function load(c){if(c.dataset.done)return;c.dataset.done=1;var f=document.createElement('iframe');f.title='Video van Wash & Go';f.allow='autoplay; encrypted-media';f.tabIndex=-1;f.src='https://www.tiktok.com/player/v1/'+c.dataset.tt+'?'+Q;c.insertBefore(f,c.firstChild)}
+  var clips=document.querySelectorAll('.clip[data-tt]');
+  clips.forEach(function(c){if(c.dataset.now)load(c)});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target)}})},{rootMargin:'400px'});
+    clips.forEach(function(c){if(!c.dataset.now)io.observe(c)});
+  } else clips.forEach(load);
 
-  // open status + today in hours table
+  // ---------- nav + dock ----------
+  var nav=$('nav'),dock=$('dock');
+  function onScroll(){var y=window.scrollY;nav.classList.toggle('solid',y>40);dock.classList.toggle('on',y>window.innerHeight*.7)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // ---------- open status ----------
+  (function(){var h=HOURS[NOW.dow],txt=$('openTxt'),lamp=$('lamp');var row=document.querySelector('#hours tr[data-d="'+NOW.dow+'"]');if(row)row.classList.add('today');
+    if(NOW.t>=h[0]&&NOW.t<h[1]){txt.textContent='Nu open tot '+fmtH(h[1])+'. Rij gewoon binnen.';$('closeTxt').textContent=fmtH(h[1])}
+    else if(NOW.t<h[0]){lamp.classList.add('off');txt.textContent='Vandaag open vanaf '+fmtH(h[0])+'.';$('closeTxt').textContent=fmtH(h[1])}
+    else{lamp.classList.add('off');txt.textContent='Nu dicht. Morgen open vanaf '+fmtH(HOURS[(NOW.dow+1)%7][0])+'.';$('closeTxt').textContent=fmtH(HOURS[(NOW.dow+1)%7][1])+' (morgen)'}
+  })();
+  $('waBtn').href=wa('Hoi Wash & Go! Ik heb een vraag:');
+
+  // ---------- foam on the windshield + wiper ----------
   (function(){
-    var h=HOURS[NOW.dow],txt=$('openTxt'),lamp=$('lamp');
-    var row=document.querySelector('#hours tr[data-d="'+NOW.dow+'"]'); if(row) row.classList.add('today');
-    if(NOW.t>=h[0]&&NOW.t<h[1]){txt.textContent='Nu open tot '+fmtH(h[1])+'. Rij gewoon binnen.'}
-    else if(NOW.t<h[0]){lamp.classList.add('off');txt.textContent='Vandaag open vanaf '+fmtH(h[0])+'.'}
-    else{lamp.classList.add('off');txt.textContent='Nu dicht. Morgen open vanaf '+fmtH(HOURS[(NOW.dow+1)%7][0])+'.'}
+    if(RM) return;
+    var hero=document.querySelector('.hero'),fc=$('foam'),wc=$('wiper'),hint=$('hint');
+    var dpr=Math.min(window.devicePixelRatio||1,1.5),W,H,fx,wx;
+    function size(){W=hero.clientWidth;H=hero.clientHeight;[fc,wc].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});fx=fc.getContext('2d');wx=wc.getContext('2d');fx.setTransform(dpr,0,0,dpr,0,0);wx.setTransform(dpr,0,0,dpr,0,0)}
+    size();
+    // paint foam
+    var g=fx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(236,242,246,.93)');g.addColorStop(1,'rgba(214,224,231,.96)');
+    fx.fillStyle=g;fx.fillRect(0,0,W,H);
+    var n=Math.round(W*H/900);
+    for(var i=0;i<n;i++){var x=Math.random()*W,y=Math.random()*H,r=2+Math.pow(Math.random(),3)*38;
+      var rg=fx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.7,'rgba(255,255,255,.35)');rg.addColorStop(1,'rgba(190,205,215,.35)');
+      fx.fillStyle=rg;fx.beginPath();fx.arc(x,y,r,0,6.2832);fx.fill()}
+    for(var k=0;k<60;k++){fx.strokeStyle='rgba(170,188,200,.18)';fx.lineWidth=1+Math.random()*3;fx.beginPath();var sx=Math.random()*W,sy=Math.random()*H;fx.moveTo(sx,sy);fx.bezierCurveTo(sx+40,sy+60,sx-30,sy+120,sx+10,sy+200);fx.stroke()}
+    // wiper geometry
+    var px=W*.5,py=H*1.1,L=Math.hypot(W*.5,H*1.1)*1.03,r0=L*.08;
+    function bladePts(a){var ca=Math.cos(a),sa=Math.sin(a);return [px+ca*r0,py+sa*r0,px+ca*L,py+sa*L]}
+    function erase(a1,a2){var p=bladePts(a1),q=bladePts(a2);fx.save();fx.globalCompositeOperation='destination-out';fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(p[2],p[3]);fx.lineTo(q[2],q[3]);fx.lineTo(q[0],q[1]);fx.closePath();fx.fill();fx.restore()}
+    function drawWiper(a){wx.clearRect(0,0,W,H);var p=bladePts(a);wx.lineCap='round';wx.strokeStyle='#1a1b1d';wx.lineWidth=Math.max(6,W*.006);wx.beginPath();wx.moveTo(px,py);wx.lineTo(p[2]-(p[2]-px)*.04,p[3]-(p[3]-py)*.04);wx.stroke();wx.strokeStyle='#0b0b0c';wx.lineWidth=Math.max(9,W*.009);wx.beginPath();wx.moveTo(p[0],p[1]);wx.lineTo(p[2],p[3]);wx.stroke();wx.strokeStyle='rgba(255,255,255,.18)';wx.lineWidth=2;wx.beginPath();wx.moveTo(p[0],p[1]);wx.lineTo(p[2],p[3]);wx.stroke()}
+    var A0=Math.PI*.995,A1=Math.PI*2.005,start=null,last=A0,D=1700;
+    function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+    function frame(ts){if(!start)start=ts;var t=(ts-start)/D,a;
+      if(t<.5){a=A0+(A1-A0)*ease(t*2)}else if(t<1){a=A1-(A1-A0)*ease((t-.5)*2)}else{a=A0}
+      erase(last,a);last=a;drawWiper(a);
+      if(t<1){requestAnimationFrame(frame)}else{wc.style.transition='opacity .6s';wc.style.opacity=0;hint.classList.add('on');setTimeout(function(){hint.classList.remove('on')},4200)}}
+    setTimeout(function(){requestAnimationFrame(frame)},500);
+    // wipe with finger or mouse
+    var lx=null,ly=null,rub=0;
+    function wipe(x,y){fx.save();fx.globalCompositeOperation='destination-out';fx.lineCap='round';fx.lineJoin='round';fx.lineWidth=W<700?70:110;fx.beginPath();fx.moveTo(lx==null?x:lx,ly==null?y:ly);fx.lineTo(x,y);fx.stroke();fx.restore();lx=x;ly=y;rub++;if(rub>140){fc.style.transition='opacity 1.2s';fc.style.opacity=0}}
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();if(e.pointerType==='mouse'||e.buttons){wipe(e.clientX-r.left,e.clientY-r.top)}});
+    hero.addEventListener('pointerleave',function(){lx=ly=null});
+    hero.addEventListener('pointerup',function(){lx=ly=null});
+    hero.addEventListener('touchmove',function(e){var r=hero.getBoundingClientRect(),t=e.touches[0];wipe(t.clientX-r.left,t.clientY-r.top)},{passive:true});
+    hero.addEventListener('touchend',function(){lx=ly=null});
+    window.addEventListener('scroll',function(){if(window.scrollY>window.innerHeight*.6){fc.style.transition='opacity .8s';fc.style.opacity=0}},{passive:true});
   })();
 
-  $('waTop').href=wa('Hoi Wash & Go! Ik heb een vraag:');
+  // ---------- like counter ----------
+  (function(){var el=$('count'),to=+el.dataset.to,done=false;function fmt(n){return Math.round(n).toLocaleString('nl-NL')}
+    if(RM||!('IntersectionObserver' in window))return;el.textContent='0';
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;o.disconnect();var s=null;function f(ts){if(!s)s=ts;var t=Math.min(1,(ts-s)/1800),v=1-Math.pow(1-t,4);el.textContent=fmt(to*v);if(t<1)requestAnimationFrame(f)}requestAnimationFrame(f)}})},{threshold:.4}).observe(el)})();
 
-  // packages
-  function price(k){var p=PKG[k];return typeof p.p==='object'?p.p[state.veh]:p.p}
-  function dur(k){var p=PKG[k];return typeof p.dur==='object'?p.dur[state.veh]:p.dur}
-  function durTxt(k){var p=PKG[k];return typeof p.durTxt==='object'?p.durTxt[state.veh]:p.durTxt}
-  function renderPkgs(){
-    var box=$('pkgs');box.innerHTML='';
-    Object.keys(PKG).forEach(function(k){
-      var p=PKG[k],b=document.createElement('button');
-      b.type='button';b.className='opt';b.dataset.pkg=k;b.setAttribute('aria-pressed',state.pkg===k?'true':'false');
-      b.innerHTML='<strong><em></em><b class="p"></b></strong><span></span>';
-      b.querySelector('em').textContent=p.n;
-      b.querySelector('span').textContent=p.d+'. '+durTxt(k)+'.';
-      b.querySelector('.p').textContent=(p.from?'v.a. ':'')+'€'+price(k);
-      b.addEventListener('click',function(){selectPkg(k)});
-      box.appendChild(b);
-    });
-  }
-  function selectPkg(k){
-    state.pkg=k;state.time=null;
-    var p=PKG[k];
-    $('pickupBox').hidden=!(p.pick===true);
-    if(p.pick!==true){state.pickup=false;$('pickup').checked=false}
-    renderPkgs();renderDays();update();
-  }
-  document.querySelectorAll('.veh').forEach(function(b){
-    b.addEventListener('click',function(){
-      state.veh=b.dataset.veh;state.time=null;
-      document.querySelectorAll('.veh').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      renderPkgs();renderTimes();update();
-    });
-  });
-  $('pickup').addEventListener('change',function(){state.pickup=this.checked;update()});
+  // ---------- wall tilt on scroll ----------
+  (function(){if(RM)return;var wall=$('wall');if(!wall)return;var ph=wall.querySelectorAll('.phone');
+    function upd(){var r=wall.getBoundingClientRect(),p=(r.top+r.height/2-window.innerHeight/2)/window.innerHeight;ph.forEach(function(e,i){var base=[40,10,-10,10,40][i];e.style.setProperty('--ty',(base+p*(i%2?60:-40))+'px')})}
+    window.addEventListener('scroll',upd,{passive:true});upd()})();
 
-  // days and times
-  function dayDate(i){var d=new Date(NOW.date.getTime()+i*864e5);return d}
-  function slotsFor(i){
-    var d=dayDate(i),h=HOURS[d.getUTCDay()],k=state.pkg;
-    if(!k) return [];
-    var len=dur(k),out=[],step=0.5;
-    var minStart=h[0];
-    if(PKG[k].vip){ if(i===0) return []; if(i===1) minStart=Math.max(h[0],Math.ceil((NOW.t)*2)/2); }
-    else if(i===0){ minStart=Math.max(h[0],Math.ceil((NOW.t+0.5)*2)/2); }
-    for(var t=minStart;t+len<=h[1]+0.001;t+=step){out.push(t)}
-    if(len>=5) out=out.filter(function(t){return t<=h[0]+1});
-    return out;
-  }
-  function renderDays(){
-    var box=$('days');box.innerHTML='';
-    var firstOk=null;
-    for(var i=0;i<14;i++){
-      var d=dayDate(i),b=document.createElement('button'),n=slotsFor(i).length;
-      b.type='button';b.className='day';b.dataset.i=i;
-      b.innerHTML='<small></small><b></b><small></small>';
-      var sm=b.querySelectorAll('small');
-      sm[0].textContent=i===0?'vandaag':(i===1?'morgen':DAYN[d.getUTCDay()]);
-      b.querySelector('b').textContent=d.getUTCDate();
-      sm[1].textContent=MON[d.getUTCMonth()];
-      if(state.pkg&&!n){b.disabled=true}
-      if(firstOk===null&&(!state.pkg||n)) firstOk=i;
-      b.addEventListener('click',function(){state.day=+this.dataset.i;state.time=null;renderDays();renderTimes();update()});
-      box.appendChild(b);
-    }
-    if(state.day===null||(state.pkg&&!slotsFor(state.day).length)) state.day=firstOk;
-    box.querySelectorAll('.day').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===state.day?'true':'false')});
-    renderTimes();
-  }
-  function renderTimes(){
-    var box=$('times'),hint=$('timeHint');box.innerHTML='';
-    if(!state.pkg){hint.textContent='Kies eerst een wasbeurt, dan zie je welke tijden passen.';return}
-    var s=slotsFor(state.day);
-    if(!s.length){hint.textContent='Op deze dag past deze wasbeurt niet meer. Kies een andere dag.';return}
-    s.forEach(function(t){
-      var b=document.createElement('button');b.type='button';b.className='time';b.textContent=fmtH(t);
-      b.setAttribute('aria-pressed',state.time===t?'true':'false');
-      b.addEventListener('click',function(){state.time=t;renderTimes();update()});
-      box.appendChild(b);
-    });
-    hint.textContent=PKG[state.pkg].vip?"Grote beurten plannen we minstens een dag vooruit. Je auto staat er zo'n "+durTxt(state.pkg)+".":'Je auto is ongeveer '+durTxt(state.pkg)+' bij ons. Wachten kan binnen.';
-  }
+  // ---------- reviews marquee (real Google reviews from their site) ----------
+  (function(){var R=[
+    ['Topervaring bij Wash&Go! Terwijl ik mijn auto liet wassen kreeg ik een lekker theetje tijdens het wachten. Super vriendelijk en het resultaat was echt perfect.','ABT'],
+    ['Auto is weer als nieuw. Top service en een zeer goede prijs/kwaliteit verhouding. Babystoeltje wordt zelfs gedaan. Bij deze een vaste klant erbij!','Zaaks 010'],
+    ['Top bedrijf goeie gasten! Auto was vies. Ze hebben het netjes achtergelaten! Zeker een aanrader!','Agga 070'],
+    ['Ik herkende mijn eigen auto niet meer toen ze er klaar mee waren. Vooral de vrije inloop maakt het extra fijn.','Mark1996'],
+    ['Een top poets bedrijf met echte vakmensen aan het werk en altijd in voor een goed advies.','Ed Van Den Berg'],
+    ['Klantvriendelijke personeel! En hele goeie service! Zware aanrader!','A El K']];
+    function fill(el,list){var h='';list.concat(list).forEach(function(r){h+='<div class="rv"><div class="stars">★★★★★</div><p></p><small></small></div>'});el.innerHTML=h;var c=el.querySelectorAll('.rv'),all=list.concat(list);c.forEach(function(e,i){e.querySelector('p').textContent=all[i][0];e.querySelector('small').textContent=all[i][1]+', Google'})}
+    fill($('mq1'),R);fill($('mq2'),R.slice(3).concat(R.slice(0,3)));})();
 
-  // ticket
-  function whenTxt(){var d=dayDate(state.day);return DAYL[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+', '+fmtH(state.time)}
-  function total(){if(!state.pkg) return 0;return price(state.pkg)+(state.pickup?30:0)}
-  function setDD(id,val,empty){var el=$(id);el.textContent=val;el.classList.toggle('empty',!!empty)}
-  function update(){
-    setDD('tVeh',VEH[state.veh]);
-    if(state.pkg){setDD('tPkg',PKG[state.pkg].n);setDD('tDur',durTxt(state.pkg))}else{setDD('tPkg','kies hiernaast',1);setDD('tDur','-',1)}
-    if(state.pkg&&state.time!==null){setDD('tWhen',whenTxt())}else{setDD('tWhen','kies een tijd',1)}
-    setDD('tPick',PKG[state.pkg||'quick'].pick==='free'?'ja, gratis':(state.pickup?'ja, €30':'nee'));
-    $('tTotal').textContent='€'+total();
-    var ready=state.pkg&&state.time!==null;
-    $('confirm').setAttribute('aria-disabled',ready?'false':'true');
-    $('s1').classList.add('done');
-    $('s2').classList.toggle('done',!!state.pkg);
-    $('s3').classList.toggle('done',!!ready);
-    $('ticket').classList.remove('ok');$('tNo').textContent='nog niet geboekt';
-  }
-  $('confirm').addEventListener('click',function(e){
-    e.preventDefault();
-    var name=$('fName').value.trim(),tel=$('fPhone').value.trim(),plate=$('fPlate').value.trim();
+  // ---------- prices: los / pas ----------
+  document.querySelectorAll('.switch button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.switch button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('losView').hidden=b.dataset.mode!=='los';$('pasView').hidden=b.dataset.mode!=='pas'})});
+
+  // ---------- booking ----------
+  var VEH={auto:'Auto',suv:'SUV',bus:'Busje'};
+  var PKG={
+    quick:{n:'Quick service',d:'Wassen, stofzuigen, ramen, dashboard',p:{auto:50,suv:70,bus:90},dur:{auto:1,suv:1.25,bus:1.25},dt:{auto:'45 tot 60 min',suv:'60 tot 75 min',bus:'60 tot 75 min'},vip:false},
+    brons:{n:'Brons',d:'Plus interieur, wax en banden',p:90,dur:2,dt:'1,5 tot 2 uur',from:true},
+    zilver:{n:'Zilver',d:'Grondig binnen en buiten, bekleding',p:250,dur:3,dt:'2 tot 3 uur',vip:true,from:true,pick:true},
+    goud:{n:'Goud',d:'Polijsten, wax, ozon, coating',p:500,dur:5,dt:'4 tot 5 uur',vip:true,pick:true},
+    diamant:{n:'Diamant',d:'Keramische coating, ophalen gratis',p:500,dur:8,dt:'6 tot 8 uur',vip:true,from:true,pick:'free'}
+  };
+  var S={veh:'auto',pkg:null,day:null,time:null,pickup:false};
+  function pv(k,key){var v=PKG[k][key];return typeof v==='object'?v[S.veh]:v}
+  var CAR={
+    auto:{d:'M30 112 L30 96 Q32 86 48 82 L104 72 L150 40 Q158 34 172 34 L268 34 Q282 34 292 44 L326 74 L376 82 Q392 86 392 98 L392 112 Z',w:[110,318]},
+    suv:{d:'M28 112 L28 86 Q30 72 46 70 L96 66 L128 26 Q134 20 146 20 L300 20 Q314 20 322 30 L350 66 L380 72 Q394 76 394 90 L394 112 Z',w:[108,316]},
+    bus:{d:'M22 112 L22 40 Q22 18 44 18 L300 18 Q318 18 328 30 L372 70 Q396 76 398 92 L398 112 Z',w:[92,330]}};
+  function setCar(v){var c=CAR[v];$('carBody').setAttribute('d',c.d);$('carClipPath').setAttribute('d',c.d);$('w1').setAttribute('cx',c.w[0]);$('w2').setAttribute('cx',c.w[1])}
+  function shine(){var st=$('carStage');st.classList.remove('shine');void st.offsetWidth;st.classList.add('shine')}
+  setCar('auto');
+
+  function renderPk(){var box=$('pkgs');box.innerHTML='';Object.keys(PKG).forEach(function(k){var p=PKG[k],b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',S.pkg===k?'true':'false');b.innerHTML='<strong></strong><em></em><span></span>';b.querySelector('strong').textContent=p.n;b.querySelector('em').textContent=(p.from?'v.a. ':'')+'€'+pv(k,'p');b.querySelector('span').textContent=p.d+'. '+pv(k,'dt')+'.';b.addEventListener('click',function(){pick(k,true)});box.appendChild(b)})}
+  function pick(k,shineIt){S.pkg=k;S.time=null;var p=PKG[k];$('pickupBox').hidden=p.pick!==true;if(p.pick!==true){S.pickup=false;$('pickup').checked=false}renderPk();renderDays();update();if(shineIt)shine()}
+  function setVeh(v){S.veh=v;S.time=null;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.veh===v?'true':'false')});setCar(v);shine();renderPk();renderDays();update()}
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){setVeh(b.dataset.veh)})});
+  $('pickup').addEventListener('change',function(){S.pickup=this.checked;update()});
+
+  function dayDate(i){return new Date(NOW.date.getTime()+i*864e5)}
+  function slots(i){var d=dayDate(i),h=HOURS[d.getUTCDay()],k=S.pkg;if(!k)return [];var len=pv(k,'dur'),out=[],min=h[0];
+    if(PKG[k].vip){if(i===0)return [];if(i===1)min=Math.max(h[0],Math.ceil(NOW.t*2)/2)}else if(i===0){min=Math.max(h[0],Math.ceil((NOW.t+.5)*2)/2)}
+    for(var t=min;t+len<=h[1]+.001;t+=.5)out.push(t);if(len>=5)out=out.filter(function(t){return t<=h[0]+1});return out}
+  function renderDays(){var box=$('days');box.innerHTML='';var first=null;
+    for(var i=0;i<14;i++){var d=dayDate(i),b=document.createElement('button'),n=slots(i).length;b.type='button';b.className='day';b.dataset.i=i;b.innerHTML='<small></small><b></b><small></small>';var sm=b.querySelectorAll('small');sm[0].textContent=i===0?'vandaag':(i===1?'morgen':DAYN[d.getUTCDay()]);b.querySelector('b').textContent=d.getUTCDate();sm[1].textContent=MON[d.getUTCMonth()];if(S.pkg&&!n)b.disabled=true;if(first===null&&(!S.pkg||n))first=i;b.addEventListener('click',function(){S.day=+this.dataset.i;S.time=null;renderDays();update()});box.appendChild(b)}
+    if(S.day===null||(S.pkg&&!slots(S.day).length))S.day=first;box.querySelectorAll('.day').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===S.day?'true':'false')});renderTimes()}
+  function renderTimes(){var box=$('times'),hint=$('timeHint');box.innerHTML='';if(!S.pkg){hint.textContent='Kies eerst een wasbeurt, dan zie je welke tijden passen.';return}
+    var s=slots(S.day);if(!s.length){hint.textContent='Deze wasbeurt past vandaag niet meer. Kies een andere dag.';return}
+    s.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='time';b.textContent=fmtH(t);b.setAttribute('aria-pressed',S.time===t?'true':'false');b.addEventListener('click',function(){S.time=t;renderTimes();update()});box.appendChild(b)});
+    hint.textContent=PKG[S.pkg].vip?"Grote beurten plannen we minstens een dag vooruit. Je auto staat er zo'n "+pv(S.pkg,'dt')+".":'Je auto is ongeveer '+pv(S.pkg,'dt')+' bij ons. Wachten kan binnen, met thee.'}
+
+  // odometer price
+  var odo=$('odo');
+  function setOdo(v){var s=String(v),h='<span class="eur">€</span>';for(var i=0;i<s.length;i++){h+='<span class="d"><i data-n="'+s[i]+'">';for(var j=0;j<10;j++)h+='<b>'+j+'</b>';h+='</i></span>'}
+    if(odo.dataset.len!=String(s.length)){odo.innerHTML=h;odo.dataset.len=s.length}
+    var cols=odo.querySelectorAll('.d i');for(var k=0;k<s.length;k++){(function(el,n){requestAnimationFrame(function(){el.style.transform='translateY(-'+n+'em)'})})(cols[k],+s[k])}
+    odo.setAttribute('aria-label','totaal vanaf '+v+' euro')}
+  function whenTxt(){var d=dayDate(S.day);return DAYL[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+', '+fmtH(S.time)}
+  function setDD(id,v,e){var el=$(id);el.textContent=v;el.classList.toggle('empty',!!e)}
+  function update(){setDD('tVeh',VEH[S.veh]);
+    if(S.pkg){setDD('tPkg',PKG[S.pkg].n);setDD('tDur',pv(S.pkg,'dt'))}else{setDD('tPkg','kies hiernaast',1);setDD('tDur','-',1)}
+    if(S.pkg&&S.time!==null)setDD('tWhen',whenTxt());else setDD('tWhen','kies een tijd',1);
+    setDD('tPick',S.pkg&&PKG[S.pkg].pick==='free'?'ja, gratis':(S.pickup?'ja, €30':'nee'));
+    setOdo(S.pkg?pv(S.pkg,'p')+(S.pickup?30:0):0);
+    var ready=!!(S.pkg&&S.time!==null);$('confirm').setAttribute('aria-disabled',ready?'false':'true');
+    $('s2').classList.toggle('done',!!S.pkg);$('s3').classList.toggle('done',ready);$('ticket').classList.remove('ok');$('tNo').textContent='nog niet geboekt'}
+  $('confirm').addEventListener('click',function(e){e.preventDefault();var name=$('fName').value.trim(),tel=$('fPhone').value.trim(),plate=$('fPlate').value.trim();
     if(!name||tel.replace(/[^0-9]/g,'').length<9){$('err').textContent='Vul je naam en telefoonnummer in, dan kunnen we je bevestiging sturen.';$('s4').scrollIntoView({behavior:'smooth',block:'center'});return}
-    $('err').textContent='';
-    var no='WG-'+(1000+Math.floor(Math.random()*9000));
-    $('tNo').textContent=no;$('ticket').classList.add('ok');$('s4').classList.add('done');
-    var NL=String.fromCharCode(10);var msg='Hoi Wash & Go! Ik wil graag boeken ('+no+').'+NL+PKG[state.pkg].n+' voor mijn '+VEH[state.veh].toLowerCase()+(plate?' ('+plate.toUpperCase()+')':'')+NL+whenTxt()+(state.pickup?NL+'Graag ophalen en terugbrengen':'')+NL+'Naam: '+name+NL+'Tel: '+tel;
-    window.open(wa(msg),'_blank','noopener');
-  });
+    $('err').textContent='';var no='WG-'+(1000+Math.floor(Math.random()*9000));$('tNo').textContent=no;$('ticket').classList.add('ok');$('s4').classList.add('done');
+    var NL=String.fromCharCode(10);var msg='Hoi Wash & Go! Ik wil graag boeken ('+no+').'+NL+PKG[S.pkg].n+' voor mijn '+VEH[S.veh].toLowerCase()+(plate?' ('+plate.toUpperCase()+')':'')+NL+whenTxt()+(S.pickup?NL+'Graag ophalen en terugbrengen':'')+NL+'Naam: '+name+NL+'Tel: '+tel;
+    window.open(wa(msg),'_blank','noopener')});
 
-  // price board shortcuts
-  document.querySelectorAll('[data-pick]').forEach(function(b){
-    b.addEventListener('click',function(){
-      if(b.dataset.veh){document.querySelector('.veh[data-veh="'+b.dataset.veh+'"]').click()}
-      selectPkg(b.dataset.pick);
-      document.getElementById('s3').scrollIntoView({behavior:'smooth',block:'start'});
-    });
-  });
+  // quick-service vehicle chips in price section
+  var QP={auto:[50,'45 tot 60 minuten'],suv:[70,'60 tot 75 minuten'],bus:[90,'60 tot 75 minuten']},qv='auto';
+  document.querySelectorAll('[data-qv]').forEach(function(b){b.addEventListener('click',function(){qv=b.dataset.qv;document.querySelectorAll('[data-qv]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('qPrice').textContent='€'+QP[qv][0];$('qDur').textContent=QP[qv][1]})});
+  document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.pick==='quick')setVeh(qv);pick(b.dataset.pick,true);$('s2').scrollIntoView({behavior:'smooth',block:'start'})})});
 
-  renderPkgs();renderDays();update();
-
-  // TikTok players load when the section comes near
-  var frames=document.querySelectorAll('[data-tt]');
-  function loadTT(f){if(f.dataset.done) return;f.dataset.done=1;var i=document.createElement('iframe');i.title='TikTok-video van Wash & Go';i.allow='fullscreen; encrypted-media';i.src='https://www.tiktok.com/player/v1/'+f.dataset.tt+'?music_info=0&description=0&rel=0';f.appendChild(i)}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){loadTT(e.target);io.unobserve(e.target)}})},{rootMargin:'300px'});
-    frames.forEach(function(f){io.observe(f)});
-  } else frames.forEach(loadTT);
+  renderPk();renderDays();update();
 })();
 </script>
 </body>
