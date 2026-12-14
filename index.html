@@ -290,9 +290,9 @@ footer a{color:#fff}
   <div class="wrap">
     <a class="brand" href="#top"><img src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/6fff9e79-7f6b-4384-64ff-f1de1f481f00/publicContain" alt="">Wash & Go</a>
     <ul>
-      <li><a href="#tiktok">Op TikTok</a></li>
-      <li><a href="#prijzen">Prijzen</a></li>
       <li><a href="#boeken">Boeken</a></li>
+      <li><a href="#prijzen">Prijzen</a></li>
+      <li><a href="#tiktok">In de garage</a></li>
       <li><a href="#langskomen">Route en tijden</a></li>
     </ul>
     <a class="btn btn-red" href="#boeken">Boek een tijd</a>
@@ -330,33 +330,73 @@ footer a{color:#fff}
 
 <main>
 
-<section class="fy" id="tiktok">
-  <div class="wrap fy-top">
-    <div>
-      <div class="count" id="count" data-to="1700000">1.700.000</div>
-      <h2 class="h2" style="font-size:clamp(34px,4.6vw,64px);margin-top:12px">likes op TikTok</h2>
+<section class="booking" id="boeken">
+  <div class="wrap">
+    <h2 class="h2">Zet je auto<br>in de agenda</h2>
+    <p class="lead">Vier keuzes, een vaste tijd en je ziet meteen wat het kost. Betalen doe je ter plekke.</p>
+    <div class="book">
+      <form class="panel" id="bookForm" novalidate>
+        <div class="step done" id="s1">
+          <h3><i>1</i>Je auto</h3>
+          <div class="car-stage" id="carStage">
+            <svg viewBox="0 0 420 150" aria-hidden="true">
+              <defs><linearGradient id="glint" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <clipPath id="carClip"><path id="carClipPath" d=""/></clipPath></defs>
+              <path class="body" id="carBody" d="M30 112 L30 96 Q32 86 48 82 L104 72 L150 40 Q158 34 172 34 L268 34 Q282 34 292 44 L326 74 L376 82 Q392 86 392 98 L392 112 Z"/>
+              <rect class="glint" x="0" y="20" width="140" height="100" clip-path="url(#carClip)"/>
+              <circle class="wheel" id="w1" cx="110" cy="114" r="22"/>
+              <circle class="wheel" id="w2" cx="318" cy="114" r="22"/>
+              <line x1="10" y1="137" x2="410" y2="137" stroke="#34363b" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="seg" role="group" aria-label="Type auto">
+            <button type="button" data-veh="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-veh="suv" aria-pressed="false">SUV</button>
+            <button type="button" data-veh="bus" aria-pressed="false">Busje</button>
+          </div>
+        </div>
+        <div class="step" id="s2">
+          <h3><i>2</i>De wasbeurt</h3>
+          <div class="pk" id="pkgs" role="group" aria-label="Wasbeurt"></div>
+          <label class="check" id="pickupBox" hidden><input type="checkbox" id="pickup"><span><strong>Ophalen en terugbrengen</strong><br>Binnen 15 km. €15 voor ophalen, €15 voor terugbrengen.</span></label>
+        </div>
+        <div class="step" id="s3">
+          <h3><i>3</i>Dag en tijd</h3>
+          <div class="days" id="days" role="group" aria-label="Dag"></div>
+          <div class="times" id="times" role="group" aria-label="Tijd"></div>
+          <p class="hint" id="timeHint"></p>
+        </div>
+        <div class="step" id="s4">
+          <h3><i>4</i>Je gegevens</h3>
+          <div class="fields">
+            <label>Naam<input id="fName" autocomplete="name"></label>
+            <label>Telefoon<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel"></label>
+            <label>Kenteken (handig, niet verplicht)<input id="fPlate" autocapitalize="characters" placeholder="bijv. 12-ABC-3"></label>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+        </div>
+      </form>
+
+      <aside class="ticket" id="ticket" aria-live="polite">
+        <h4>Wasbon <small id="tNo">nog niet geboekt</small></h4>
+        <span class="stamp">Geboekt</span>
+        <dl>
+          <dt>Auto</dt><dd id="tVeh">Auto</dd>
+          <dt>Wasbeurt</dt><dd id="tPkg" class="empty">kies hiernaast</dd>
+          <dt>Duur</dt><dd id="tDur" class="empty">-</dd>
+          <dt>Wanneer</dt><dd id="tWhen" class="empty">kies een tijd</dd>
+          <dt>Ophalen</dt><dd id="tPick">nee</dd>
+        </dl>
+        <div class="total"><small>Totaal vanaf</small><span class="odo" id="odo" aria-label="totaalprijs"></span></div>
+        <p class="pay">Je betaalt ter plekke, met pin of contant.</p>
+        <a class="btn btn-red" id="confirm" href="#" aria-disabled="true">Boeking bevestigen</a>
+        <p class="walkin">Alleen een quick service? Dan kun je ook gewoon binnenrijden.</p>
+      </aside>
     </div>
-    <p>Grote kans dat je deze auto's al voorbij zag komen op je For You. Dit is wat er bij ons binnenrijdt, zonder filter.</p>
-  </div>
-
-  <div class="wall desk" id="wall">
-    <figure class="phone" style="--ry:14deg;--ty:40px"><div class="clip" data-tt="7717633519408762134"></div><figcaption><span>Bijna failliet</span><b>306K</b></figcaption></figure>
-    <figure class="phone" style="--ry:7deg;--ty:10px"><div class="clip" data-tt="7657540930072775958"></div><figcaption><span>1 of 200</span><b>1,5 mln</b></figcaption></figure>
-    <figure class="phone" style="--ty:-10px"><div class="clip" data-tt="7717073748234407190"></div><figcaption><span>How it's done</span><b>38K</b></figcaption></figure>
-    <figure class="phone" style="--ry:-7deg;--ty:10px"><div class="clip" data-tt="7717690477012667670"></div><figcaption><span>Uit de garage</span><b>71K</b></figcaption></figure>
-    <figure class="phone" style="--ry:-14deg;--ty:40px"><div class="clip" data-tt="7718530127541308694"></div><figcaption><span>Nieuwe week</span><b>63K</b></figcaption></figure>
-  </div>
-  <div class="wall-row" id="wallRow">
-    <figure class="phone"><div class="clip" data-tt="7657540930072775958"></div><figcaption><span>1 of 200</span><b>1,5 mln</b></figcaption></figure>
-    <figure class="phone"><div class="clip" data-tt="7717633519408762134"></div><figcaption><span>Bijna failliet</span><b>306K</b></figcaption></figure>
-    <figure class="phone"><div class="clip" data-tt="7717690477012667670"></div><figcaption><span>Uit de garage</span><b>71K</b></figcaption></figure>
-  </div>
-
-  <div class="wrap fy-foot">
-    <p>Wil je jouw auto in de volgende video? Zeg het als je binnenrijdt.</p>
-    <a class="btn btn-line" href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">Volg @washandgo.nl</a>
   </div>
 </section>
+
+
 
 <section class="prices" id="prijzen">
   <div class="wrap">
@@ -444,69 +484,32 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section class="booking" id="boeken">
-  <div class="wrap">
-    <h2 class="h2">Zet je auto<br>in de agenda</h2>
-    <p class="lead">Vier keuzes, een vaste tijd en je ziet meteen wat het kost. Betalen doe je ter plekke.</p>
-    <div class="book">
-      <form class="panel" id="bookForm" novalidate>
-        <div class="step done" id="s1">
-          <h3><i>1</i>Je auto</h3>
-          <div class="car-stage" id="carStage">
-            <svg viewBox="0 0 420 150" aria-hidden="true">
-              <defs><linearGradient id="glint" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-              <clipPath id="carClip"><path id="carClipPath" d=""/></clipPath></defs>
-              <path class="body" id="carBody" d="M30 112 L30 96 Q32 86 48 82 L104 72 L150 40 Q158 34 172 34 L268 34 Q282 34 292 44 L326 74 L376 82 Q392 86 392 98 L392 112 Z"/>
-              <rect class="glint" x="0" y="20" width="140" height="100" clip-path="url(#carClip)"/>
-              <circle class="wheel" id="w1" cx="110" cy="114" r="22"/>
-              <circle class="wheel" id="w2" cx="318" cy="114" r="22"/>
-              <line x1="10" y1="137" x2="410" y2="137" stroke="#34363b" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="seg" role="group" aria-label="Type auto">
-            <button type="button" data-veh="auto" aria-pressed="true">Auto</button>
-            <button type="button" data-veh="suv" aria-pressed="false">SUV</button>
-            <button type="button" data-veh="bus" aria-pressed="false">Busje</button>
-          </div>
-        </div>
-        <div class="step" id="s2">
-          <h3><i>2</i>De wasbeurt</h3>
-          <div class="pk" id="pkgs" role="group" aria-label="Wasbeurt"></div>
-          <label class="check" id="pickupBox" hidden><input type="checkbox" id="pickup"><span><strong>Ophalen en terugbrengen</strong><br>Binnen 15 km. €15 voor ophalen, €15 voor terugbrengen.</span></label>
-        </div>
-        <div class="step" id="s3">
-          <h3><i>3</i>Dag en tijd</h3>
-          <div class="days" id="days" role="group" aria-label="Dag"></div>
-          <div class="times" id="times" role="group" aria-label="Tijd"></div>
-          <p class="hint" id="timeHint"></p>
-        </div>
-        <div class="step" id="s4">
-          <h3><i>4</i>Je gegevens</h3>
-          <div class="fields">
-            <label>Naam<input id="fName" autocomplete="name"></label>
-            <label>Telefoon<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel"></label>
-            <label>Kenteken (handig, niet verplicht)<input id="fPlate" autocapitalize="characters" placeholder="bijv. 12-ABC-3"></label>
-          </div>
-          <p class="err" id="err" role="alert"></p>
-        </div>
-      </form>
 
-      <aside class="ticket" id="ticket" aria-live="polite">
-        <h4>Wasbon <small id="tNo">nog niet geboekt</small></h4>
-        <span class="stamp">Geboekt</span>
-        <dl>
-          <dt>Auto</dt><dd id="tVeh">Auto</dd>
-          <dt>Wasbeurt</dt><dd id="tPkg" class="empty">kies hiernaast</dd>
-          <dt>Duur</dt><dd id="tDur" class="empty">-</dd>
-          <dt>Wanneer</dt><dd id="tWhen" class="empty">kies een tijd</dd>
-          <dt>Ophalen</dt><dd id="tPick">nee</dd>
-        </dl>
-        <div class="total"><small>Totaal vanaf</small><span class="odo" id="odo" aria-label="totaalprijs"></span></div>
-        <p class="pay">Je betaalt ter plekke, met pin of contant.</p>
-        <a class="btn btn-red" id="confirm" href="#" aria-disabled="true">Boeking bevestigen</a>
-        <p class="walkin">Alleen een quick service? Dan kun je ook gewoon binnenrijden.</p>
-      </aside>
+
+<section class="fy" id="tiktok">
+  <div class="wrap fy-top">
+    <div>
+      <h2 class="h2">Uit de garage</h2>
     </div>
+    <p>Zo ziet het eruit als je bij ons binnenrijdt. Alles gefilmd in onze eigen garage.</p>
+  </div>
+
+  <div class="wall desk" id="wall">
+    <figure class="phone" style="--ry:14deg;--ty:40px"><div class="clip" data-tt="7717633519408762134"></div></figure>
+    <figure class="phone" style="--ry:7deg;--ty:10px"><div class="clip" data-tt="7657540930072775958"></div></figure>
+    <figure class="phone" style="--ty:-10px"><div class="clip" data-tt="7717073748234407190"></div></figure>
+    <figure class="phone" style="--ry:-7deg;--ty:10px"><div class="clip" data-tt="7717690477012667670"></div></figure>
+    <figure class="phone" style="--ry:-14deg;--ty:40px"><div class="clip" data-tt="7718530127541308694"></div></figure>
+  </div>
+  <div class="wall-row" id="wallRow">
+    <figure class="phone"><div class="clip" data-tt="7657540930072775958"></div></figure>
+    <figure class="phone"><div class="clip" data-tt="7717633519408762134"></div></figure>
+    <figure class="phone"><div class="clip" data-tt="7717690477012667670"></div></figure>
+  </div>
+
+  <div class="wrap fy-foot">
+    <p>Wil je jouw auto in de volgende video? Zeg het als je binnenrijdt.</p>
+    <a class="btn btn-line" href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">Volg @washandgo.nl</a>
   </div>
 </section>
 
@@ -653,11 +656,6 @@ footer a{color:#fff}
     hero.addEventListener('touchend',function(){lx=ly=null});
     window.addEventListener('scroll',function(){if(window.scrollY>window.innerHeight*.6){fc.style.transition='opacity .8s';fc.style.opacity=0}},{passive:true});
   })();
-
-  // ---------- like counter ----------
-  (function(){var el=$('count'),to=+el.dataset.to,done=false;function fmt(n){return Math.round(n).toLocaleString('nl-NL')}
-    if(RM||!('IntersectionObserver' in window))return;el.textContent='0';
-    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;o.disconnect();var s=null;function f(ts){if(!s)s=ts;var t=Math.min(1,(ts-s)/1800),v=1-Math.pow(1-t,4);el.textContent=fmt(to*v);if(t<1)requestAnimationFrame(f)}requestAnimationFrame(f)}})},{threshold:.4}).observe(el)})();
 
   // ---------- wall tilt on scroll ----------
   (function(){if(RM)return;var wall=$('wall');if(!wall)return;var ph=wall.querySelectorAll('.phone');
