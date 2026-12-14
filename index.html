@@ -634,7 +634,7 @@ footer a{color:#fff}
     // wiper geometry
     var px=W*.5,py=H*1.1,L=Math.hypot(W*.5,H*1.1)*1.03,r0=L*.08;
     function bladePts(a){var ca=Math.cos(a),sa=Math.sin(a);return [px+ca*r0,py+sa*r0,px+ca*L,py+sa*L]}
-    function erase(a1,a2){var p=bladePts(a1),q=bladePts(a2);fx.save();fx.globalCompositeOperation='destination-out';fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(p[2],p[3]);fx.lineTo(q[2],q[3]);fx.lineTo(q[0],q[1]);fx.closePath();fx.fill();fx.restore()}
+    function erase(a1,a2){var p=bladePts(a1),q=bladePts(a2);fx.save();fx.globalCompositeOperation='destination-out';fx.fillStyle='#000';fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(p[2],p[3]);fx.lineTo(q[2],q[3]);fx.lineTo(q[0],q[1]);fx.closePath();fx.fill();fx.restore()}
     function drawWiper(a){wx.clearRect(0,0,W,H);var p=bladePts(a);wx.lineCap='round';wx.strokeStyle='#1a1b1d';wx.lineWidth=Math.max(6,W*.006);wx.beginPath();wx.moveTo(px,py);wx.lineTo(p[2]-(p[2]-px)*.04,p[3]-(p[3]-py)*.04);wx.stroke();wx.strokeStyle='#0b0b0c';wx.lineWidth=Math.max(9,W*.009);wx.beginPath();wx.moveTo(p[0],p[1]);wx.lineTo(p[2],p[3]);wx.stroke();wx.strokeStyle='rgba(255,255,255,.18)';wx.lineWidth=2;wx.beginPath();wx.moveTo(p[0],p[1]);wx.lineTo(p[2],p[3]);wx.stroke()}
     var A0=Math.PI*.995,A1=Math.PI*2.005,start=null,last=A0,D=1700;
     function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
@@ -645,7 +645,7 @@ footer a{color:#fff}
     setTimeout(function(){requestAnimationFrame(frame)},500);
     // wipe with finger or mouse
     var lx=null,ly=null,rub=0;
-    function wipe(x,y){fx.save();fx.globalCompositeOperation='destination-out';fx.lineCap='round';fx.lineJoin='round';fx.lineWidth=W<700?70:110;fx.beginPath();fx.moveTo(lx==null?x:lx,ly==null?y:ly);fx.lineTo(x,y);fx.stroke();fx.restore();lx=x;ly=y;rub++;if(rub>140){fc.style.transition='opacity 1.2s';fc.style.opacity=0}}
+    function wipe(x,y){fx.save();fx.globalCompositeOperation='destination-out';fx.strokeStyle='#000';fx.lineCap='round';fx.lineJoin='round';fx.lineWidth=W<700?70:110;fx.beginPath();fx.moveTo(lx==null?x:lx,ly==null?y:ly);fx.lineTo(x,y);fx.stroke();fx.restore();lx=x;ly=y;rub++;if(rub>140){fc.style.transition='opacity 1.2s';fc.style.opacity=0}}
     hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();if(e.pointerType==='mouse'||e.buttons){wipe(e.clientX-r.left,e.clientY-r.top)}});
     hero.addEventListener('pointerleave',function(){lx=ly=null});
     hero.addEventListener('pointerup',function(){lx=ly=null});
