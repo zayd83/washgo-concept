@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 /* TikTok as silent footage */
 .clip{position:absolute;inset:0;overflow:hidden;background:#000}
 .clip iframe{position:absolute;top:50%;left:50%;width:max(100%, calc(var(--h,100vh) * .5625));aspect-ratio:9/16;height:auto;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .clip:after{content:"";position:absolute;inset:0}
 
 /* concept strip */
@@ -300,7 +301,7 @@ footer a{color:#fff}
 </nav>
 
 <header class="hero" id="top">
-  <div class="clip" data-tt="7664579309692259586" data-now="1"></div>
+  <div class="clip" data-tt="7664579309692259586" data-src="clips/box-uit.mp4" data-poster="clips/box-uit.jpg" data-now="1"></div>
   <canvas id="foam" aria-hidden="true"></canvas>
   <canvas id="wiper" aria-hidden="true"></canvas>
   <span class="wipe-hint" id="hint">veeg zelf verder</span>
@@ -495,16 +496,16 @@ footer a{color:#fff}
   </div>
 
   <div class="wall desk" id="wall">
-    <figure class="phone" style="--ry:14deg;--ty:40px"><div class="clip" data-tt="7717633519408762134"></div></figure>
-    <figure class="phone" style="--ry:7deg;--ty:10px"><div class="clip" data-tt="7657540930072775958"></div></figure>
-    <figure class="phone" style="--ty:-10px"><div class="clip" data-tt="7717073748234407190"></div></figure>
-    <figure class="phone" style="--ry:-7deg;--ty:10px"><div class="clip" data-tt="7717690477012667670"></div></figure>
-    <figure class="phone" style="--ry:-14deg;--ty:40px"><div class="clip" data-tt="7718530127541308694"></div></figure>
+    <figure class="phone" style="--ry:14deg;--ty:40px"><div class="clip" data-tt="7674971273281228064" data-src="clips/rs6-bord.mp4" data-poster="clips/rs6-bord.jpg"></div></figure>
+    <figure class="phone" style="--ry:7deg;--ty:10px"><div class="clip" data-tt="7657540930072775958" data-src="clips/straat-rs3.mp4" data-poster="clips/straat-rs3.jpg"></div></figure>
+    <figure class="phone" style="--ty:-10px"><div class="clip" data-tt="7717073748234407190" data-src="clips/garage-1.mp4" data-poster="clips/garage-1.jpg"></div></figure>
+    <figure class="phone" style="--ry:-7deg;--ty:10px"><div class="clip" data-tt="7717690477012667670" data-src="clips/garage-2.mp4" data-poster="clips/garage-2.jpg"></div></figure>
+    <figure class="phone" style="--ry:-14deg;--ty:40px"><div class="clip" data-tt="7718530127541308694" data-src="clips/garage-3.mp4" data-poster="clips/garage-3.jpg"></div></figure>
   </div>
   <div class="wall-row" id="wallRow">
-    <figure class="phone"><div class="clip" data-tt="7657540930072775958"></div></figure>
-    <figure class="phone"><div class="clip" data-tt="7717633519408762134"></div></figure>
-    <figure class="phone"><div class="clip" data-tt="7717690477012667670"></div></figure>
+    <figure class="phone"><div class="clip" data-tt="7657540930072775958" data-src="clips/straat-rs3.mp4" data-poster="clips/straat-rs3.jpg"></div></figure>
+    <figure class="phone"><div class="clip" data-tt="7602933747649940769" data-src="clips/straat-zwart.mp4" data-poster="clips/straat-zwart.jpg"></div></figure>
+    <figure class="phone"><div class="clip" data-tt="7717690477012667670" data-src="clips/garage-2.mp4" data-poster="clips/garage-2.jpg"></div></figure>
   </div>
 
   <div class="wrap fy-foot">
@@ -559,7 +560,7 @@ footer a{color:#fff}
 </section>
 
 <section class="final">
-  <div class="clip" data-tt="7717073748234407190"></div>
+  <div class="clip" data-tt="7717073748234407190" data-src="clips/garage-1.mp4" data-poster="clips/garage-1.jpg"></div>
   <div class="in">
     <h2>Tot zo.</h2>
     <p>De deur staat open tot <span id="closeTxt">19:00</span>. Rij binnen, of boek een tijd en sla de rij over.</p>
@@ -598,7 +599,20 @@ footer a{color:#fff}
 
   // ---------- TikTok clips as silent loops ----------
   var Q='autoplay=1&loop=1&muted=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0';
-  function load(c){if(c.dataset.done)return;c.dataset.done=1;var f=document.createElement('iframe');f.title='Video van Wash & Go';f.allow='autoplay; encrypted-media';f.tabIndex=-1;f.src='https://www.tiktok.com/player/v1/'+c.dataset.tt+'?'+Q;c.insertBefore(f,c.firstChild)}
+  function frame(c){var f=document.createElement('iframe');f.title='Video van Wash & Go';f.allow='autoplay; encrypted-media';f.tabIndex=-1;f.src='https://www.tiktok.com/player/v1/'+c.dataset.tt+'?'+Q;c.insertBefore(f,c.firstChild)}
+  // Eigen bestand (data-src) gaat voor. Bestaat het nog niet, dan valt de clip terug op de TikTok-speler.
+  function load(c){if(c.dataset.done)return;c.dataset.done=1;
+    if(!c.dataset.src){frame(c);return}
+    var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';v.disablePictureInPicture=true;v.setAttribute('aria-label','Video van Wash & Go');
+    if(c.dataset.poster)v.poster=c.dataset.poster;
+    var gone=false;function back(){if(gone)return;gone=true;if(v.parentNode)v.parentNode.removeChild(v);frame(c)}
+    v.addEventListener('error',back);
+    var src=document.createElement('source');src.src=c.dataset.src;src.type='video/mp4';src.addEventListener('error',back);v.appendChild(src);
+    c.insertBefore(v,c.firstChild);
+    function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go();else v.pause()})},{threshold:.2}).observe(c)}else go();
+    ['touchend','click','scroll'].forEach(function(n){window.addEventListener(n,function(){var r=c.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<window.innerHeight)go()},{passive:true})});
+  }
   var clips=document.querySelectorAll('.clip[data-tt]');
   clips.forEach(function(c){if(c.dataset.now)load(c)});
   if('IntersectionObserver' in window){
@@ -608,8 +622,9 @@ footer a{color:#fff}
 
   // ---------- nav + dock ----------
   var nav=$('nav'),dock=$('dock');
-  function onScroll(){var y=window.scrollY;nav.classList.toggle('solid',y>40);dock.classList.toggle('on',y>window.innerHeight*.7)}
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var bar=document.querySelector('.concept');
+  function onScroll(){var y=window.scrollY;nav.classList.toggle('solid',y>40);if(bar){nav.style.transition='background .25s';nav.style.top=Math.max(0,Math.round(bar.getBoundingClientRect().bottom))+'px'}dock.classList.toggle('on',y>window.innerHeight*.7)}
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
 
   // ---------- open status ----------
   (function(){var h=HOURS[NOW.dow],txt=$('openTxt'),lamp=$('lamp');var row=document.querySelector('#hours tr[data-d="'+NOW.dow+'"]');if(row)row.classList.add('today');
@@ -744,3 +759,5 @@ footer a{color:#fff}
 </script>
 </body>
 </html>
+
+successfully downloaded text file (SHA: ceb0ed0a4f10f95d6610a0f2e24146790c1f09e2)
