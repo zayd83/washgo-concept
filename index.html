@@ -3,721 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wash & Go | Handwas en detailing aan de Aelbrechtskade, Rotterdam</title>
-<meta name="description" content="Handwas en auto detailing in Rotterdam-West. Rij gewoon binnen of boek een vaste tijd. Quick service vanaf €50, elke dag open.">
+<title>Wash & Go | Handwas en detailing aan de Aelbrechtskade in Rotterdam</title>
+<meta name="description" content="Handwas en auto detailing in Rotterdam-West. Rij binnen zonder afspraak, quick service vanaf €50 in 45 minuten. Elke dag open, Aelbrechtskade 12B.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#111214">
-<link rel="icon" href="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/6fff9e79-7f6b-4384-64ff-f1de1f481f00/publicContain">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --night:#111214;
-  --asphalt:#1c1d1f;
-  --foam:#f2f4f3;
-  --concrete:#dfe3e2;
-  --mute:#596066;
-  --red:#d7191f;
-  --red-dark:#a90f14;
-  --ink:#16171a;
-  --sign:"Big Shoulders Display", Impact, sans-serif;
-  --body:"Instrument Sans", system-ui, sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{overflow-x:clip}
-body{background:var(--foam);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
-img,iframe{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-::selection{background:var(--red);color:#fff}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid transparent;transition:background .15s, transform .12s}
-.btn:active{transform:scale(.98)}
-.btn-red{background:var(--red);color:#fff}
-.btn-red:hover{background:var(--red-dark)}
-.btn-white{background:#fff;color:var(--ink)}
-.btn-line{border-color:currentColor}
-.btn-line:hover{background:rgba(127,127,127,.15)}
-
-/* TikTok as silent footage */
-.clip{position:absolute;inset:0;overflow:hidden;background:#000}
-.clip iframe{position:absolute;top:50%;left:50%;width:max(100%, calc(var(--h,100vh) * .5625));aspect-ratio:9/16;height:auto;transform:translate(-50%,-50%);border:0;pointer-events:none}
-.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.clip:after{content:"";position:absolute;inset:0}
-
-/* concept strip */
-.concept{position:relative;z-index:70;background:#fff;font-size:13.5px;text-align:center;padding:9px 16px}
-.concept a{font-weight:700;color:var(--red)}
-
-/* nav */
-.nav{position:fixed;left:0;right:0;top:38px;z-index:60;transition:top .25s, background .25s}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 26px/1 var(--sign);color:#fff;letter-spacing:.02em}
-.brand img{width:42px;height:42px;object-fit:contain}
-.nav ul{display:none;list-style:none;gap:30px;font-weight:600;font-size:15px;color:#fff}
-.nav ul a{text-decoration:none;opacity:.85}
-.nav ul a:hover{opacity:1}
-.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
-.nav.solid{top:0;background:rgba(17,18,20,.94);backdrop-filter:blur(10px)}
-
-/* HERO */
-.hero{position:relative;height:100svh;min-height:620px;color:#fff;--h:max(100svh,620px);overflow:hidden;touch-action:pan-y}
-.hero .clip:after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.78) 100%)}
-#foam,#wiper{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding-bottom:34px;pointer-events:none}
-.hero-txt .wrap{display:grid;gap:22px;align-items:end}
-.hero-txt a,.hero-txt button{pointer-events:auto}
-.hero h1{font:900 clamp(66px,min(14vw,16svh),200px)/.84 var(--sign);text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 4px 40px rgba(0,0,0,.35)}
-.hero h1 span{display:block;white-space:nowrap}
-.hero-side{display:grid;gap:16px;max-width:380px}
-.status{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
-.lamp{width:10px;height:10px;border-radius:50%;background:#3ddc6f;box-shadow:0 0 12px #3ddc6f;flex:none}
-.lamp.off{background:#8a9095;box-shadow:none}
-.hero-side p{color:#e7eaec;font-size:17px}
-.hero-side .ctas{display:flex;flex-wrap:wrap;gap:10px}
-.hero-side .btn-line{color:#fff}
-.wipe-hint{position:absolute;z-index:3;top:120px;right:24px;font:600 26px/1 Caveat,cursive;color:#fff;transform:rotate(-4deg);opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.wipe-hint.on{opacity:1}
-
-/* facts strip */
-.facts{background:var(--night);color:#fff;border-bottom:1px solid #26282b}
-.facts .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
-.fact{padding:22px 0;border-right:1px solid #26282b;padding-left:18px}
-.fact:nth-child(2n){border-right:0}
-.fact b{display:block;font:900 34px/1 var(--sign)}
-.fact span{font-size:14px;color:#a8aeb2}
-
-section{scroll-margin-top:70px}
-.h2{font:900 clamp(46px,7.4vw,104px)/.88 var(--sign);text-transform:uppercase}
-.lead{font-size:18px;color:#3d4246;max-width:52ch;margin-top:18px}
-
-/* FOR YOU WALL */
-.fy{background:var(--night);color:#fff;padding:110px 0 120px;overflow:hidden}
-.fy-top{display:grid;gap:20px;align-items:end;margin-bottom:56px}
-.count{font:900 clamp(72px,15vw,210px)/.8 var(--sign);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.fy-top p{color:#a8aeb2;max-width:44ch;font-size:18px}
-.wall{display:flex;gap:18px;justify-content:center;perspective:1400px;padding:0 20px}
-.phone{position:relative;flex:none;width:min(240px,58vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.08);transform:translateY(var(--ty,0)) rotateY(var(--ry,0deg));transition:transform .2s linear}
-.phone .clip{--h:auto}
-.phone .clip iframe{width:100%}
-.phone figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));display:flex;justify-content:space-between;align-items:end;font-size:13px}
-.phone figcaption b{font:900 26px/1 var(--sign)}
-.wall-row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 20px 20px}
-.wall-row::-webkit-scrollbar{display:none}
-.wall-row .phone{scroll-snap-align:center}
-.fy-foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:46px;padding-top:26px;border-top:1px solid #2a2c30}
-.fy-foot p{color:#a8aeb2}
-.fy .btn-line{color:#fff}
-
-/* PRICES */
-.prices{padding:110px 0;background:var(--foam)}
-.switch{display:inline-flex;background:#fff;border-radius:999px;padding:5px;margin:34px 0 30px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.switch button{padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute)}
-.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.tiers{display:grid;gap:14px}
-.tier{position:relative;background:#fff;border-radius:18px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;transition:border-color .15s, transform .15s}
-.tier:hover{border-color:var(--ink)}
-.tier h3{font:900 34px/1 var(--sign);text-transform:uppercase}
-.tier .dur{font-size:14px;color:var(--mute)}
-.tier .pr{font:900 54px/1 var(--sign);margin:14px 0 6px;display:flex;align-items:baseline;gap:6px}
-.tier .pr small{font:600 14px var(--body);color:var(--mute)}
-.tier ul{list-style:none;font-size:15px;color:#3d4246;display:grid;gap:6px;margin:8px 0 18px}
-.tier li{padding-left:20px;position:relative}
-.tier li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;border:2px solid var(--red)}
-.tier .btn{margin-top:auto}
-.tier.dark{background:var(--asphalt);color:#fff}
-.tier.dark .dur,.tier.dark .pr small{color:#a8aeb2}
-.tier.dark ul{color:#d5d9db}
-.veh-pick{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
-.veh-pick button{border:1.5px solid var(--concrete);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600}
-.veh-pick button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.stamp-note{display:inline-block;transform:rotate(-3deg);border:2px solid var(--red);color:var(--red);border-radius:8px;padding:6px 10px;font:800 15px/1.1 var(--sign);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px}
-.pas-intro{max-width:60ch;color:#3d4246;margin-bottom:18px}
-[hidden]{display:none!important}
-
-/* BOOKING */
-.booking{background:var(--night);color:#fff;padding:110px 0}
-.booking .lead{color:#a8aeb2}
-.book{display:grid;gap:26px;margin-top:46px;align-items:start}
-.book>*{min-width:0}
-.panel{background:#1b1c1f;border-radius:22px;padding:26px 22px;border:1px solid #2a2c30}
-.step{padding:22px 0;border-bottom:1px solid #2a2c30}
-.step:first-child{padding-top:0}
-.step:last-child{border-bottom:0;padding-bottom:0}
-.step h3{display:flex;align-items:center;gap:12px;font:800 24px/1 var(--sign);text-transform:uppercase;letter-spacing:.03em;margin-bottom:16px}
-.step h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #4a4d52;font:800 16px/1 var(--sign)}
-.step.done h3 i{background:var(--red);border-color:var(--red)}
-.car-stage{position:relative;height:150px;margin-bottom:12px}
-.car-stage svg{width:100%;height:100%}
-.car-stage path.body{fill:#2b2d31;stroke:#d5d9db;stroke-width:2.2;transition:d .5s cubic-bezier(.6,0,.2,1)}
-.car-stage .wheel{fill:#111214;stroke:#d5d9db;stroke-width:2.2;transition:cx .5s cubic-bezier(.6,0,.2,1)}
-.car-stage .glint{fill:url(#glint);opacity:0}
-.car-stage.shine .glint{animation:glint 1.1s ease-out}
-@keyframes glint{0%{opacity:1;transform:translateX(-60%)}100%{opacity:1;transform:translateX(160%)}}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#111214;border-radius:14px;padding:5px}
-.seg button{padding:12px 6px;border-radius:10px;font-weight:600;font-size:15px;color:#a8aeb2}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--ink)}
-.pk{display:grid;gap:8px}
-.pk button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;border:1.5px solid #34363b;border-radius:14px;padding:14px 16px;transition:border-color .12s, background .12s}
-.pk button:hover{border-color:#6b7076}
-.pk button[aria-pressed="true"]{border-color:#fff;background:#25272b}
-.pk strong{font-weight:600}
-.pk em{font-style:normal;font:800 22px/1 var(--sign);text-align:right}
-.pk span{grid-column:1/-1;font-size:14px;color:#a8aeb2}
-.check{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px 16px;border:1.5px dashed #4a4d52;border-radius:14px;font-size:15px}
-.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red)}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#3a3d42 transparent}
-.day{flex:none;width:64px;scroll-snap-align:start;border:1.5px solid #34363b;border-radius:14px;padding:9px 4px;text-align:center}
-.day small{display:block;font-size:12px;color:#a8aeb2}
-.day b{display:block;font:800 26px/1.05 var(--sign)}
-.day[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
-.day[aria-pressed="true"] small{color:var(--mute)}
-.day:disabled{opacity:.3;cursor:not-allowed}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:14px}
-.time{border:1.5px solid #34363b;border-radius:12px;padding:11px 0;font-weight:600}
-.time[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
-.hint{font-size:14px;color:#a8aeb2;margin-top:12px}
-.fields{display:grid;gap:12px}
-.fields label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d5d9db}
-.fields input{font:inherit;font-size:16px;border:1.5px solid #34363b;border-radius:12px;padding:13px 14px;background:#111214;color:#fff}
-.fields input:focus{border-color:#fff;outline:none}
-.err{color:#ff6b6f;font-size:14px;font-weight:600;margin-top:10px;min-height:1em}
-
-/* receipt */
-.ticket{position:sticky;top:84px;background:#fffdf7;color:var(--ink);border-radius:6px;padding:28px 24px 22px;box-shadow:0 30px 60px rgba(0,0,0,.5);font-size:15px;
-  -webkit-mask:radial-gradient(circle 10px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 10px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat}
-.ticket h4{font:900 36px/1 var(--sign);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
-.ticket h4 small{font:600 13px var(--body);color:var(--mute)}
-.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:18px 0;padding:16px 0;border-top:2px dashed #cfd3d3;border-bottom:2px dashed #cfd3d3}
-.ticket dt{color:var(--mute)}
-.ticket dd{text-align:right;font-weight:600}
-.ticket dd.empty{color:#a3a9ab;font-weight:400}
-.total{display:flex;justify-content:space-between;align-items:center}
-.total small{font-size:14px;color:var(--mute)}
-.odo{display:inline-flex;align-items:center;background:var(--night);color:#fff;border-radius:8px;padding:6px 10px;font:900 40px/1 var(--sign)}
-.odo .d{display:inline-block;height:1em;overflow:hidden;width:.56em;text-align:center}
-.odo .d i{display:block;font-style:normal;transition:transform .7s cubic-bezier(.4,0,.2,1)}
-.odo .d i b{display:block;height:1em;font-weight:900}
-.odo .eur{margin-right:4px;color:#ff4d52}
-.ticket .pay{font-size:13.5px;color:var(--mute);margin-top:10px}
-.ticket .btn{width:100%;margin-top:18px}
-.ticket .btn[aria-disabled="true"]{background:#c9cecf;pointer-events:none}
-.stamp{display:none;position:absolute;right:16px;top:64px;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);padding:6px 10px;border-radius:6px;font:900 22px/1 var(--sign);text-transform:uppercase;letter-spacing:.04em}
-.ticket.ok .stamp{display:block;animation:stamp .25s ease-out}
-@keyframes stamp{from{transform:rotate(-12deg) scale(1.7);opacity:0}}
-.walkin{margin-top:16px;font-size:14.5px;color:#3d4246}
-
-/* REVIEWS */
-.revs{padding:110px 0 100px;background:var(--foam);overflow:hidden}
-.score{display:flex;align-items:center;gap:18px;margin-top:22px}
-.score b{font:900 96px/.8 var(--sign)}
-.score span{color:var(--mute);font-size:15px}
-.stars{color:#f5b301;letter-spacing:3px;font-size:18px}
-.marquee{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite;margin-top:46px}
-.marquee.rev{animation-direction:reverse;margin-top:16px}
-.marquee:hover{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
-.rv{width:360px;flex:none;background:#fff;border-radius:18px;padding:22px 22px 18px}
-.rv p{font-size:16.5px;margin:8px 0 12px}
-.rv small{color:var(--mute)}
-.photos{display:grid;gap:14px;margin-top:70px}
-.photos figure{border-radius:18px;overflow:hidden;background:var(--concrete);aspect-ratio:4/5}
-.photos img{width:100%;height:100%;object-fit:cover}
-.note{font:600 30px/1.1 Caveat,cursive;color:var(--red-dark);display:inline-block;transform:rotate(-3deg)}
-
-/* VISIT + FINAL */
-.visit{background:#fff;padding:100px 0}
-.visit-in{display:grid;gap:40px}
-.addr{font:900 clamp(48px,7vw,96px)/.88 var(--sign);text-transform:uppercase}
-.hours{width:100%;border-collapse:collapse;font-size:16px}
-.hours td{padding:12px 0;border-bottom:1px solid var(--concrete)}
-.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.hours tr.today td{font-weight:700}
-.hours tr.today td:first-child:after{content:" vandaag";color:var(--red);font-weight:600}
-details{border-bottom:1px solid var(--concrete);padding:18px 0}
-summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:800 26px/1 var(--sign);color:var(--red)}
-details[open] summary:after{content:"–"}
-details p{margin-top:10px;color:#3d4246;max-width:62ch}
-.final{position:relative;height:88svh;min-height:520px;color:#fff;--h:max(88svh,520px);display:flex;align-items:center;justify-content:center;text-align:center}
-.final .clip:after{background:rgba(0,0,0,.55)}
-.final .in{position:relative;z-index:2;padding:0 20px}
-.final h2{font:900 clamp(70px,15vw,220px)/.82 var(--sign);text-transform:uppercase}
-.final p{margin:20px auto 28px;max-width:40ch;font-size:18px;color:#e7eaec}
-footer{background:var(--night);color:#a8aeb2;padding:42px 0 120px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-footer strong{color:#fff;font:900 28px/1 var(--sign);display:block;margin-bottom:6px}
-footer a{color:#fff}
-.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:65;display:grid;grid-template-columns:1fr 1.3fr;gap:8px;transform:translateY(140%);transition:transform .3s}
-.dock.on{transform:none}
-.dock .btn{box-shadow:0 12px 30px rgba(0,0,0,.4)}
-
-@media (min-width:760px){
-  .facts .wrap{grid-template-columns:repeat(4,1fr)}
-  .fact:nth-child(2n){border-right:1px solid #26282b}
-  .fact:last-child{border-right:0}
-  .tiers{grid-template-columns:repeat(3,1fr)}
-  .tiers.two{grid-template-columns:repeat(2,1fr);max-width:860px}
-  .photos{grid-template-columns:1.2fr 1fr 1fr}
-}
-@media (min-width:1000px){
-  .nav ul{display:flex}
-  .hero-txt .wrap{grid-template-columns:1fr auto}
-  .fy-top{grid-template-columns:1fr auto}
-  .book{grid-template-columns:1.4fr .8fr}
-  .panel{padding:34px 34px}
-  .visit-in{grid-template-columns:1.1fr .9fr}
-  .dock{display:none}
-  footer{padding-bottom:42px}
-  .wall-row{display:none}
-}
-@media (max-width:999px){ .wall.desk{display:none} }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  #foam,#wiper,.wipe-hint{display:none}
-}
-</style>
-</head>
+<meta name="theme-color" content="#14171a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wash & Go | Handwas en detailing aan de Aelbrechtskade in Rotterdam">
+<meta property="og:description" content="Handwas en auto detailing in Rotterdam-West. Rij binnen zonder afspraak, quick service vanaf €50 in 45 minuten. Elke dag open, Aelbrechtskade 12B.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:locale" content="nl_NL">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="instrumentsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoWash", "name": "Wash & Go", "image": "https://www.washanddgo.nl/og.jpg", "telephone": "+31639318851", "email": "Poetsbedrijf.washgo@hotmail.com", "url": "https://www.washanddgo.nl/", "priceRange": "€20 - €500", "address": {"@type": "PostalAddress", "streetAddress": "Aelbrechtskade 12B", "postalCode": "3022 HK", "addressLocality": "Rotterdam", "addressCountry": "NL"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "19:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "18:00"}], "sameAs": ["https://www.tiktok.com/@washandgo.nl"]}</script></head>
 <body>
-
-
-<nav class="nav" id="nav" aria-label="Hoofdmenu">
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/6fff9e79-7f6b-4384-64ff-f1de1f481f00/publicContain" alt="">Wash & Go</a>
-    <ul>
-      <li><a href="#boeken">Boeken</a></li>
-      <li><a href="#prijzen">Prijzen</a></li>
-      <li><a href="#tiktok">In de garage</a></li>
-      <li><a href="#langskomen">Route en tijden</a></li>
-    </ul>
-    <a class="btn btn-red" href="#boeken">Boek een tijd</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="clip" data-src="clip-box-uit.mp4" data-poster="clip-box-uit.jpg" data-now="1"></div>
-  <canvas id="foam" aria-hidden="true"></canvas>
-  <canvas id="wiper" aria-hidden="true"></canvas>
-  <span class="wipe-hint" id="hint">veeg zelf verder</span>
-  <div class="hero-txt">
-    <div class="wrap">
-      <h1><span>Rij binnen.</span><span>Rij schoon</span><span>weg.</span></h1>
-      <div class="hero-side">
-        <p class="status"><span class="lamp" id="lamp"></span><span id="openTxt">Elke dag open</span></p>
-        <p>Handwas en detailing aan de Aelbrechtskade in Rotterdam. Kom gewoon langs, of zet je auto in de agenda en sla de rij over.</p>
-        <div class="ctas">
-          <a class="btn btn-red" href="#boeken">Boek een tijd</a>
-          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route</a>
-        </div>
-      </div>
+    <a class="merk" href="index.html"><img src="logo.png" alt="" width="42" height="42">Wash &amp; Go</a>
+    <nav aria-label="Hoofdmenu"><ul><li><a href="prijzen.html">Prijzen</a></li><li><a href="detailing.html">Detailing</a></li><li><a href="garage.html">De garage</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <div class="acties">
+      <a class="btn btn-rood" href="boeken.html">Boek een tijd</a>
+      <button class="menu-knop" id="menuKnop" type="button" aria-expanded="false" aria-controls="menu"><i><b></b><b></b><b></b></i>Menu</button>
     </div>
   </div>
 </header>
-
-<div class="facts">
-  <div class="wrap">
-    <div class="fact"><b>4,9</b><span>gemiddeld op Google</span></div>
-    <div class="fact"><b>Geen afspraak</b><span>rij gewoon binnen</span></div>
-    <div class="fact"><b>45 min</b><span>quick service, met thee</span></div>
-    <div class="fact"><b>7 dagen</b><span>per week open</span></div>
-  </div>
+<div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-top"><a class="merk" href="index.html"><img src="logo.png" alt="" width="42" height="42">Wash &amp; Go</a><button class="menu-knop" id="menuDicht" type="button">Sluiten</button></div>
+  <nav aria-label="Menu"><a href="index.html" aria-current="page">Home</a><a href="prijzen.html">Prijzen</a><a href="detailing.html">Detailing</a><a href="garage.html">De garage</a><a href="contact.html">Contact</a><a href="boeken.html">Boeken</a></nav>
+  <div class="onder"><p class="status"><span class="lamp"></span><span data-open></span></p><a class="btn btn-rood" href="boeken.html">Boek een tijd</a><a class="btn btn-lijn" href="tel:+31639318851">Bel 06 39 31 88 51</a></div>
 </div>
 
-<main>
+<main id="inhoud">
+<section class="hero" aria-label="Welkom">
+  <div class="clip" data-src="clip-box-uit.mp4" data-poster="clip-box-uit.jpg" data-nu="1"></div>
+  <canvas id="schuim" aria-hidden="true"></canvas>
+  <canvas id="wisser" aria-hidden="true"></canvas>
+  <div class="hero-txt">
+    <div class="wrap">
+      <h1><span>Rij binnen.</span><span>Rij schoon</span><span>weg.</span></h1>
+      <div class="hero-kant">
+        <p class="status"><span class="lamp"></span><span data-open>Elke dag open</span></p>
+        <p>Handwas en detailing aan de Aelbrechtskade in Rotterdam. Kom gewoon langs, of vraag een vaste tijd aan voor een groter pakket.</p>
+        <div class="knoppen"><a class="btn btn-rood" href="boeken.html">Boek een tijd</a><a class="btn btn-lijn" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="booking" id="boeken">
+<div class="feiten"><div class="wrap">
+  <div class="feit"><b>4,9</b><span>gemiddeld op Google</span></div>
+  <div class="feit"><b>Geen afspraak</b><span>voor de quick service</span></div>
+  <div class="feit"><b>45 min</b><span>quick service, met thee</span></div>
+  <div class="feit"><b>7 dagen</b><span>per week open</span></div>
+</div></div>
+
+<section class="blok" aria-labelledby="t-twee">
   <div class="wrap">
-    <h2 class="h2">Zet je auto<br>in de agenda</h2>
-    <p class="lead">Vier keuzes, een vaste tijd en je ziet meteen wat het kost. Betalen doe je ter plekke.</p>
-    <div class="book">
-      <form class="panel" id="bookForm" novalidate>
-        <div class="step done" id="s1">
-          <h3><i>1</i>Je auto</h3>
-          <div class="car-stage" id="carStage">
-            <svg viewBox="0 0 420 150" aria-hidden="true">
-              <defs><linearGradient id="glint" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-              <clipPath id="carClip"><path id="carClipPath" d=""/></clipPath></defs>
-              <path class="body" id="carBody" d="M30 112 L30 96 Q32 86 48 82 L104 72 L150 40 Q158 34 172 34 L268 34 Q282 34 292 44 L326 74 L376 82 Q392 86 392 98 L392 112 Z"/>
-              <rect class="glint" x="0" y="20" width="140" height="100" clip-path="url(#carClip)"/>
-              <circle class="wheel" id="w1" cx="110" cy="114" r="22"/>
-              <circle class="wheel" id="w2" cx="318" cy="114" r="22"/>
-              <line x1="10" y1="137" x2="410" y2="137" stroke="#34363b" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="seg" role="group" aria-label="Type auto">
-            <button type="button" data-veh="auto" aria-pressed="true">Auto</button>
-            <button type="button" data-veh="suv" aria-pressed="false">SUV</button>
-            <button type="button" data-veh="bus" aria-pressed="false">Busje</button>
-          </div>
+    <h2 class="h2" id="t-twee">Binnenrijden of<br>een tijd vastzetten</h2>
+    <p class="lead">Voor een snelle wasbeurt hoef je niks te plannen. Voor een groter pakket reserveren ze de tijd die je auto nodig heeft.</p>
+    <div class="twee">
+      <article class="manier">
+        <img src="foto-box.jpg" alt="" loading="lazy" width="576" height="1024">
+        <div class="in">
+          <h3>Gewoon binnenrijden</h3>
+          <p>Rij de garage in, laat je auto wassen en rij schoon weer weg. Wachten doe je binnen, met thee. Ze zorgen dat er plek is.</p>
+          <div class="knoppen"><a class="btn btn-wit" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route plannen</a><a class="btn btn-lijn" href="contact.html">Openingstijden</a></div>
         </div>
-        <div class="step" id="s2">
-          <h3><i>2</i>De wasbeurt</h3>
-          <div class="pk" id="pkgs" role="group" aria-label="Wasbeurt"></div>
-          <label class="check" id="pickupBox" hidden><input type="checkbox" id="pickup"><span><strong>Ophalen en terugbrengen</strong><br>Binnen 15 km. €15 voor ophalen, €15 voor terugbrengen.</span></label>
+      </article>
+      <article class="manier licht">
+        <div class="in">
+          <h3>Een tijd vastzetten</h3>
+          <p>Brons, Zilver, Goud en Diamant plan je minstens een dag vooruit. Vanaf Zilver halen ze je auto ook op.</p>
+          <ul class="num"><li><span>Brons</span><span>€90</span></li><li><span>Zilver</span><span>€250</span></li><li><span>Goud</span><span>€500</span></li><li><span>Diamant</span><span>v.a. €500</span></li></ul>
+          <div class="knoppen"><a class="btn btn-rood" href="boeken.html">Vraag een tijd aan</a><a class="btn btn-lijn" href="prijzen.html">Wat zit erin</a></div>
         </div>
-        <div class="step" id="s3">
-          <h3><i>3</i>Dag en tijd</h3>
-          <div class="days" id="days" role="group" aria-label="Dag"></div>
-          <div class="times" id="times" role="group" aria-label="Tijd"></div>
-          <p class="hint" id="timeHint"></p>
-        </div>
-        <div class="step" id="s4">
-          <h3><i>4</i>Je gegevens</h3>
-          <div class="fields">
-            <label>Naam<input id="fName" autocomplete="name"></label>
-            <label>Telefoon<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel"></label>
-            <label>Kenteken (handig, niet verplicht)<input id="fPlate" autocapitalize="characters" placeholder="bijv. 12-ABC-3"></label>
-          </div>
-          <p class="err" id="err" role="alert"></p>
-        </div>
-      </form>
-
-      <aside class="ticket" id="ticket" aria-live="polite">
-        <h4>Wasbon <small id="tNo">nog niet geboekt</small></h4>
-        <span class="stamp">Geboekt</span>
-        <dl>
-          <dt>Auto</dt><dd id="tVeh">Auto</dd>
-          <dt>Wasbeurt</dt><dd id="tPkg" class="empty">kies hiernaast</dd>
-          <dt>Duur</dt><dd id="tDur" class="empty">-</dd>
-          <dt>Wanneer</dt><dd id="tWhen" class="empty">kies een tijd</dd>
-          <dt>Ophalen</dt><dd id="tPick">nee</dd>
-        </dl>
-        <div class="total"><small>Totaal vanaf</small><span class="odo" id="odo" aria-label="totaalprijs"></span></div>
-        <p class="pay">Je betaalt ter plekke, met pin of contant.</p>
-        <a class="btn btn-red" id="confirm" href="#" aria-disabled="true">Boeking bevestigen</a>
-        <p class="walkin">Alleen een quick service? Dan kun je ook gewoon binnenrijden.</p>
-      </aside>
+      </article>
     </div>
   </div>
 </section>
 
-
-
-<section class="prices" id="prijzen">
+<section class="blok wit" aria-labelledby="t-prijs">
   <div class="wrap">
-    <h2 class="h2">Wat mag het zijn?</h2>
-    <p class="lead">Eerlijke prijzen, dezelfde als in de garage. Kies je wasbeurt en zet hem meteen in de agenda.</p>
-    <div id="losView">
-      <div class="tiers">
-        <article class="tier">
-          <h3>Quick service</h3>
-          <div class="dur" id="qDur">45 tot 60 minuten</div>
-          <div class="veh-pick" role="group" aria-label="Type auto">
-            <button type="button" data-qv="auto" aria-pressed="true">Auto</button>
-            <button type="button" data-qv="suv" aria-pressed="false">SUV</button>
-            <button type="button" data-qv="bus" aria-pressed="false">Busje</button>
-          </div>
-          <div class="pr" id="qPrice">€50</div>
-          <ul><li>Buitenkant wassen en drogen</li><li>Stofzuigen, ramen, dashboard</li><li>Geen afspraak nodig</li></ul>
-          <button class="btn btn-red" data-pick="quick">Boek quick service</button>
-        </article>
-        <article class="tier">
-          <h3>Brons</h3>
-          <div class="dur">1,5 tot 2 uur</div>
-          <div class="pr"><small>vanaf</small>€90</div>
-          <ul><li>Alles van quick service</li><li>Interieurbehandeling</li><li>Wax en banden zwart</li></ul>
-          <button class="btn btn-line" data-pick="brons">Boek Brons</button>
-        </article>
-        <article class="tier">
-          <h3>Zilver</h3>
-          <div class="dur">2 tot 3 uur</div>
-          <div class="pr"><small>vanaf</small>€250</div>
-          <ul><li>Grondig binnen en buiten</li><li>Bekleding diep gereinigd</li><li>Ophalen kan, €15 per rit</li></ul>
-          <button class="btn btn-line" data-pick="zilver">Boek Zilver</button>
-        </article>
+    <div class="prijs-top">
+      <div><h2 class="h2" id="t-prijs">De quick service</h2><p class="lead">Wassen en drogen, stofzuigen, ramen en dashboard. Kies je auto, dan zie je wat het kost.</p></div>
+      <div class="schakel" role="group" aria-label="Soort auto"><button type="button" data-voertuig="auto" aria-pressed="true">Auto</button><button type="button" data-voertuig="suv" aria-pressed="false">SUV</button><button type="button" data-voertuig="bus" aria-pressed="false">Busje</button></div>
+    </div>
+    <div class="borden">
+      <div class="bord"><h3>Quick service <small data-duur='{"auto":"45 tot 60 minuten","suv":"60 tot 75 minuten","bus":"60 tot 75 minuten"}'>45 tot 60 minuten</small></h3>
+        <div class="regel"><span class="wat"><b>Binnen en buiten</b><span>stofzuigen, ramen, dashboard, buitenkant</span></span><span class="stip" aria-hidden="true"></span><span class="prijs num" data-prijs='{"auto":50,"suv":70,"bus":90}'></span></div>
+        <div class="regel"><span class="wat"><b>Alleen buitenkant</b></span><span class="stip" aria-hidden="true"></span><span class="prijs num" data-prijs='{"auto":30,"suv":35,"bus":null}'><small>v.a.</small></span></div>
+        <div class="regel"><span class="wat"><b>Alleen binnenkant</b></span><span class="stip" aria-hidden="true"></span><span class="prijs num" data-prijs='{"auto":30,"suv":35,"bus":null}'><small>v.a.</small></span></div>
       </div>
-      <div class="tiers two" style="margin-top:14px">
-        <article class="tier dark">
-          <h3>Goud</h3>
-          <div class="dur">4 tot 5 uur, complete detailing</div>
-          <div class="pr">€500</div>
-          <ul><li>Polijsten en waxen</li><li>Ozonbehandeling</li><li>Beschermende coating</li></ul>
-          <button class="btn btn-white" data-pick="goud">Plan Goud in</button>
-        </article>
-        <article class="tier dark">
-          <h3>Diamant</h3>
-          <div class="dur">6 tot 8 uur, als nieuw</div>
-          <div class="pr"><small>vanaf</small>€500</div>
-          <ul><li>Keramische coating, 2 jaar</li><li>Motorruimte</li><li>Gratis ophalen en terugbrengen</li></ul>
-          <button class="btn btn-white" data-pick="diamant">Plan Diamant in</button>
-        </article>
+      <div class="bord licht"><h3>Erbij <small>los te nemen</small></h3>
+        <div class="regel"><span class="wat"><b>Glanslaag</b><span>extra glans</span></span><span class="stip" aria-hidden="true"></span><span class="prijs num">€25</span></div>
+        <div class="regel"><span class="wat"><b>Vloermatten</b><span>per mat</span></span><span class="stip" aria-hidden="true"></span><span class="prijs num">€15</span></div>
+        <div class="regel"><span class="wat"><b>Koplampen polijsten</b></span><span class="stip" aria-hidden="true"></span><span class="prijs num">€20</span></div>
+        <div class="regel"><span class="wat"><b>Motorruimte reinigen</b></span><span class="stip" aria-hidden="true"></span><span class="prijs num">€30</span></div>
       </div>
     </div>
-
+    <p style="margin-top:26px"><a class="link" href="prijzen.html">Alle prijzen en behandelingen</a></p>
   </div>
 </section>
 
-
-
-<section class="fy" id="tiktok">
-  <div class="wrap fy-top">
-    <div>
-      <h2 class="h2">Uit de garage</h2>
-    </div>
-    <p>Zo ziet het eruit als je bij ons binnenrijdt. Alles gefilmd in onze eigen garage.</p>
-  </div>
-
-  <div class="wall desk" id="wall">
-    <figure class="phone" style="--ry:14deg;--ty:40px"><div class="clip" data-src="clip-rs6-bord.mp4" data-poster="clip-rs6-bord.jpg"></div></figure>
-    <figure class="phone" style="--ry:7deg;--ty:10px"><div class="clip" data-src="clip-straat-rs3.mp4" data-poster="clip-straat-rs3.jpg"></div></figure>
-    <figure class="phone" style="--ty:-10px"><div class="clip" data-src="clip-golf-r.mp4" data-poster="clip-golf-r.jpg"></div></figure>
-    <figure class="phone" style="--ry:-7deg;--ty:10px"><div class="clip" data-src="clip-straat-zwart.mp4" data-poster="clip-straat-zwart.jpg"></div></figure>
-    <figure class="phone" style="--ry:-14deg;--ty:40px"><div class="clip" data-src="clip-box-uit.mp4" data-poster="clip-box-uit.jpg"></div></figure>
-  </div>
-  <div class="wall-row" id="wallRow">
-    <figure class="phone"><div class="clip" data-src="clip-straat-rs3.mp4" data-poster="clip-straat-rs3.jpg"></div></figure>
-    <figure class="phone"><div class="clip" data-src="clip-straat-zwart.mp4" data-poster="clip-straat-zwart.jpg"></div></figure>
-    <figure class="phone"><div class="clip" data-src="clip-golf-r.mp4" data-poster="clip-golf-r.jpg"></div></figure>
-  </div>
-
-  <div class="wrap fy-foot">
-    <p>Wil je jouw auto in de volgende video? Zeg het als je binnenrijdt.</p>
-    <a class="btn btn-line" href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">Volg @washandgo.nl</a>
-  </div>
+<section class="blok donker" aria-labelledby="t-garage">
+  <div class="wrap muur-kop"><h2 class="h2" id="t-garage">Uit de garage</h2><p>Zo rijden de auto’s bij hen de straat weer op. Alles gefilmd aan de Aelbrechtskade.</p></div>
+  <div class="muur breed"><figure class="tel" style="--ry:14deg;--ty:40px"><div class="clip" data-src="clip-rs6-bord.mp4" data-poster="clip-rs6-bord.jpg"></div></figure><figure class="tel" style="--ry:7deg;--ty:10px"><div class="clip" data-src="clip-straat-rs3.mp4" data-poster="clip-straat-rs3.jpg"></div></figure><figure class="tel" style="--ty:-10px"><div class="clip" data-src="clip-golf-r.mp4" data-poster="clip-golf-r.jpg"></div></figure><figure class="tel" style="--ry:-7deg;--ty:10px"><div class="clip" data-src="clip-straat-zwart.mp4" data-poster="clip-straat-zwart.jpg"></div></figure><figure class="tel" style="--ry:-14deg;--ty:40px"><div class="clip" data-src="clip-box-uit.mp4" data-poster="clip-box-uit.jpg"></div></figure></div><div class="muur-rij"><figure class="tel"><div class="clip" data-src="clip-straat-rs3.mp4" data-poster="clip-straat-rs3.jpg"></div></figure><figure class="tel"><div class="clip" data-src="clip-rs6-bord.mp4" data-poster="clip-rs6-bord.jpg"></div></figure><figure class="tel"><div class="clip" data-src="clip-golf-r.mp4" data-poster="clip-golf-r.jpg"></div></figure><figure class="tel"><div class="clip" data-src="clip-straat-zwart.mp4" data-poster="clip-straat-zwart.jpg"></div></figure></div>
+  <div class="wrap muur-voet"><p>Nieuwe auto’s uit de garage zie je eerst op TikTok.</p><a class="btn btn-lijn" href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">Volg @washandgo.nl</a></div>
 </section>
 
-<section class="revs" id="reviews">
+<section class="blok" aria-labelledby="t-rev">
   <div class="wrap">
-    <h2 class="h2">Wat Rotterdam zegt</h2>
-    <div class="score"><b>4,9</b><div><div class="stars">★★★★★</div><span>gemiddeld op Google</span></div></div>
-  </div>
-  <div class="marquee" id="mq1"></div>
-  <div class="marquee rev" id="mq2"></div>
-  <div class="wrap photos">
-    <figure><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/b98808dc-af7e-44e6-6944-9728abb77c00/publicContain" alt="Interieur van een Audi na detailing"></figure>
-    <figure><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/c618fc25-b862-4eb6-c2a6-96b6c9d45600/public" alt="Auto na een wasbeurt"></figure>
-    <figure><img loading="lazy" src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/98cfd7fd-65ff-481e-1715-e9352ccddf00/public" alt="Gepolijste lak"></figure>
+    <h2 class="h2" id="t-rev">Wat Rotterdam zegt</h2>
+    <div class="score"><b class="num">4,9</b><div><div class="sterren" aria-hidden="true">★★★★★</div><span>gemiddeld op Google</span></div></div>
+    <div class="citaten"><figure class="citaat groot"><div class="sterren" aria-label="5 van 5 sterren">★★★★★</div><blockquote><p>Topervaring bij Wash&Go! Terwijl ik mijn auto liet wassen kreeg ik een lekker theetje tijdens het wachten. Super vriendelijk en het resultaat was echt perfect.</p></blockquote><figcaption><small>ABT, Google-review</small></figcaption></figure><figure class="citaat"><div class="sterren" aria-label="5 van 5 sterren">★★★★★</div><blockquote><p>Ik herkende mijn eigen auto niet meer toen ze er klaar mee waren. Ik ga hier nu wekelijks ritueel van maken. Vooral de vrije inloop maakt het extra fijn.</p></blockquote><figcaption><small>Mark1996, Google-review</small></figcaption></figure><figure class="citaat"><div class="sterren" aria-label="5 van 5 sterren">★★★★★</div><blockquote><p>Auto is weer als nieuw. Top service en een zeer goede prijs/kwaliteit verhouding. Babystoeltje wordt zelfs gedaan en tijdens het wachten voorzien van verse muntthee. Bij deze een vaste klant erbij!</p></blockquote><figcaption><small>Zaaks 010, Google-review</small></figcaption></figure></div>
+    <p style="margin-top:26px"><a class="link" href="garage.html#reviews">Meer reviews</a></p>
   </div>
 </section>
 
-<section class="visit" id="langskomen">
-  <div class="wrap visit-in">
+<section class="blok wit" aria-labelledby="t-adres">
+  <div class="wrap bezoek">
     <div>
-      <p class="addr">Aelbrechtskade 12B<br>Rotterdam</p>
-      <p class="lead">Rotterdam-West, 3022 HK. Rij de garage in, wij nemen het van je over. <span class="note">de thee staat klaar</span></p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px">
-        <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route plannen</a>
-        <a class="btn btn-line" href="tel:+31639318851">Bel 06 39 31 88 51</a>
-        <a class="btn btn-line" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-      <div style="margin-top:40px">
-        <details><summary>Moet ik een afspraak maken?</summary><p>Voor de quick service niet, rij gewoon binnen. Een vaste tijd boeken kan wel, dan hoef je niet te wachten. Zilver, Goud en Diamant boek je minstens een dag van tevoren.</p></details>
-        <details><summary>Hoe lang duurt het?</summary><p>Een quick service duurt 45 tot 60 minuten, bij een SUV of busje 60 tot 75 minuten. Brons 1,5 tot 2 uur, Zilver 2 tot 3, Goud 4 tot 5 en Diamant 6 tot 8 uur.</p></details>
-        <details><summary>Hoe betaal ik?</summary><p>Ter plekke met pin of contant.</p></details>
-        <details><summary>Halen jullie mijn auto op?</summary><p>Ja, binnen 15 km, vanaf het Zilver pakket. Ophalen kost €15 en terugbrengen €15. Bij Diamant zit het erbij.</p></details>
-      </div>
+      <h2 class="adres" id="t-adres">Aelbrechtskade 12B<br>Rotterdam</h2>
+      <p class="lead">Rotterdam-West, 3022 HK. Rij de garage in, zij nemen het van je over.</p>
+      <div class="knoppen" style="margin-top:24px"><a class="btn btn-rood" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route plannen</a><a class="btn btn-lijn" href="tel:+31639318851">Bel 06 39 31 88 51</a><a class="btn btn-lijn" href="#" data-wa>WhatsApp</a></div>
     </div>
-    <div>
-      <table class="hours" id="hours" aria-label="Openingstijden">
-        <tr data-d="1"><td>Maandag</td><td>09:00 tot 19:00</td></tr>
-        <tr data-d="2"><td>Dinsdag</td><td>09:00 tot 19:00</td></tr>
-        <tr data-d="3"><td>Woensdag</td><td>09:00 tot 19:00</td></tr>
-        <tr data-d="4"><td>Donderdag</td><td>09:00 tot 19:00</td></tr>
-        <tr data-d="5"><td>Vrijdag</td><td>09:00 tot 19:30</td></tr>
-        <tr data-d="6"><td>Zaterdag</td><td>09:00 tot 19:00</td></tr>
-        <tr data-d="0"><td>Zondag</td><td>10:00 tot 18:00</td></tr>
-      </table>
-    </div>
+    <div><table class="tijden" aria-label="Openingstijden">
+  <tr data-d="1"><th scope="row">Maandag</th><td>09:00 tot 19:00</td></tr>
+  <tr data-d="2"><th scope="row">Dinsdag</th><td>09:00 tot 19:00</td></tr>
+  <tr data-d="3"><th scope="row">Woensdag</th><td>09:00 tot 19:00</td></tr>
+  <tr data-d="4"><th scope="row">Donderdag</th><td>09:00 tot 19:00</td></tr>
+  <tr data-d="5"><th scope="row">Vrijdag</th><td>09:00 tot 19:30</td></tr>
+  <tr data-d="6"><th scope="row">Zaterdag</th><td>09:00 tot 19:00</td></tr>
+  <tr data-d="0"><th scope="row">Zondag</th><td>10:00 tot 18:00</td></tr>
+</table></div>
   </div>
 </section>
 
-<section class="final">
+<section class="slot" aria-labelledby="t-slot">
   <div class="clip" data-src="clip-straat-zwart.mp4" data-poster="clip-straat-zwart.jpg"></div>
   <div class="in">
-    <h2>Tot zo.</h2>
-    <p>De deur staat open tot <span id="closeTxt">19:00</span>. Rij binnen, of boek een tijd en sla de rij over.</p>
-    <a class="btn btn-red" href="#boeken">Boek een tijd</a>
+    <h2 id="t-slot">Tot zo.</h2>
+    <p data-slot>Rij binnen, of vraag een tijd aan en sla de rij over.</p>
+    <a class="btn btn-rood" href="boeken.html">Boek een tijd</a>
   </div>
 </section>
-
 </main>
-
 <footer>
   <div class="wrap">
-    <div><strong>Wash & Go</strong>Aelbrechtskade 12B, 3022 HK Rotterdam<br><a href="tel:+31639318851">06 39 31 88 51</a></div>
-    <div><a href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">TikTok @washandgo.nl</a></div>
-    <div>Website door <a href="https://monoline.nl" target="_blank" rel="noopener">Monoline</a></div>
+    <div class="voet">
+      <div><p class="naam">Wash &amp; Go</p><p>Handwas en detailing aan de Aelbrechtskade.<br>Aelbrechtskade 12B, 3022 HK Rotterdam</p></div>
+      <div><h2>Contact</h2><ul><li><a href="tel:+31639318851">06 39 31 88 51</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="mailto:Poetsbedrijf.washgo@hotmail.com">Poetsbedrijf.washgo@hotmail.com</a></li></ul></div>
+      <div><h2>Open</h2><ul class="num"><li>ma tot do 09:00 tot 19:00</li><li>vrijdag 09:00 tot 19:30</li><li>zaterdag 09:00 tot 19:00</li><li>zondag 10:00 tot 18:00</li></ul></div>
+      <div><h2>Pagina's</h2><ul><li><a href="prijzen.html">Prijzen</a></li><li><a href="detailing.html">Detailing</a></li><li><a href="boeken.html">Boeken</a></li><li><a href="garage.html">De garage</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="voet-onder"><span><a href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">TikTok @washandgo.nl</a></span><span><a href="privacy.html">Privacy</a></span><span>Website door <a href="https://monoline.nl" target="_blank" rel="noopener">Monoline</a></span></div>
   </div>
 </footer>
-
-<div class="dock" id="dock">
-  <a class="btn btn-white" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route</a>
-  <a class="btn btn-red" href="#boeken">Boek een tijd</a>
-</div>
-
-<script>
-(function(){
-  var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PHONE='31639318851', TZ='Europe/Amsterdam';
-  var HOURS={0:[10,18],1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19.5],6:[9,19]};
-  var DAYN=['zo','ma','di','wo','do','vr','za'];
-  var DAYL=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
-  var MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-  function $(id){return document.getElementById(id)}
-  function wa(m){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m)}
-  function fmtH(x){var h=Math.floor(x),m=Math.round((x-h)*60);return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
-  function nowAms(){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});var d=new Date(Date.UTC(+o.year,+o.month-1,+o.day));return {date:d,dow:d.getUTCDay(),t:(+o.hour%24)+(+o.minute)/60}}
-  var NOW=nowAms();
-
-  // ---------- eigen clips als stille loops ----------
-  function load(c){if(c.dataset.done)return;c.dataset.done=1;
-    var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('muted','');v.preload='auto';v.disablePictureInPicture=true;v.setAttribute('aria-hidden','true');
-    if(c.dataset.poster)v.poster=c.dataset.poster;
-    v.src=c.dataset.src;
-    c.insertBefore(v,c.firstChild);
-    function go(){if(RM)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go();else v.pause()})},{threshold:.15}).observe(c)}else go();
-    ['touchend','click','scroll'].forEach(function(n){window.addEventListener(n,function(){var r=c.getBoundingClientRect();if(v.paused&&r.bottom>0&&r.top<window.innerHeight)go()},{passive:true})});
-  }
-  var clips=document.querySelectorAll('.clip[data-src]');
-  clips.forEach(function(c){if(c.dataset.now)load(c)});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target)}})},{rootMargin:'500px'});
-    clips.forEach(function(c){if(!c.dataset.now)io.observe(c)});
-  } else clips.forEach(load);
-
-  // ---------- nav + dock ----------
-  var nav=$('nav'),dock=$('dock');
-  var bar=document.querySelector('.concept');
-  function onScroll(){var y=window.scrollY;nav.classList.toggle('solid',y>40);if(bar){nav.style.transition='background .25s';nav.style.top=Math.max(0,Math.round(bar.getBoundingClientRect().bottom))+'px'}dock.classList.toggle('on',y>window.innerHeight*.7)}
-  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
-
-  // ---------- open status ----------
-  (function(){var h=HOURS[NOW.dow],txt=$('openTxt'),lamp=$('lamp');var row=document.querySelector('#hours tr[data-d="'+NOW.dow+'"]');if(row)row.classList.add('today');
-    if(NOW.t>=h[0]&&NOW.t<h[1]){txt.textContent='Nu open tot '+fmtH(h[1])+'. Rij gewoon binnen.';$('closeTxt').textContent=fmtH(h[1])}
-    else if(NOW.t<h[0]){lamp.classList.add('off');txt.textContent='Vandaag open vanaf '+fmtH(h[0])+'.';$('closeTxt').textContent=fmtH(h[1])}
-    else{lamp.classList.add('off');txt.textContent='Nu dicht. Morgen open vanaf '+fmtH(HOURS[(NOW.dow+1)%7][0])+'.';$('closeTxt').textContent=fmtH(HOURS[(NOW.dow+1)%7][1])+' (morgen)'}
-  })();
-  $('waBtn').href=wa('Hoi Wash & Go! Ik heb een vraag:');
-
-  // ---------- foam on the windshield + wiper ----------
-  (function(){
-    if(RM) return;
-    var hero=document.querySelector('.hero'),fc=$('foam'),wc=$('wiper'),hint=$('hint');
-    var dpr=Math.min(window.devicePixelRatio||1,1.5),W,H,fx,wx;
-    function size(){W=hero.clientWidth;H=hero.clientHeight;[fc,wc].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});fx=fc.getContext('2d');wx=wc.getContext('2d');fx.setTransform(dpr,0,0,dpr,0,0);wx.setTransform(dpr,0,0,dpr,0,0)}
-    size();
-    // paint foam
-    var g=fx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(236,242,246,.93)');g.addColorStop(1,'rgba(214,224,231,.96)');
-    fx.fillStyle=g;fx.fillRect(0,0,W,H);
-    var n=Math.round(W*H/900);
-    for(var i=0;i<n;i++){var x=Math.random()*W,y=Math.random()*H,r=2+Math.pow(Math.random(),3)*38;
-      var rg=fx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.7,'rgba(255,255,255,.35)');rg.addColorStop(1,'rgba(190,205,215,.35)');
-      fx.fillStyle=rg;fx.beginPath();fx.arc(x,y,r,0,6.2832);fx.fill()}
-    for(var k=0;k<60;k++){fx.strokeStyle='rgba(170,188,200,.18)';fx.lineWidth=1+Math.random()*3;fx.beginPath();var sx=Math.random()*W,sy=Math.random()*H;fx.moveTo(sx,sy);fx.bezierCurveTo(sx+40,sy+60,sx-30,sy+120,sx+10,sy+200);fx.stroke()}
-    // wiper geometry
-    var px=W*.5,py=H*1.1,L=Math.hypot(W*.5,H*1.1)*1.03,r0=L*.08;
-    function bladePts(a){var ca=Math.cos(a),sa=Math.sin(a);return [px+ca*r0,py+sa*r0,px+ca*L,py+sa*L]}
-    function erase(a1,a2){var p=bladePts(a1),q=bladePts(a2);fx.save();fx.globalCompositeOperation='destination-out';fx.fillStyle='#000';fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(p[2],p[3]);fx.lineTo(q[2],q[3]);fx.lineTo(q[0],q[1]);fx.closePath();fx.fill();fx.restore()}
-    function drawWiper(a){wx.clearRect(0,0,W,H);var p=bladePts(a);wx.lineCap='round';wx.strokeStyle='#1a1b1d';wx.lineWidth=Math.max(6,W*.006);wx.beginPath();wx.moveTo(px,py);wx.lineTo(p[2]-(p[2]-px)*.04,p[3]-(p[3]-py)*.04);wx.stroke();wx.strokeStyle='#0b0b0c';wx.lineWidth=Math.max(9,W*.009);wx.beginPath();wx.moveTo(p[0],p[1]);wx.lineTo(p[2],p[3]);wx.stroke();wx.strokeStyle='rgba(255,255,255,.18)';wx.lineWidth=2;wx.beginPath();wx.moveTo(p[0],p[1]);wx.lineTo(p[2],p[3]);wx.stroke()}
-    var A0=Math.PI*.995,A1=Math.PI*2.005,start=null,last=A0,D=1700;
-    function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-    function frame(ts){if(!start)start=ts;var t=(ts-start)/D,a;
-      if(t<.5){a=A0+(A1-A0)*ease(t*2)}else if(t<1){a=A1-(A1-A0)*ease((t-.5)*2)}else{a=A0}
-      erase(last,a);last=a;drawWiper(a);
-      if(t<1){requestAnimationFrame(frame)}else{wc.style.transition='opacity .6s';wc.style.opacity=0;hint.classList.add('on');setTimeout(function(){hint.classList.remove('on')},4200)}}
-    setTimeout(function(){requestAnimationFrame(frame)},500);
-    // wipe with finger or mouse
-    var lx=null,ly=null,rub=0;
-    function wipe(x,y){fx.save();fx.globalCompositeOperation='destination-out';fx.strokeStyle='#000';fx.lineCap='round';fx.lineJoin='round';fx.lineWidth=W<700?70:110;fx.beginPath();fx.moveTo(lx==null?x:lx,ly==null?y:ly);fx.lineTo(x,y);fx.stroke();fx.restore();lx=x;ly=y;rub++;if(rub>140){fc.style.transition='opacity 1.2s';fc.style.opacity=0}}
-    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();if(e.pointerType==='mouse'||e.buttons){wipe(e.clientX-r.left,e.clientY-r.top)}});
-    hero.addEventListener('pointerleave',function(){lx=ly=null});
-    hero.addEventListener('pointerup',function(){lx=ly=null});
-    hero.addEventListener('touchmove',function(e){var r=hero.getBoundingClientRect(),t=e.touches[0];wipe(t.clientX-r.left,t.clientY-r.top)},{passive:true});
-    hero.addEventListener('touchend',function(){lx=ly=null});
-    window.addEventListener('scroll',function(){if(window.scrollY>window.innerHeight*.6){fc.style.transition='opacity .8s';fc.style.opacity=0}},{passive:true});
-  })();
-
-  // ---------- wall tilt on scroll ----------
-  (function(){if(RM)return;var wall=$('wall');if(!wall)return;var ph=wall.querySelectorAll('.phone');
-    function upd(){var r=wall.getBoundingClientRect(),p=(r.top+r.height/2-window.innerHeight/2)/window.innerHeight;ph.forEach(function(e,i){var base=[40,10,-10,10,40][i];e.style.setProperty('--ty',(base+p*(i%2?60:-40))+'px')})}
-    window.addEventListener('scroll',upd,{passive:true});upd()})();
-
-  // ---------- reviews marquee (real Google reviews from their site) ----------
-  (function(){var R=[
-    ['Topervaring bij Wash&Go! Terwijl ik mijn auto liet wassen kreeg ik een lekker theetje tijdens het wachten. Super vriendelijk en het resultaat was echt perfect.','ABT'],
-    ['Auto is weer als nieuw. Top service en een zeer goede prijs/kwaliteit verhouding. Babystoeltje wordt zelfs gedaan. Bij deze een vaste klant erbij!','Zaaks 010'],
-    ['Top bedrijf goeie gasten! Auto was vies. Ze hebben het netjes achtergelaten! Zeker een aanrader!','Agga 070'],
-    ['Ik herkende mijn eigen auto niet meer toen ze er klaar mee waren. Vooral de vrije inloop maakt het extra fijn.','Mark1996'],
-    ['Een top poets bedrijf met echte vakmensen aan het werk en altijd in voor een goed advies.','Ed Van Den Berg'],
-    ['Klantvriendelijke personeel! En hele goeie service! Zware aanrader!','A El K']];
-    function fill(el,list){var h='';list.concat(list).forEach(function(r){h+='<div class="rv"><div class="stars">★★★★★</div><p></p><small></small></div>'});el.innerHTML=h;var c=el.querySelectorAll('.rv'),all=list.concat(list);c.forEach(function(e,i){e.querySelector('p').textContent=all[i][0];e.querySelector('small').textContent=all[i][1]+', Google'})}
-    fill($('mq1'),R);fill($('mq2'),R.slice(3).concat(R.slice(0,3)));})();
-
-  // ---------- prices: los / pas ----------
-
-  // ---------- booking ----------
-  var VEH={auto:'Auto',suv:'SUV',bus:'Busje'};
-  var PKG={
-    quick:{n:'Quick service',d:'Wassen, stofzuigen, ramen, dashboard',p:{auto:50,suv:70,bus:90},dur:{auto:1,suv:1.25,bus:1.25},dt:{auto:'45 tot 60 min',suv:'60 tot 75 min',bus:'60 tot 75 min'},vip:false},
-    brons:{n:'Brons',d:'Plus interieur, wax en banden',p:90,dur:2,dt:'1,5 tot 2 uur',from:true},
-    zilver:{n:'Zilver',d:'Grondig binnen en buiten, bekleding',p:250,dur:3,dt:'2 tot 3 uur',vip:true,from:true,pick:true},
-    goud:{n:'Goud',d:'Polijsten, wax, ozon, coating',p:500,dur:5,dt:'4 tot 5 uur',vip:true,pick:true},
-    diamant:{n:'Diamant',d:'Keramische coating, ophalen gratis',p:500,dur:8,dt:'6 tot 8 uur',vip:true,from:true,pick:'free'}
-  };
-  var S={veh:'auto',pkg:null,day:null,time:null,pickup:false};
-  function pv(k,key){var v=PKG[k][key];return typeof v==='object'?v[S.veh]:v}
-  var CAR={
-    auto:{d:'M30 112 L30 96 Q32 86 48 82 L104 72 L150 40 Q158 34 172 34 L268 34 Q282 34 292 44 L326 74 L376 82 Q392 86 392 98 L392 112 Z',w:[110,318]},
-    suv:{d:'M28 112 L28 86 Q30 72 46 70 L96 66 L128 26 Q134 20 146 20 L300 20 Q314 20 322 30 L350 66 L380 72 Q394 76 394 90 L394 112 Z',w:[108,316]},
-    bus:{d:'M22 112 L22 40 Q22 18 44 18 L300 18 Q318 18 328 30 L372 70 Q396 76 398 92 L398 112 Z',w:[92,330]}};
-  function setCar(v){var c=CAR[v];$('carBody').setAttribute('d',c.d);$('carClipPath').setAttribute('d',c.d);$('w1').setAttribute('cx',c.w[0]);$('w2').setAttribute('cx',c.w[1])}
-  function shine(){var st=$('carStage');st.classList.remove('shine');void st.offsetWidth;st.classList.add('shine')}
-  setCar('auto');
-
-  function renderPk(){var box=$('pkgs');box.innerHTML='';Object.keys(PKG).forEach(function(k){var p=PKG[k],b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',S.pkg===k?'true':'false');b.innerHTML='<strong></strong><em></em><span></span>';b.querySelector('strong').textContent=p.n;b.querySelector('em').textContent=(p.from?'v.a. ':'')+'€'+pv(k,'p');b.querySelector('span').textContent=p.d+'. '+pv(k,'dt')+'.';b.addEventListener('click',function(){pick(k,true)});box.appendChild(b)})}
-  function pick(k,shineIt){S.pkg=k;S.time=null;var p=PKG[k];$('pickupBox').hidden=p.pick!==true;if(p.pick!==true){S.pickup=false;$('pickup').checked=false}renderPk();renderDays();update();if(shineIt)shine()}
-  function setVeh(v){S.veh=v;S.time=null;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.veh===v?'true':'false')});setCar(v);shine();renderPk();renderDays();update()}
-  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){setVeh(b.dataset.veh)})});
-  $('pickup').addEventListener('change',function(){S.pickup=this.checked;update()});
-
-  function dayDate(i){return new Date(NOW.date.getTime()+i*864e5)}
-  function slots(i){var d=dayDate(i),h=HOURS[d.getUTCDay()],k=S.pkg;if(!k)return [];var len=pv(k,'dur'),out=[],min=h[0];
-    if(PKG[k].vip){if(i===0)return [];if(i===1)min=Math.max(h[0],Math.ceil(NOW.t*2)/2)}else if(i===0){min=Math.max(h[0],Math.ceil((NOW.t+.5)*2)/2)}
-    for(var t=min;t+len<=h[1]+.001;t+=.5)out.push(t);if(len>=5)out=out.filter(function(t){return t<=h[0]+1});return out}
-  function renderDays(){var box=$('days');box.innerHTML='';var first=null;
-    for(var i=0;i<14;i++){var d=dayDate(i),b=document.createElement('button'),n=slots(i).length;b.type='button';b.className='day';b.dataset.i=i;b.innerHTML='<small></small><b></b><small></small>';var sm=b.querySelectorAll('small');sm[0].textContent=i===0?'vandaag':(i===1?'morgen':DAYN[d.getUTCDay()]);b.querySelector('b').textContent=d.getUTCDate();sm[1].textContent=MON[d.getUTCMonth()];if(S.pkg&&!n)b.disabled=true;if(first===null&&(!S.pkg||n))first=i;b.addEventListener('click',function(){S.day=+this.dataset.i;S.time=null;renderDays();update()});box.appendChild(b)}
-    if(S.day===null||(S.pkg&&!slots(S.day).length))S.day=first;box.querySelectorAll('.day').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===S.day?'true':'false')});renderTimes()}
-  function renderTimes(){var box=$('times'),hint=$('timeHint');box.innerHTML='';if(!S.pkg){hint.textContent='Kies eerst een wasbeurt, dan zie je welke tijden passen.';return}
-    var s=slots(S.day);if(!s.length){hint.textContent='Deze wasbeurt past vandaag niet meer. Kies een andere dag.';return}
-    s.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='time';b.textContent=fmtH(t);b.setAttribute('aria-pressed',S.time===t?'true':'false');b.addEventListener('click',function(){S.time=t;renderTimes();update()});box.appendChild(b)});
-    hint.textContent=PKG[S.pkg].vip?"Grote beurten plannen we minstens een dag vooruit. Je auto staat er zo'n "+pv(S.pkg,'dt')+".":'Je auto is ongeveer '+pv(S.pkg,'dt')+' bij ons. Wachten kan binnen, met thee.'}
-
-  // odometer price
-  var odo=$('odo');
-  function setOdo(v){var s=String(v),h='<span class="eur">€</span>';for(var i=0;i<s.length;i++){h+='<span class="d"><i data-n="'+s[i]+'">';for(var j=0;j<10;j++)h+='<b>'+j+'</b>';h+='</i></span>'}
-    if(odo.dataset.len!=String(s.length)){odo.innerHTML=h;odo.dataset.len=s.length}
-    var cols=odo.querySelectorAll('.d i');for(var k=0;k<s.length;k++){(function(el,n){requestAnimationFrame(function(){el.style.transform='translateY(-'+n+'em)'})})(cols[k],+s[k])}
-    odo.setAttribute('aria-label','totaal vanaf '+v+' euro')}
-  function whenTxt(){var d=dayDate(S.day);return DAYL[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+', '+fmtH(S.time)}
-  function setDD(id,v,e){var el=$(id);el.textContent=v;el.classList.toggle('empty',!!e)}
-  function update(){setDD('tVeh',VEH[S.veh]);
-    if(S.pkg){setDD('tPkg',PKG[S.pkg].n);setDD('tDur',pv(S.pkg,'dt'))}else{setDD('tPkg','kies hiernaast',1);setDD('tDur','-',1)}
-    if(S.pkg&&S.time!==null)setDD('tWhen',whenTxt());else setDD('tWhen','kies een tijd',1);
-    setDD('tPick',S.pkg&&PKG[S.pkg].pick==='free'?'ja, gratis':(S.pickup?'ja, €30':'nee'));
-    setOdo(S.pkg?pv(S.pkg,'p')+(S.pickup?30:0):0);
-    var ready=!!(S.pkg&&S.time!==null);$('confirm').setAttribute('aria-disabled',ready?'false':'true');
-    $('s2').classList.toggle('done',!!S.pkg);$('s3').classList.toggle('done',ready);$('ticket').classList.remove('ok');$('tNo').textContent='nog niet geboekt'}
-  $('confirm').addEventListener('click',function(e){e.preventDefault();var name=$('fName').value.trim(),tel=$('fPhone').value.trim(),plate=$('fPlate').value.trim();
-    if(!name||tel.replace(/[^0-9]/g,'').length<9){$('err').textContent='Vul je naam en telefoonnummer in, dan kunnen we je bevestiging sturen.';$('s4').scrollIntoView({behavior:'smooth',block:'center'});return}
-    $('err').textContent='';var no='WG-'+(1000+Math.floor(Math.random()*9000));$('tNo').textContent=no;$('ticket').classList.add('ok');$('s4').classList.add('done');
-    var NL=String.fromCharCode(10);var msg='Hoi Wash & Go! Ik wil graag boeken ('+no+').'+NL+PKG[S.pkg].n+' voor mijn '+VEH[S.veh].toLowerCase()+(plate?' ('+plate.toUpperCase()+')':'')+NL+whenTxt()+(S.pickup?NL+'Graag ophalen en terugbrengen':'')+NL+'Naam: '+name+NL+'Tel: '+tel;
-    window.open(wa(msg),'_blank','noopener')});
-
-  // quick-service vehicle chips in price section
-  var QP={auto:[50,'45 tot 60 minuten'],suv:[70,'60 tot 75 minuten'],bus:[90,'60 tot 75 minuten']},qv='auto';
-  document.querySelectorAll('[data-qv]').forEach(function(b){b.addEventListener('click',function(){qv=b.dataset.qv;document.querySelectorAll('[data-qv]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('qPrice').textContent='€'+QP[qv][0];$('qDur').textContent=QP[qv][1]})});
-  document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.pick==='quick')setVeh(qv);pick(b.dataset.pick,true);$('s2').scrollIntoView({behavior:'smooth',block:'start'})})});
-
-  renderPk();renderDays();update();
-})();
-</script>
+<div class="balk" id="balk"><a class="btn btn-wit" href="https://www.google.com/maps/dir/?api=1&destination=Aelbrechtskade+12B+3022+HK+Rotterdam" target="_blank" rel="noopener">Route</a><a class="btn btn-rood" href="boeken.html">Boek een tijd</a></div>
+<script src="site.js" defer></script>
 </body>
 </html>
-
-successfully downloaded text file (SHA: ceb0ed0a4f10f95d6610a0f2e24146790c1f09e2)

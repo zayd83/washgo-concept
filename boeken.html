@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Een tijd aanvragen | Wash & Go Rotterdam</title>
+<meta name="description" content="Vraag een vaste tijd aan bij Wash & Go aan de Aelbrechtskade. Kies je auto, je wasbeurt en een tijd. Je aanvraag gaat via WhatsApp naar de garage.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14171a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Een tijd aanvragen | Wash & Go Rotterdam">
+<meta property="og:description" content="Vraag een vaste tijd aan bij Wash & Go aan de Aelbrechtskade. Kies je auto, je wasbeurt en een tijd. Je aanvraag gaat via WhatsApp naar de garage.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:locale" content="nl_NL">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" href="bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="instrumentsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="merk" href="index.html"><img src="logo.png" alt="" width="42" height="42">Wash &amp; Go</a>
+    <nav aria-label="Hoofdmenu"><ul><li><a href="prijzen.html">Prijzen</a></li><li><a href="detailing.html">Detailing</a></li><li><a href="garage.html">De garage</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <div class="acties">
+      <a class="btn btn-rood" href="boeken.html">Boek een tijd</a>
+      <button class="menu-knop" id="menuKnop" type="button" aria-expanded="false" aria-controls="menu"><i><b></b><b></b><b></b></i>Menu</button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-top"><a class="merk" href="index.html"><img src="logo.png" alt="" width="42" height="42">Wash &amp; Go</a><button class="menu-knop" id="menuDicht" type="button">Sluiten</button></div>
+  <nav aria-label="Menu"><a href="index.html">Home</a><a href="prijzen.html">Prijzen</a><a href="detailing.html">Detailing</a><a href="garage.html">De garage</a><a href="contact.html">Contact</a><a href="boeken.html" aria-current="page">Boeken</a></nav>
+  <div class="onder"><p class="status"><span class="lamp"></span><span data-open></span></p><a class="btn btn-rood" href="boeken.html">Boek een tijd</a><a class="btn btn-lijn" href="tel:+31639318851">Bel 06 39 31 88 51</a></div>
+</div>
+
+<main id="inhoud">
+<section class="pkop" style="padding-bottom:110px">
+  <div class="wrap">
+    <h1 class="h1">Zet je auto<br>in de agenda</h1>
+    <p class="lead">Kies je auto, je wasbeurt en een tijd. Je aanvraag gaat via WhatsApp naar de garage en zij bevestigen je tijd. Betalen doe je daar.</p>
+    <div class="boek">
+      <form class="paneel" id="boekForm" novalidate>
+        <div class="stap-b klaar" id="s1">
+          <h2><i>1</i>Je auto</h2>
+          <div class="auto-podium" id="podium">
+            <svg viewBox="0 0 420 150" aria-hidden="true">
+              <defs><linearGradient id="glans" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="autoClip"><path id="lijfClip" d=""/></clipPath></defs>
+              <path class="lijf" id="lijf" d=""/>
+              <rect class="glans" x="0" y="20" width="140" height="100" clip-path="url(#autoClip)"/>
+              <circle class="wiel" id="w1" cx="110" cy="114" r="22"/><circle class="wiel" id="w2" cx="318" cy="114" r="22"/>
+              <line x1="10" y1="137" x2="410" y2="137" stroke="#f2c230" stroke-width="3" stroke-dasharray="40 22"/>
+            </svg>
+          </div>
+          <div class="seg" role="group" aria-label="Soort auto"><button type="button" data-vt="auto" aria-pressed="true">Auto</button><button type="button" data-vt="suv" aria-pressed="false">SUV</button><button type="button" data-vt="bus" aria-pressed="false">Busje</button></div>
+        </div>
+        <div class="stap-b" id="s2">
+          <h2><i>2</i>De wasbeurt</h2>
+          <div class="pk" id="pkg" role="group" aria-label="Wasbeurt"></div>
+          <label class="vink" id="ophaalBox" hidden><input type="checkbox" id="ophalen"><span><strong>Ophalen en terugbrengen</strong><br>Binnen 15 km. €15 voor ophalen, €15 voor terugbrengen.</span></label>
+        </div>
+        <div class="stap-b" id="s3">
+          <h2><i>3</i>Dag en tijd</h2>
+          <div class="dagen" id="dagen" role="group" aria-label="Dag"></div>
+          <div class="tijdjes" id="tijden" role="group" aria-label="Tijd"></div>
+          <p class="tip" id="tijdTip" aria-live="polite"></p>
+        </div>
+        <div class="stap-b" id="s4">
+          <h2><i>4</i>Je gegevens</h2>
+          <div class="velden">
+            <label>Naam<input id="fNaam" autocomplete="name" required></label>
+            <label>Telefoon<input id="fTel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label>Kenteken (handig, niet verplicht)<input id="fKenteken" autocapitalize="characters" placeholder="bijv. 12-ABC-3"></label>
+          </div>
+          <p class="fout" id="fout" role="alert"></p>
+          <p class="tip">Je gegevens gaan alleen in je WhatsApp-bericht naar Wash &amp; Go. Meer daarover in de <a class="link" href="privacy.html">privacyverklaring</a>.</p>
+        </div>
+      </form>
+      <aside class="bon" id="bon" aria-live="polite" aria-labelledby="bonKop">
+        <h2 id="bonKop">Wasbon <small id="bNr">nog niet verstuurd</small></h2>
+        <span class="stempel">Verstuurd</span>
+        <dl>
+          <dt>Auto</dt><dd id="bVt">Auto</dd>
+          <dt>Wasbeurt</dt><dd id="bPk" class="leeg">kies hiernaast</dd>
+          <dt>Duur</dt><dd id="bDuur" class="leeg">-</dd>
+          <dt>Wanneer</dt><dd id="bWanneer" class="leeg">kies een tijd</dd>
+          <dt>Ophalen</dt><dd id="bOphalen">nee</dd>
+        </dl>
+        <div class="totaal"><small>Totaal vanaf</small><span class="teller bonprijs" id="bonPrijs"><span class="eur">€</span></span></div>
+        <p class="betaal">Je betaalt na afloop in de garage, met pin of contant.</p>
+        <a class="btn btn-rood" id="versturen" href="#" role="button" aria-disabled="true">Aanvraag versturen via WhatsApp</a>
+        <p class="los">Alleen een quick service? Dan hoef je niks aan te vragen. Rij gewoon binnen.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="voet">
+      <div><p class="naam">Wash &amp; Go</p><p>Handwas en detailing aan de Aelbrechtskade.<br>Aelbrechtskade 12B, 3022 HK Rotterdam</p></div>
+      <div><h2>Contact</h2><ul><li><a href="tel:+31639318851">06 39 31 88 51</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="mailto:Poetsbedrijf.washgo@hotmail.com">Poetsbedrijf.washgo@hotmail.com</a></li></ul></div>
+      <div><h2>Open</h2><ul class="num"><li>ma tot do 09:00 tot 19:00</li><li>vrijdag 09:00 tot 19:30</li><li>zaterdag 09:00 tot 19:00</li><li>zondag 10:00 tot 18:00</li></ul></div>
+      <div><h2>Pagina's</h2><ul><li><a href="prijzen.html">Prijzen</a></li><li><a href="detailing.html">Detailing</a></li><li><a href="boeken.html">Boeken</a></li><li><a href="garage.html">De garage</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="voet-onder"><span><a href="https://www.tiktok.com/@washandgo.nl" target="_blank" rel="noopener">TikTok @washandgo.nl</a></span><span><a href="privacy.html">Privacy</a></span><span>Website door <a href="https://monoline.nl" target="_blank" rel="noopener">Monoline</a></span></div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
