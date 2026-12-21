@@ -452,3 +452,116 @@ footer{background:var(--nacht);color:var(--mute-d);padding:56px 0 120px;font-siz
 }
 @media (min-width:1000px){.citaten.drie{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:760px){.fotos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* scanfixes 21-12 */
+.adres-kop{font-size:clamp(46px,12.5vw,132px)}
+.adres-kop span{display:block}
+.pkop .contact{margin-top:34px}
+.pkop .contact .open-groot{margin-top:0}
+@media (min-width:1000px){
+  .adres-kop{font-size:clamp(80px,8.6vw,136px);white-space:nowrap}
+  .adres-kop span{display:inline}
+}
+.score{margin-top:30px}
+.slot p{margin-top:30px}
+.sterren{color:var(--ink)}
+.citaat.groot .sterren,.donker .sterren{color:var(--geel)}
+.bon dd.leeg{color:#5f676b}
+.bon .btn[aria-disabled="true"]{background:#d5d9da;color:#4a5154}
+.merk{min-height:44px}
+summary{padding:8px 0;min-height:44px;align-items:center}
+details{padding:10px 0}
+
+/* ---------- detailing v2 ---------- */
+.dkop{background:var(--nacht);color:#fff;padding:120px 0 64px;overflow:hidden}
+.dkop .lead{color:#c9cfd3}
+.dkop-in{display:grid;gap:44px;align-items:center}
+.dkop-in>*{min-width:0}
+.dkop .h1{font-size:clamp(64px,13vw,168px)}
+.dkop-prijzen{display:grid;grid-template-columns:1fr 1fr;margin:30px 0 28px;border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn)}
+.dkop-prijzen>div{padding:16px 0}
+.dkop-prijzen>div+div{border-left:1px solid var(--lijn);padding-left:20px}
+.dkop-prijzen dt{font:800 22px/1 var(--sign);text-transform:uppercase;letter-spacing:.03em}
+.dkop-prijzen dt:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#c9a23a;vertical-align:2px}
+.dkop-prijzen div+div dt:before{background:#8fd3e4}
+.dkop-prijzen dd{display:grid;gap:2px;margin-top:8px}
+.dkop-prijzen b{font:900 44px/1 var(--sign)}
+.dkop-prijzen b small{font:600 14px var(--body);color:var(--mute-d)}
+.dkop-prijzen span{font-size:14px;color:var(--mute-d)}
+.dkop .btn-lijn{color:#fff}
+.dkop-tels{position:relative;height:clamp(380px,62vw,560px)}
+.dkop-tels .tel{position:absolute;width:min(46%,250px)}
+.dkop-tels .een{left:6%;top:0;transform:rotate(-4deg)}
+.dkop-tels .twee{right:6%;top:12%;transform:rotate(5deg)}
+@media (min-width:1000px){
+  .dkop{padding:150px 0 90px}
+  .dkop-in{grid-template-columns:1.05fr .95fr}
+  .dkop-tels{height:560px}
+  .dkop-tels .tel{width:250px}
+  .dkop-tels .een{left:4%}
+}
+
+/* krasmeter */
+.kras-meter{display:grid;gap:24px;margin-top:40px;align-items:start}
+.kras-meter>*{min-width:0}
+.kras-kies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kras-kies button{border:2px solid var(--ink);border-radius:var(--r-knop);padding:12px 14px;font-weight:700;font-size:15px;min-height:48px;text-align:left;background:#fff;transition:background-color .15s ease-out,color .15s ease-out}
+.kras-kies button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media (hover:hover){.kras-kies button:not([aria-pressed="true"]):hover{background:var(--tegel)}}
+.kras-beeld{background:var(--tegel);border-radius:var(--r-kaart);padding:18px 14px 10px;overflow:hidden}
+.kras-beeld svg{width:100%;height:auto}
+.kras-labels text{font:700 15px var(--body);fill:var(--ink)}
+.kras-labels tspan{font-weight:500;fill:var(--mute)}
+#krasPad{transition:d .45s cubic-bezier(.3,0,.2,1)}
+.glans{animation:glans 3.6s ease-in-out infinite}
+@keyframes glans{0%,40%{transform:translateX(0)}100%{transform:translateX(1040px)}}
+.kras-uitleg{border-left:6px solid var(--streep);padding:6px 0 6px 22px;display:grid;gap:10px;align-content:start}
+.kras-uitleg p{color:#3b4247}
+.kras-uitleg .kras-antwoord{font:800 clamp(24px,2.6vw,30px)/1.1 var(--sign);text-transform:uppercase;color:var(--ink)}
+.kras-tag{justify-self:start;background:var(--geel);color:var(--ink)!important;font-weight:700;font-size:13px;padding:3px 9px;border-radius:4px}
+@media (min-width:760px){.kras-kies{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){
+  .kras-meter{grid-template-columns:1.35fr .65fr;column-gap:40px}
+  .kras-kies{grid-column:1/-1}
+}
+
+/* vergelijkingsbord */
+.vergelijk-wrap{margin-top:36px;overflow-x:auto;border-radius:var(--r-kaart);background:#fff;box-shadow:0 18px 40px -24px rgb(20 23 26 / .35)}
+.vergelijk{width:100%;min-width:520px;border-collapse:collapse;font-size:16px}
+.vergelijk th,.vergelijk td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--beton);vertical-align:middle}
+.vergelijk thead th{font:900 34px/1 var(--sign);text-transform:uppercase;border-top:6px solid #c9a23a;width:30%}
+.vergelijk thead th.dia{border-top-color:#8fd3e4;background:var(--nacht);color:#fff}
+.vergelijk thead th small{display:block;font:600 14px/1.4 var(--body);text-transform:none;color:var(--mute);margin-top:6px}
+.vergelijk thead th.dia small{color:var(--mute-d)}
+.vergelijk tbody th{font-weight:700}
+.vergelijk tbody th small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.vergelijk tbody td:last-child{background:#f4f9fa;font-weight:700}
+.vergelijk tfoot td{border-bottom:0;padding-top:20px;padding-bottom:22px}
+.vergelijk tfoot td:last-child{background:#f4f9fa}
+.vergelijk tfoot .btn{width:100%}
+.ja,.nee{display:inline-block;width:22px;height:22px;border-radius:50%;position:relative;vertical-align:middle}
+.ja{background:var(--ink)}
+.ja:after{content:"";position:absolute;left:7px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.nee{border:2px solid #c4cacc}
+.nee:after{content:"";position:absolute;left:4px;right:4px;top:8px;height:2px;background:#c4cacc}
+
+.welk{display:grid;gap:36px;align-items:start}
+.welk>*{min-width:0}
+@media (min-width:1000px){.welk{grid-template-columns:.8fr 1.2fr;gap:60px}}
+@media (max-width:759px){
+  .kras-labels text{font-size:27px}
+  .kras-labels tspan{display:none}
+  .vergelijk{min-width:0;font-size:15px}
+  .vergelijk th,.vergelijk td{padding:13px 10px}
+  .vergelijk thead th{font-size:24px;width:29%}
+  .vergelijk thead th small{font-size:12.5px}
+  .vergelijk tbody th small{font-size:13px}
+  .vergelijk tfoot .btn{padding:0 8px;font-size:14px;white-space:normal;text-align:center;line-height:1.15}
+}
+@media (max-width:399px){
+  .vergelijk th,.vergelijk td{padding:12px 7px}
+  .vergelijk thead th{font-size:21px}
+  .vergelijk{font-size:14px}
+}
+.kras-uitleg .link{display:inline-block;padding:10px 0;justify-self:start}
+.wrap.tekst{max-width:none}
+.wrap.tekst>*{max-width:70ch}

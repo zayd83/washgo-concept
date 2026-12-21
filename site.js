@@ -103,6 +103,15 @@
     function upd(){var r=m.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;t.forEach(function(e,i){e.style.setProperty('--ty',(basis[i]+Math.max(-1,Math.min(1,p))*(i%2?24:-16))+'px')})}
     addEventListener('scroll',upd,{passive:true});upd()})();
 
+
+  /* ---------- detailing: krasmeter ---------- */
+  (function(){var m=document.querySelector('.kras-meter');if(!m)return;var D=JSON.parse(m.dataset.kras);
+    var diep=[66,124,180,236],pad=$('krasPad');
+    function zet(i){var y=diep[i],w=6+i*7;var dd='M'+(304-w)+' 40 L304 '+y+' L'+(304+w)+' 40 Z';pad.setAttribute('d',dd);if(CSS.supports&&CSS.supports('d','path("M0 0")'))pad.style.d='path("'+dd+'")';
+      $$('[data-diep]',m).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.diep===i?'true':'false')});
+      $('krasTitel').textContent=D[i].t;$('krasHerken').textContent=D[i].h;$('krasAntwoord').textContent=D[i].a;$('krasTag').textContent=D[i].p}
+    $$('[data-diep]',m).forEach(function(b){b.addEventListener('click',function(){zet(+b.dataset.diep)})});zet(0)})();
+
   /* ---------- boeken ---------- */
   (function(){var form=$('boekForm');if(!form)return;
     var VT={auto:'Auto',suv:'SUV',bus:'Busje'};
