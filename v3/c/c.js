@@ -93,11 +93,16 @@ void main(){
   function haaltHet(){
     if(!software)return true;
     function duur(){var t=performance.now();stapje(16,0,0);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return performance.now()-t}
-    duur();for(var i=0;i<2;i++){duur();if(duur()<62)return true;kwal*=.75;pas(true)}return false;
+    duur();
+    for(var i=0;i<2;i++){
+      duur();var m=duur();
+      if(m<62){if(m<16){kwal*=Math.min(2.4,Math.sqrt(18/m));pas(true)}return true}            // ruimte over: scherper
+      kwal*=.75;pas(true)}
+    return false;
   }
   function pas(dwing){
     var w=glas.clientWidth,h=glas.clientHeight;if(!w||!h)return;if(dwing!==true&&w===W&&Math.abs(h-H)<90&&A&&doek.width>2){return}
-    W=w;H=h;klein=W<900;s=Math.min(devicePixelRatio||1,klein?1.6:1.4);if(software)s=Math.min(s,(klein?390:1100)/W);s*=kwal;doek.width=W*s;doek.height=H*s;gl.viewport(0,0,doek.width,doek.height);
+    W=w;H=h;klein=W<900;s=Math.min(devicePixelRatio||1,klein?1.6:1.4,Math.sqrt(3.4e6/(W*H)));s=software?Math.min(s,(klein?390:1100)/W*kwal):s*kwal;doek.width=W*s;doek.height=H*s;gl.viewport(0,0,doek.width,doek.height);
     dw=Math.round(W*(klein?1.25:.8));dh=Math.round(H*(klein?1.25:.8));D.width=S.width=dw;D.height=S.height=dh;M.width=Math.round(W/5);M.height=Math.round(H/5);schaal=dw/W;
     as=[W*.5,H*1.18];bereik=Math.atan2(W*.5+30,H*.18-0)+.16;                        // tot voorbij de onderhoeken
     ka=dek(A,.5,klein?.5:.5);kb=dek(B,.5,.5);
