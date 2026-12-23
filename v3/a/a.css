@@ -1,0 +1,182 @@
+/* A. The Transformation: donker, één auto, één lamp */
+:root{--nacht:#0f0f0d;--lijn:rgba(245,244,243,.16);--zacht:rgba(245,244,243,.72)}
+html{background:var(--nacht)}
+body{background:var(--nacht);color:var(--wit)}
+::selection{background:var(--rood);color:var(--wit)}
+h1,h2{font-family:var(--kop);letter-spacing:-.022em}
+
+/* kop */
+.kop{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:28px;padding:14px var(--rand);transition:background-color .3s var(--uit)}
+.kop::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(15,15,13,.72),rgba(15,15,13,0))}
+.kop.vast::before{opacity:0}
+.kop.vast{background:rgba(15,15,13,.92)}
+.merk{display:block;width:52px;height:44px;background:var(--wit);-webkit-mask:url(../assets/wg.svg) no-repeat left center/contain;mask:url(../assets/wg.svg) no-repeat left center/contain}
+.menu{display:none;gap:30px;margin-left:auto}
+.menu a{font-size:16px;text-decoration:none;color:var(--zacht);padding:11px 0;transition:color .2s}
+.kop-actie{margin-left:auto;font-weight:600;font-size:16px;text-decoration:none;padding:10px 18px;border-radius:3px;background:var(--wit);color:var(--grafiet)}
+.menuknop{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+.menuknop i{width:22px;height:9px;border:solid var(--wit);border-width:2px 0;transition:height .2s var(--uit)}
+.menuknop[aria-expanded=true] i{height:2px;border-bottom-width:0}
+.mob{position:fixed;inset:0;z-index:39;background:var(--nacht);display:grid;align-content:end;padding:100px var(--rand) 60px}
+.mob[hidden]{display:none}
+.mob a{display:block;font-family:var(--kop);font-weight:500;font-size:34px;line-height:1.1;text-decoration:none;padding:14px 0;border-top:1px solid var(--lijn)}
+@media (min-width:900px){.menu{display:flex}.kop-actie{margin-left:0}.menuknop,.mob{display:none}}
+
+/* film */
+.film{height:640svh;position:relative}
+.beeld{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--nacht)}
+.stil{position:absolute;width:116vw;max-width:none;left:-8vw;top:28px;height:auto;-webkit-mask:linear-gradient(#000 62%,transparent 92%);mask:linear-gradient(#000 62%,transparent 92%)}
+.beeld canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.beeld.gl canvas{opacity:1}
+.beeld.gl .stil{visibility:hidden}
+.scenes{position:absolute;inset:0;padding:0 var(--rand);pointer-events:none}
+.scene{position:absolute;left:var(--rand);right:var(--rand);bottom:86px;opacity:0;visibility:hidden;transition:opacity .35s var(--uit),visibility 0s .35s}
+.scene.aan{opacity:1;visibility:visible;transition:opacity .5s .08s var(--uit),visibility 0s}
+.scene.aan a{pointer-events:auto}
+.scene h1{font-size:clamp(35px,9.6vw,44px);line-height:1;max-width:11ch}
+.scene h2{font-size:clamp(34px,9.2vw,42px);max-width:12ch}
+.still{display:none}
+.scene h2 .na{display:none}.glad .scene h2 .voor{display:none}.glad .scene h2 .na{display:inline}.glad .scene .hint{visibility:hidden}
+.scene>p{margin-top:12px;max-width:38ch;color:var(--zacht)}
+.scene .hint{font-size:15px;color:var(--wit)}
+.hint .grof{display:none}
+@media (hover:none){.hint .fijn{display:none}.hint .grof{display:inline}}
+.praktisch{display:none}
+.status{display:inline-flex;align-items:center;gap:9px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oranje);flex:none}
+.status.is-open::before{background:#38c172}
+.acties{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:3px;background:var(--rood);color:var(--wit);font-weight:600;text-decoration:none;transition:background-color .2s var(--uit),color .2s var(--uit),box-shadow .2s var(--uit)}
+.stil-knop{background:rgba(15,15,13,.35);box-shadow:inset 0 0 0 1px rgba(245,244,243,.42)}
+.hoofdstuk{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:stretch;padding:0 var(--rand) env(safe-area-inset-bottom);background:linear-gradient(rgba(15,15,13,0),rgba(15,15,13,.8) 45%)}
+.hoofdstuk ol{display:flex;flex:1 1 0;min-width:0;gap:5px}
+.hoofdstuk li{flex:1 1 0;min-width:0}
+.hoofdstuk button{position:relative;width:100%;min-height:58px;text-align:left;font-size:15px;color:transparent;white-space:nowrap;overflow:hidden}
+.hoofdstuk button::before,.hoofdstuk button::after{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:rgba(245,244,243,.28)}
+.hoofdstuk button::after{background:var(--wit);transform:scaleX(var(--v,0));transform-origin:0 50%}
+.hoofdstuk a{align-self:center;margin-left:18px;padding:12px 0;font-size:15px;font-weight:600}
+@media (max-width:899px){
+  .s0>p{font-size:16px}
+  .praktisch{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:12px;font-size:15px;font-weight:600}
+  .s0 .acties .knop{flex:1}
+}
+@media (min-width:560px) and (max-width:899px){.s0 .acties .knop{flex:0 0 auto}}
+@media (max-width:899px) and (max-height:700px){.s0>p{display:none}}
+@media (min-width:900px){
+  .film{height:720svh}
+  .stil{width:auto;height:141svh;left:auto;right:-1vw;top:-13svh;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+  .scene{bottom:auto;top:50%;transform:translateY(-50%);right:auto;width:min(39vw,600px)}
+  .scene h1{font-size:clamp(46px,5.5vw,96px);line-height:.96}
+  .scene h2{font-size:clamp(42px,4.4vw,76px)}
+  .scene>p{margin-top:20px;font-size:19px;max-width:34ch}
+  .praktisch{display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:22px;font-size:16px}
+  .acties{margin-top:28px}
+  .hoofdstuk button{color:var(--zacht);padding-top:18px;min-height:70px;transition:color .2s}
+  .hoofdstuk button[aria-current=true]{color:var(--wit);font-weight:600}
+  .hoofdstuk ol{gap:14px;max-width:820px}
+  .hoofdstuk a{margin-left:auto}
+}
+@media (max-height:480px) and (orientation:landscape){.scene{width:46vw}.scene h1,.scene h2{font-size:30px}.scene>p{font-size:15px;margin-top:8px}.acties{margin-top:12px}.praktisch{display:none}}
+
+/* behandelingen */
+.dienst{padding:clamp(90px,13vw,190px) var(--rand) clamp(70px,9vw,130px)}
+.dienst h2,.werk h2,.vragen h2{font-size:clamp(38px,5.4vw,84px)}
+.rijen{margin-top:clamp(32px,4.5vw,64px);border-top:1px solid var(--lijn)}
+.rijen details{border-bottom:1px solid var(--lijn)}
+.rijen summary{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;padding:20px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.naam{font-family:var(--kop);font-weight:500;font-size:clamp(25px,3.6vw,52px);letter-spacing:-.02em;line-height:1.08;transition:color .2s var(--uit)}
+.prijs{font-weight:600;white-space:nowrap}
+.tijd{grid-row:2;color:var(--zacht);font-size:15px}
+.rijen details[open] .naam{color:var(--wit)}
+.meer{display:grid;gap:24px;padding:4px 0 34px}
+.meer p{max-width:54ch;color:var(--zacht)}
+.meer dl{margin-top:18px;max-width:420px}
+.meer dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-top:1px solid var(--lijn)}
+.meer dd{font-weight:600}
+.meer .klein{margin-top:14px;font-size:15px;color:var(--wit)}
+.meer img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.regel{display:inline-block;margin-top:20px;padding:8px 0;font-weight:600}
+.voet-noot{margin-top:26px;max-width:62ch;color:var(--zacht)}
+@media (min-width:900px){
+  .rijen summary{grid-template-columns:minmax(0,1.6fr) 1fr 150px;padding:26px 0}
+  .tijd{grid-row:auto;font-size:17px}
+  .prijs{text-align:right}
+  .meer{grid-template-columns:minmax(0,1.6fr) calc(1fr + 150px);grid-template-columns:1.35fr 1fr;gap:64px;padding-bottom:52px;align-items:start}
+  .meer img{aspect-ratio:4/3.4}
+}
+
+/* werk */
+.werk{padding:0 var(--rand) clamp(90px,11vw,170px)}
+.nacht{display:grid;gap:14px;margin-top:clamp(28px,4vw,56px);grid-template-columns:repeat(12,1fr)}
+.nacht figure{position:relative}
+.nacht img{width:100%;height:100%;object-fit:cover}
+.nacht figcaption{margin-top:9px;font-size:15px;color:var(--zacht)}
+.n1{grid-column:1/-1}.n1 img{aspect-ratio:4/4.4;height:auto}
+.n2,.n3{grid-column:span 6}.n2 img,.n3 img{aspect-ratio:3/4;height:auto}
+@media (min-width:900px){
+  .nacht{gap:22px;grid-template-columns:1.42fr 1fr;grid-template-rows:auto auto}
+  .n1,.n2,.n3{grid-column:auto}
+  .n1{grid-row:1/3}.n1 img{aspect-ratio:auto;height:calc(100% - 34px)}
+  .n2 img{aspect-ratio:4/3.5}.n3 img{aspect-ratio:4/3.3;object-position:50% 62%}
+}
+
+/* stemmen */
+.stem{padding:clamp(70px,9vw,140px) var(--rand);background:var(--wit);color:var(--grafiet);display:grid;gap:44px}
+.stem .groot blockquote{font-family:var(--kop);font-weight:500;font-size:clamp(28px,3.9vw,60px);letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+.stem figcaption{margin-top:14px;font-size:15px;color:rgba(23,23,20,.66)}
+.stem>div{display:grid;gap:28px;align-content:start}
+.stem>div figure+figure{border-top:1px solid rgba(23,23,20,.16);padding-top:28px}
+.stem>div>p{font-weight:600;color:var(--nachtrood)}
+@media (min-width:900px){.stem{grid-template-columns:1.5fr 1fr;gap:9vw}}
+
+/* vragen */
+.vragen{padding:clamp(80px,11vw,170px) var(--rand)}
+.vragen>div{margin-top:28px;border-top:1px solid var(--lijn)}
+.vragen details{border-bottom:1px solid var(--lijn)}
+.vragen summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:19px 0;cursor:pointer;list-style:none;font-weight:600;font-size:18px;line-height:1.3}
+.vragen summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--wit);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s var(--uit)}
+.vragen details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
+.vragen details p{padding:0 30px 24px 0;max-width:60ch;color:var(--zacht)}
+@media (min-width:900px){.vragen{display:grid;grid-template-columns:1fr 1.5fr;gap:6vw;align-items:start}.vragen>div{margin-top:12px}.vragen summary{font-size:21px;padding:24px 0}}
+
+/* langs */
+.langs{position:relative}
+.langs>img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:60% 62%}
+.langs-tekst{padding:32px var(--rand) 70px}
+.langs h2{font-size:clamp(38px,5.4vw,84px)}
+.langs-tekst>p{margin-top:12px;font-size:18px}
+.langs table{width:100%;border-collapse:collapse;margin-top:34px}
+.langs th{text-align:left;font-weight:400;color:var(--zacht);padding:10px 0;border-top:1px solid var(--lijn)}
+.langs td{text-align:right;padding:10px 0;border-top:1px solid var(--lijn)}
+.langs .vandaag th,.langs .vandaag td{color:var(--wit);font-weight:600}
+@media (min-width:900px){
+  .langs>img{aspect-ratio:16/8.4;object-position:50% 58%}
+  .langs-tekst{display:grid;grid-template-columns:1.3fr 1fr;gap:0 6vw;padding-top:48px;padding-bottom:110px}
+  .langs table{grid-column:2;grid-row:1/4;margin-top:6px}
+}
+
+/* voet */
+.voet{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center;padding:26px var(--rand) calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--lijn);font-size:14px;color:var(--zacht)}
+.voet p{max-width:60ch}
+.voet p:last-child{margin-left:auto}
+.voet a{color:var(--wit);display:inline-block;padding:8px 0}
+.woord{width:104px;aspect-ratio:115.6/29.2;background:var(--wit);-webkit-mask:url(../assets/wordmark.svg) no-repeat center/contain;mask:url(../assets/wordmark.svg) no-repeat center/contain}
+
+@media (hover:hover){
+  .menu a:hover{color:var(--wit)}
+  .knop:hover{background:var(--wit);color:var(--grafiet)}
+  .kop-actie:hover{background:var(--rood);color:var(--wit)}
+  .hoofdstuk button:hover{color:var(--wit)}
+  .rijen summary:hover .naam{color:var(--oranje)}
+}
+/* rustig: geen film, wel het verhaal */
+@media (prefers-reduced-motion:reduce){
+  .film,.beeld{height:auto;position:relative;overflow:visible}
+  .beeld canvas,.hoofdstuk,.hint{display:none}
+  .stil{position:relative;inset:auto;width:100%;height:auto;max-height:90svh;object-fit:cover}
+  .scenes{position:static;padding:30px var(--rand);display:grid;gap:40px}
+  .scene,.scene.aan{position:static;opacity:1;visibility:visible;transform:none;width:auto}
+  .still{display:block;width:100%;height:auto;margin-bottom:18px}
+}
+@media (prefers-reduced-motion:reduce) and (min-width:900px){.scenes{grid-template-columns:1fr 1fr;gap:60px 40px;padding-top:50px}.s0{grid-column:1/-1}}
