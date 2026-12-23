@@ -185,9 +185,18 @@ void main(){
   function laad(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.blob()}).then(function(b){return createImageBitmap(b,{premultiplyAlpha:'none'})}).catch(function(){return new Promise(function(ok,nee){var i=new Image();i.onload=function(){ok(i)};i.onerror=nee;i.src=u})})}
 
   var heb=[0,0,0,0],vuil=true,aan=0,t0=0,W=0,H=0,dpr=1,kwal=1,muis=[.62,.45],mdoel=[.62,.45],raak=0,p=voortgang(),kader=[0,0,1,1],kaderV=[0,0,1,1],mobiel=0;
+  // geen videokaart: minder pixels, en eerst meten of de film het haalt
+  var software=document.documentElement.classList.contains('software');
+  function duur(v){var o=p,t=performance.now();p=v;aan=1;teken(1);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));p=o;aan=0;return performance.now()-t}
+  function haaltHet(){
+    if(!software)return true;
+    duur(.34);duur(.5);
+    for(var i=0;i<2;i++){if(Math.max(duur(.34),duur(.5))<62)return true;kwal*=.75;pas()}
+    return false;
+  }
   function pas(){
     W=beeld.clientWidth;H=beeld.clientHeight;mobiel=W<900&&W<H*1.1?1:0;
-    dpr=Math.min(devicePixelRatio||1,mobiel?1.6:1.5)*kwal;doek.width=Math.round(W*dpr);doek.height=Math.round(H*dpr);gl.viewport(0,0,doek.width,doek.height);
+    dpr=Math.min(devicePixelRatio||1,mobiel?1.6:1.5);if(software)dpr=Math.min(dpr,(mobiel?390:1100)/W);dpr*=kwal;doek.width=Math.round(W*dpr);doek.height=Math.round(H*dpr);gl.viewport(0,0,doek.width,doek.height);
     var pw,x,y;
     if(mobiel){
       pw=Math.min(W*1.11,H*(W>560?.70:.62));
@@ -231,7 +240,9 @@ void main(){
     laad('img/lak-druppels-xl.webp').then(function(b){zet('tNat',b);heb[2]=1});
   }
   Promise.all([laad('img/g.webp'),laad('img/kaart.webp')]).then(function(b){
-    zet('tFoto',b[0]);zet('tKaart',b[1]);beeld.classList.add('gl');t0=performance.now();if(p>.05)aan=1;lus(t0);
+    zet('tFoto',b[0]);zet('tKaart',b[1]);
+    if(!haaltHet()){stilstaand=true;document.documentElement.classList.add('stilstaand');kopStand();return}
+    beeld.classList.add('gl');t0=performance.now();if(p>.05)aan=1;lus(t0);
     (window.requestIdleCallback||function(f){setTimeout(f,400)})(extra);setTimeout(extra2,1800);
   });
 
