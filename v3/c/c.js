@@ -30,7 +30,7 @@
   auto.addEventListener('change',zin);wat.addEventListener('change',zin);zin();
 
   /* ---------- de voorruit ---------- */
-  if(WG.rustig)return;
+  if(document.documentElement.classList.contains('stilstaand'))return;
   var gl=doek.getContext('webgl2',{alpha:false,antialias:false});if(!gl)return;
   var FS=`#version 300 es
 precision highp float;
@@ -88,9 +88,10 @@ void main(){
   var D=document.createElement('canvas'),dx=D.getContext('2d'),S=document.createElement('canvas'),sx=S.getContext('2d'),M=document.createElement('canvas'),mx=M.getContext('2d',{willReadFrequently:false});
   var W=0,H=0,s=1,dw=0,dh=0,as=[0,0],bereik=1,grote=[],schaal=1,ka=[0,0,1,1],kb=[0,0,1,1],A=null,B=null;
   function dek(b,fx,fy){if(!b)return[0,0,1,1];var ar=b.naturalWidth/b.naturalHeight,w=doek.width,h=doek.height,bw,bh;if(w/h>ar){bw=w;bh=w/ar}else{bh=h;bw=h*ar}return[(w-bw)*fx,(h-bh)*fy,bw,bh]}
-  function pas(){
-    var w=glas.clientWidth,h=glas.clientHeight;if(!w||!h)return;if(w===W&&Math.abs(h-H)<90&&A&&doek.width>2){return}
-    W=w;H=h;klein=W<900;s=Math.min(devicePixelRatio||1,klein?1.6:1.4);doek.width=W*s;doek.height=H*s;gl.viewport(0,0,doek.width,doek.height);
+  var kwal=1,traag=0;
+  function pas(dwing){
+    var w=glas.clientWidth,h=glas.clientHeight;if(!w||!h)return;if(dwing!==true&&w===W&&Math.abs(h-H)<90&&A&&doek.width>2){return}
+    W=w;H=h;klein=W<900;s=Math.min(devicePixelRatio||1,klein?1.6:1.4)*kwal;doek.width=W*s;doek.height=H*s;gl.viewport(0,0,doek.width,doek.height);
     dw=Math.round(W*(klein?1.25:.8));dh=Math.round(H*(klein?1.25:.8));D.width=S.width=dw;D.height=S.height=dh;M.width=Math.round(W/5);M.height=Math.round(H/5);schaal=dw/W;
     as=[W*.5,H*1.18];bereik=Math.atan2(W*.5+30,H*.18-0)+.16;                        // tot voorbij de onderhoeken
     ka=dek(A,.5,klein?.5:.5);kb=dek(B,.5,.5);
@@ -135,7 +136,9 @@ void main(){
   var t0=0,vorig=0,inBeeld=true,bezig=false;
   function lus(n){
     if(!inBeeld){bezig=false;return}requestAnimationFrame(lus);
-    var dt=Math.min(50,n-vorig||16);vorig=n;stapje(dt,(n-t0)/1000,voortgang());
+    var dt=Math.min(50,n-vorig||16);vorig=n;
+    if(dt>30)traag++;else traag=Math.max(0,traag-.5);if(traag>26&&kwal>.55){kwal*=.8;traag=0;pas(true)}   // te zwaar: minder pixels
+    stapje(dt,(n-t0)/1000,voortgang());
   }
   function stapje(dt,t,doel){
     p+=(doel-p)*(1-Math.exp(-dt/70));if(Math.abs(doel-p)<.0004)p=doel;

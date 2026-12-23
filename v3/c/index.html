@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl">
+<html lang="nl" class="stilstaand">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#23262a">
 <link rel="icon" href="../assets/wg.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/f/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h){var g;try{g=!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]film/.test(location.search)})}catch(e){}if(g){h.classList.remove('stilstaand');var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}})(document.documentElement)</script>
 <link rel="stylesheet" href="../assets/basis.css">
 <link rel="stylesheet" href="c.css">
 </head>
@@ -47,7 +48,7 @@
     <svg class="wisser" viewBox="0 0 60 1000" aria-hidden="true"><path d="M26 1000 L23 420 Q23 400 27 392 L33 392 Q37 400 37 420 L34 1000Z" fill="#101113"/><path d="M27 392 L27 330 L33 330 L33 392Z" fill="#1b1d20"/><rect x="19" y="318" width="22" height="44" rx="5" fill="#16181a"/><path d="M27 4 Q30 0 33 4 L36 640 L24 640Z" fill="#0c0d0e"/><path d="M33 6 L36 638" stroke="#4a4f55" stroke-width="1.2"/><path d="M22.5 10 L21 634" stroke="#050505" stroke-width="3"/></svg>
     <div class="zin z1 aan"><h1>Rotterdam drives cleaner.</h1><p>Handwas en detailing aan de Aelbrechtskade 12B. Je rijdt gewoon binnen.</p>
       <div class="acties"><a class="knop" data-route href="#langs">Route starten</a><button class="tekstknop" type="button" data-wis>Wis de ruit</button></div></div>
-    <div class="zin z2"><h2>We don’t wash cars. We upgrade them.</h2><p>Dit is de box op 12B. Witte wanden, een rode streep en zeven dagen per week licht aan.</p></div>
+    <div class="zin z2"><h2>We don’t wash cars.<br class="breed"> We upgrade them.</h2><p>Dit is de box op 12B. Witte wanden, een rode streep en zeven dagen per week licht aan.</p></div>
   </div>
 </section>
 
@@ -66,17 +67,17 @@
   <div class="buiten-kop"><h2 id="t-buiten">Buitengezet</h2><p>Van Golf tot Cullinan, allemaal van de kade gereden.</p>
     <div class="pijlen"><button type="button" data-strip="-1" aria-label="Terug"></button><button type="button" data-strip="1" aria-label="Verder"></button></div></div>
   <ul class="strip" tabindex="0" aria-label="Foto’s van afgeleverde auto’s, schuif opzij">
-    <li><img src="img/strip-rs6.webp" alt="Donkerblauwe Audi RS6 Avant op de kade in laag zonlicht" width="720" height="960" loading="lazy"><p>Audi RS6 Avant</p></li>
-    <li><img src="img/strip-golf.webp" alt="Witte Volkswagen Golf voor de deur van Wash &amp; Go" width="720" height="960" loading="lazy"><p>Volkswagen Golf</p></li>
-    <li><img src="img/strip-cullinan.webp" alt="Zwarte Rolls-Royce Cullinan op de kade bij schemer" width="720" height="960" loading="lazy"><p>Rolls-Royce Cullinan</p></li>
-    <li><img src="img/strip-ferrari.webp" alt="Donkergroene Ferrari op het rode fietspad" width="720" height="960" loading="lazy"><p>Ferrari</p></li>
-    <li><img src="img/strip-urus-nacht.webp" alt="Lamborghini Urus met rode achterlichten en uitlaatdamp in het donker" width="720" height="960" loading="lazy"><p>Lamborghini Urus, winteravond</p></li>
-    <li><img src="img/strip-m5.webp" alt="Blauwe BMW M5 Touring rijdt achteruit uit de wasbox" width="720" height="960" loading="lazy"><p>BMW M5 Touring</p></li>
-    <li><img src="img/strip-sneeuw.webp" alt="Grijze Mercedes op een besneeuwde parkeerplaats" width="720" height="960" loading="lazy"><p>Mercedes in de sneeuw</p></li>
-    <li><img src="img/strip-rs7.webp" alt="Grijze Audi RS7 voor de gevels van de Aelbrechtskade" width="720" height="960" loading="lazy"><p>Audi RS7</p></li>
-    <li><img src="img/strip-urus.webp" alt="Zilvergrijze Lamborghini Urus in de opening van de wasbox" width="720" height="960" loading="lazy"><p>Lamborghini Urus</p></li>
-    <li><img src="img/strip-rs3.webp" alt="Grijze Audi RS3 op de stoep" width="720" height="960" loading="lazy"><p>Audi RS3</p></li>
-    <li><img src="img/strip-g.webp" alt="Zwarte Mercedes G-klasse voor de box" width="720" height="960" loading="lazy"><p>Mercedes G-klasse</p></li>
+    <li><img src="img/strip-rs6.webp" srcset="img/strip-rs6-s.webp 540w, img/strip-rs6.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Donkerblauwe Audi RS6 Avant op de kade in laag zonlicht" width="720" height="960" loading="lazy"><p>Audi RS6 Avant</p></li>
+    <li><img src="img/strip-golf.webp" srcset="img/strip-golf-s.webp 540w, img/strip-golf.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Witte Volkswagen Golf voor de deur van Wash &amp; Go" width="720" height="960" loading="lazy"><p>Volkswagen Golf</p></li>
+    <li><img src="img/strip-cullinan.webp" srcset="img/strip-cullinan-s.webp 540w, img/strip-cullinan.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Zwarte Rolls-Royce Cullinan op de kade bij schemer" width="720" height="960" loading="lazy"><p>Rolls-Royce Cullinan</p></li>
+    <li><img src="img/strip-ferrari.webp" srcset="img/strip-ferrari-s.webp 540w, img/strip-ferrari.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Donkergroene Ferrari op het rode fietspad" width="720" height="960" loading="lazy"><p>Ferrari</p></li>
+    <li><img src="img/strip-urus-nacht.webp" srcset="img/strip-urus-nacht-s.webp 540w, img/strip-urus-nacht.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Lamborghini Urus met rode achterlichten en uitlaatdamp in het donker" width="720" height="960" loading="lazy"><p>Lamborghini Urus, winteravond</p></li>
+    <li><img src="img/strip-m5.webp" srcset="img/strip-m5-s.webp 540w, img/strip-m5.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Blauwe BMW M5 Touring rijdt achteruit uit de wasbox" width="720" height="960" loading="lazy"><p>BMW M5 Touring</p></li>
+    <li><img src="img/strip-sneeuw.webp" srcset="img/strip-sneeuw-s.webp 540w, img/strip-sneeuw.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Grijze Mercedes op een besneeuwde parkeerplaats" width="720" height="960" loading="lazy"><p>Mercedes in de sneeuw</p></li>
+    <li><img src="img/strip-rs7.webp" srcset="img/strip-rs7-s.webp 540w, img/strip-rs7.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Grijze Audi RS7 voor de gevels van de Aelbrechtskade" width="720" height="960" loading="lazy"><p>Audi RS7</p></li>
+    <li><img src="img/strip-urus.webp" srcset="img/strip-urus-s.webp 540w, img/strip-urus.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Zilvergrijze Lamborghini Urus in de opening van de wasbox" width="720" height="960" loading="lazy"><p>Lamborghini Urus</p></li>
+    <li><img src="img/strip-rs3.webp" srcset="img/strip-rs3-s.webp 540w, img/strip-rs3.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Grijze Audi RS3 op de stoep" width="720" height="960" loading="lazy"><p>Audi RS3</p></li>
+    <li><img src="img/strip-g.webp" srcset="img/strip-g-s.webp 540w, img/strip-g.webp 720w" sizes="(max-width:600px) 62vw, 380px" alt="Zwarte Mercedes G-klasse voor de box" width="720" height="960" loading="lazy"><p>Mercedes G-klasse</p></li>
   </ul>
 </section>
 
@@ -155,6 +156,8 @@
   </div>
 </section>
 </main>
+<div class="balk" data-balk inert><a data-route href="#langs">Route</a><a data-wa href="#langs">WhatsApp</a></div>
+
 
 <footer class="voet">
   <span class="woord" aria-hidden="true"></span>
