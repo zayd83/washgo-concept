@@ -191,12 +191,15 @@ void main(){
   function haaltHet(){
     if(!software)return true;
     duur(.34);duur(.5);
-    for(var i=0;i<2;i++){if(Math.max(duur(.34),duur(.5))<62)return true;kwal*=.75;pas()}
+    for(var i=0;i<2;i++){
+      var m=Math.max(duur(.34),duur(.5));
+      if(m<62){if(m<16){kwal*=Math.min(2.4,Math.sqrt(18/m));pas()}return true}      // ruimte over: scherper
+      kwal*=.75;pas()}
     return false;
   }
   function pas(){
     W=beeld.clientWidth;H=beeld.clientHeight;mobiel=W<900&&W<H*1.1?1:0;
-    dpr=Math.min(devicePixelRatio||1,mobiel?1.6:1.5);if(software)dpr=Math.min(dpr,(mobiel?390:1100)/W);dpr*=kwal;doek.width=Math.round(W*dpr);doek.height=Math.round(H*dpr);gl.viewport(0,0,doek.width,doek.height);
+    dpr=Math.min(devicePixelRatio||1,mobiel?1.6:1.5,Math.sqrt(3.4e6/(W*H)));dpr=software?Math.min(dpr,(mobiel?390:1100)/W*kwal):dpr*kwal;doek.width=Math.round(W*dpr);doek.height=Math.round(H*dpr);gl.viewport(0,0,doek.width,doek.height);
     var pw,x,y;
     if(mobiel){
       pw=Math.min(W*1.11,H*(W>560?.70:.62));
