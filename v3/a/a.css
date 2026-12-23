@@ -7,7 +7,7 @@ h1,h2{font-family:var(--kop);letter-spacing:-.022em}
 
 /* kop */
 .kop{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:28px;padding:14px var(--rand);transition:background-color .3s var(--uit)}
-.kop::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(15,15,13,.72),rgba(15,15,13,0))}
+.kop::before{content:"";position:absolute;inset:0 0 -46px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(15,15,13,.92),rgba(15,15,13,.70) 52%,rgba(15,15,13,0))}
 .kop.vast::before{opacity:0}
 .kop.vast{background:rgba(15,15,13,.92)}
 .merk{display:block;width:52px;height:44px;background:var(--wit);-webkit-mask:url(../assets/wg.svg) no-repeat left center/contain;mask:url(../assets/wg.svg) no-repeat left center/contain}
@@ -61,7 +61,7 @@ h1,h2{font-family:var(--kop);letter-spacing:-.022em}
   .s0 .acties .knop{flex:1}
 }
 @media (min-width:560px) and (max-width:899px){.s0 .acties .knop{flex:0 0 auto}}
-@media (max-width:899px) and (max-height:700px){.s0>p{display:none}}
+@media (max-width:899px) and (max-height:700px){.scene h1{font-size:32px}.s0>p{display:none}}
 @media (min-width:900px){
   .film{height:720svh}
   .stil{width:auto;height:141svh;left:auto;right:-1vw;top:-13svh;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
@@ -171,12 +171,13 @@ summary::-webkit-details-marker{display:none}
   .rijen summary:hover .naam{color:var(--oranje)}
 }
 /* rustig: geen film, wel het verhaal */
-@media (prefers-reduced-motion:reduce){
-  .film,.beeld{height:auto;position:relative;overflow:visible}
-  .beeld canvas,.hoofdstuk,.hint{display:none}
-  .stil{position:relative;inset:auto;width:100%;height:auto;max-height:90svh;object-fit:cover}
-  .scenes{position:static;padding:30px var(--rand);display:grid;gap:40px}
-  .scene,.scene.aan{position:static;opacity:1;visibility:visible;transform:none;width:auto}
-  .still{display:block;width:100%;height:auto;margin-bottom:18px}
-}
-@media (prefers-reduced-motion:reduce) and (min-width:900px){.scenes{grid-template-columns:1fr 1fr;gap:60px 40px;padding-top:50px}.s0{grid-column:1/-1}}
+/* geen beweging gewenst, geen script of geen videokaart: dezelfde stappen als foto's onder elkaar */
+.stilstaand .film,.stilstaand .beeld{height:auto;position:relative;overflow:visible}
+.stilstaand :is(.beeld canvas,.hoofdstuk,.hint){display:none}
+.stilstaand .stil{position:relative;inset:auto;width:100%;height:auto;max-height:90svh;object-fit:cover}
+.stilstaand .scenes{position:static;padding:30px var(--rand);display:grid;gap:40px}
+.stilstaand :is(.scene,.scene.aan){position:static;opacity:1;visibility:visible;transform:none;width:auto}
+.stilstaand .still{display:block;width:100%;height:auto;margin-bottom:18px}
+@media (min-width:900px){.stilstaand .scenes{grid-template-columns:1fr 1fr;gap:60px 40px;padding-top:50px}.stilstaand .s0{grid-column:1/-1}}
+
+.menu a{color:var(--wit)}

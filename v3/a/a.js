@@ -1,11 +1,12 @@
 /* A. De film: één canvas, zes scènes, volledig terug te scrollen.
    Foto en auto zijn echt. Schuim en lakbeelden zijn in Blender gerenderd, de rest is licht in de shader. */
 (function(){
+  var stilstaand=document.documentElement.classList.contains('stilstaand');
   var film=document.querySelector('.film'),beeld=document.querySelector('.beeld'),doek=beeld.querySelector('canvas');
   var kop=document.querySelector('.kop'),scenes=[].slice.call(document.querySelectorAll('.scene')),knoppen=[].slice.call(document.querySelectorAll('.hoofdstuk button'));
-  function kopStand(){kop.classList.toggle('vast',scrollY>film.offsetHeight-innerHeight-40||(WG.rustig&&scrollY>40))}
+  function kopStand(){kop.classList.toggle('vast',scrollY>film.offsetHeight-innerHeight-40||(stilstaand&&scrollY>40))}
   addEventListener('scroll',kopStand,{passive:true});kopStand();
-  if(WG.rustig)return;
+  if(stilstaand)return;
 
   // begin en eind van elke scène, als deel van de hele film
   var SC=[[0,.115],[.115,.27],[.27,.435],[.435,.70],[.70,.865],[.865,1]];
@@ -126,7 +127,7 @@ vec3 lak(vec2 px,float p){
   vec3 dof=wz*.62+.010;
   float ks=mix(2.1,1.45,Mobiel);vec4 k=kras(q*ks,lp*ks);float r=k.y/ks;
   // lamp: kern, halo, en in doffe lak een brede waas
-  vec2 hx=raster(q,lp)*(Mobiel>.5?1.-.8*st(.58,.70,px.y/R.y):.02+.98*st(.36,.58,px.x/R.x));float waas=exp(-r*3.9)*.20;
+  vec2 hx=raster(q,lp)*(Mobiel>.5?1.-.93*st(.43,.55,px.y/R.y):.02+.98*st(.36,.58,px.x/R.x));float waas=exp(-r*3.9)*.20;
   vec3 warm=vec3(1.,.95,.88);
   vec3 dofc=dof+warm*(waas+k.x*(1.5*exp(-r*2.3)+.04)+exp(-r*r*30.)*.42);
   vec3 gladc=sc*1.05+warm*(hx.x*1.15+hx.y*.07+exp(-r*5.)*.035)*(1.-st(.69,.72,p));
@@ -188,7 +189,12 @@ void main(){
     W=beeld.clientWidth;H=beeld.clientHeight;mobiel=W<900&&W<H*1.1?1:0;
     dpr=Math.min(devicePixelRatio||1,mobiel?1.6:1.5)*kwal;doek.width=Math.round(W*dpr);doek.height=Math.round(H*dpr);gl.viewport(0,0,doek.width,doek.height);
     var pw,x,y;
-    if(mobiel){pw=Math.min(W*1.11,H*(W>560?.70:.62));x=(W-pw)/2+pw*.005;y=62+H*.012-pw*.185}
+    if(mobiel){
+      pw=Math.min(W*1.11,H*(W>560?.70:.62));
+      // de auto past tussen het menu en de titel, ook op een kort scherm
+      var kopTop=scenes[0].querySelector('h1').getBoundingClientRect().top-beeld.getBoundingClientRect().top;
+      if(W<=560)pw=Math.max(W*.80,Math.min(pw,(kopTop+34-62)/.687));
+      x=(W-pw)/2+pw*.005;y=62+H*.012-pw*.185}
     else{pw=Math.max(W*.66,H*.92);x=W-pw*.985;y=H*.515-pw*1.3333*.47}
     kader=[x*dpr,y*dpr,pw*dpr,pw*1.33333*dpr];
     if(mobiel){pw=Math.max(W,H*.40);x=(W-pw)/2;y=H*.34-pw*1.7778*.62}
