@@ -88,10 +88,16 @@ void main(){
   var D=document.createElement('canvas'),dx=D.getContext('2d'),S=document.createElement('canvas'),sx=S.getContext('2d'),M=document.createElement('canvas'),mx=M.getContext('2d',{willReadFrequently:false});
   var W=0,H=0,s=1,dw=0,dh=0,as=[0,0],bereik=1,grote=[],schaal=1,ka=[0,0,1,1],kb=[0,0,1,1],A=null,B=null;
   function dek(b,fx,fy){if(!b)return[0,0,1,1];var ar=b.naturalWidth/b.naturalHeight,w=doek.width,h=doek.height,bw,bh;if(w/h>ar){bw=w;bh=w/ar}else{bh=h;bw=h*ar}return[(w-bw)*fx,(h-bh)*fy,bw,bh]}
-  var kwal=1,traag=0;
+  var kwal=1,traag=0,software=document.documentElement.classList.contains('software');
+  // geen videokaart: eerst meten of de regen het haalt, anders de gewone foto
+  function haaltHet(){
+    if(!software)return true;
+    function duur(){var t=performance.now();stapje(16,0,0);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return performance.now()-t}
+    duur();for(var i=0;i<2;i++){duur();if(duur()<62)return true;kwal*=.75;pas(true)}return false;
+  }
   function pas(dwing){
     var w=glas.clientWidth,h=glas.clientHeight;if(!w||!h)return;if(dwing!==true&&w===W&&Math.abs(h-H)<90&&A&&doek.width>2){return}
-    W=w;H=h;klein=W<900;s=Math.min(devicePixelRatio||1,klein?1.6:1.4)*kwal;doek.width=W*s;doek.height=H*s;gl.viewport(0,0,doek.width,doek.height);
+    W=w;H=h;klein=W<900;s=Math.min(devicePixelRatio||1,klein?1.6:1.4);if(software)s=Math.min(s,(klein?390:1100)/W);s*=kwal;doek.width=W*s;doek.height=H*s;gl.viewport(0,0,doek.width,doek.height);
     dw=Math.round(W*(klein?1.25:.8));dh=Math.round(H*(klein?1.25:.8));D.width=S.width=dw;D.height=S.height=dh;M.width=Math.round(W/5);M.height=Math.round(H/5);schaal=dw/W;
     as=[W*.5,H*1.18];bereik=Math.atan2(W*.5+30,H*.18-0)+.16;                        // tot voorbij de onderhoeken
     ka=dek(A,.5,klein?.5:.5);kb=dek(B,.5,.5);
@@ -163,11 +169,13 @@ void main(){
     gl.uniform2f(U.As,as[0]*s,as[1]*s);gl.uniform4fv(U.Ka,ka);gl.uniform4fv(U.Kb,kb);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   beeld(klein?'img/regen-m.webp':'img/regen.webp').then(function(i){
-    A=i;stop('tA',i,true);pas();new ResizeObserver(pas).observe(glas);glas.classList.add('gl');t0=vorig=performance.now();bezig=true;requestAnimationFrame(lus);
+    A=i;stop('tA',i,true);pas();
+    if(!haaltHet()){document.documentElement.classList.add('stilstaand');return Promise.reject('te traag, foto blijft staan')}
+    new ResizeObserver(pas).observe(glas);glas.classList.add('gl');t0=vorig=performance.now();bezig=true;requestAnimationFrame(lus);
     setTimeout(function(){if(voortgang()<.05)haal()},1500);
     return beeld(klein?'img/box-m.webp':'img/box.webp');
-  }).then(function(i){B=i;stop('tB',i,true);kb=dek(B,.5,klein?.5:.52)}).catch(function(e){console.warn(e)});
-  document.querySelector('[data-wis]').addEventListener('click',haal);
+  }).then(function(i){B=i;stop('tB',i,true);kb=dek(B,.5,klein?.5:.52)}).catch(function(e){if(typeof e!=='string')console.warn(e)});
+  document.querySelector('[data-wis]').addEventListener('click',function(){if(glas.classList.contains('gl'))haal()});
   new IntersectionObserver(function(e){var was=inBeeld;inBeeld=e[0].isIntersecting;if(inBeeld&&!was&&A&&!bezig){bezig=true;vorig=performance.now();requestAnimationFrame(lus)}}).observe(ruit);
   // voor schermopnames: stap voor stap
   window.__ruit={stap:function(dt,t,p_){inBeeld=false;stapje(dt,t,p_)},haal:haal};
