@@ -35,4 +35,7 @@
     m.addEventListener('click',function(e){if(e.target.closest('a'))zet(false)});
     addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){zet(false);knop.focus()}});
   }
+  // vaste balk op de telefoon: zichtbaar tussen het eerste scherm en het adres
+  var balk=document.querySelector('[data-balk]'),adres=document.getElementById('langs'),eerst=document.getElementById('top');
+  if(balk&&adres&&eerst&&'IntersectionObserver' in window){var z=[true,false],io2=new IntersectionObserver(function(es){es.forEach(function(e){z[e.target===adres?1:0]=e.isIntersecting});var aan=!z[0]&&!z[1];balk.classList.toggle('aan',aan);balk.inert=!aan});io2.observe(eerst);io2.observe(adres)}
 })();

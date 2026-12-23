@@ -25,3 +25,9 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .naar:focus{top:12px}
 .num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.balk{position:fixed;z-index:35;left:0;right:0;bottom:0;display:none;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.balk.aan{transform:none}
+.balk a{display:grid;place-items:center;height:54px;font-weight:600;font-size:17px;text-decoration:none}
+@media (max-width:899px){.balk{display:grid}.balk~footer,.balk+footer{padding-bottom:84px}}
+@media (prefers-reduced-motion:reduce){.balk{transition:none}}
