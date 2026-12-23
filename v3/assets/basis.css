@@ -1,0 +1,27 @@
+/* Gedeelde basis voor V3: letters, merkkleuren, reset */
+@font-face{font-family:"Clash Display";src:url(f/clash-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(f/clash-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo";src:url(f/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --grafiet:#171714;--nachtrood:#8C111B;--rood:#A61420;--oranje:#EF5D07;--wit:#F5F4F3;
+  --kop:"Clash Display","Archivo",system-ui,sans-serif;--tekst:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --uit:cubic-bezier(.2,.7,.2,1);--rand:clamp(20px,3.4vw,56px)
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font-family:var(--tekst);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,h3,p,figure,blockquote,dl,dd,ul,ol{margin:0;padding:0}
+h1,h2,h3{font-weight:500;text-wrap:balance;line-height:1.02}
+p{text-wrap:pretty}
+ul,ol{list-style:none}
+img,video,canvas,svg{display:block;max-width:100%}
+img,video{height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--oranje);outline-offset:4px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.naar{position:fixed;left:16px;top:-60px;z-index:100;background:var(--wit);color:var(--grafiet);padding:12px 16px;border-radius:3px}
+.naar:focus{top:12px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
