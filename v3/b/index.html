@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wash &amp; Go Rotterdam | Zie wat er met je lak gebeurt</title>
+<meta name="description" content="Handwas, interieur, polijsten en keramische coating in Rotterdam. Draai de auto rond, kies een behandeling en zie wat er in de lak gebeurt.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dfddd8">
+<link rel="icon" href="../assets/wg.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/f/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/studio.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="../assets/basis.css">
+<link rel="stylesheet" href="b.css">
+</head>
+<body>
+<a class="naar" href="#lagen">Naar de uitleg over lak</a>
+
+<header class="kop">
+  <a class="merk" href="#top" aria-label="Wash &amp; Go, naar boven"></a>
+  <nav class="menu" aria-label="Hoofdmenu">
+    <a href="#lagen">Lak</a>
+    <a href="#resultaat">Resultaat</a>
+    <button type="button" data-prijzen>Prijzen</button>
+    <a href="#langs">Adres en tijden</a>
+  </nav>
+  <a class="kop-actie kop-route" data-route href="#langs">Route</a>
+  <a class="kop-actie" data-wa href="#langs">WhatsApp</a>
+</header>
+
+<main>
+<section class="studio" id="top" data-stand="heel" aria-label="Draaibare auto met vier behandelingen">
+  <div class="podium">
+    <img class="stil" src="img/studio.webp" alt="Grijze sportieve coupé in een witte ruimte met een rode streep over de muur (3D-model)" width="1440" height="810" fetchpriority="high">
+    <canvas aria-hidden="true"></canvas>
+    <img class="echt" src="img/interieur.webp" alt="Echt interieur van een Audi, net gereinigd, met papieren voetmatten" width="1600" height="1100" loading="lazy">
+    <img class="nat" src="img/water.webp" alt="" width="1600" height="1000" loading="lazy">
+    <div class="schuif" hidden>
+      <img src="img/kap-dof.webp" alt="Motorkap met fijne krasjes en waas" width="1440" height="810" loading="lazy">
+      <input type="range" min="0" max="100" value="52" aria-label="Vergelijk de motorkap voor en na polijsten">
+      <i aria-hidden="true"></i>
+      <p class="voorna"><span>Voor</span><span>Na polijsten</span></p>
+    </div>
+  </div>
+  <div class="open">
+    <h1>Beter in. Beter uit.</h1>
+    <p>Handwas en detailing aan de Aelbrechtskade in Rotterdam. <span class="status" data-open>Zeven dagen per week open</span></p>
+    <p class="mob-actie"><a data-route href="#langs">Route naar 12B</a></p>
+  </div>
+  <div class="keuze">
+    <div class="tabs" role="tablist" aria-label="Behandelingen">
+      <button role="tab" id="tab-was" aria-controls="p-was" aria-selected="false" tabindex="0" data-kies="was"><span>01</span>Handwas</button>
+      <button role="tab" id="tab-int" aria-controls="p-int" aria-selected="false" tabindex="-1" data-kies="int"><span>02</span>Interieur</button>
+      <button role="tab" id="tab-pol" aria-controls="p-pol" aria-selected="false" tabindex="-1" data-kies="pol"><span>03</span>Polijsten</button>
+      <button role="tab" id="tab-coat" aria-controls="p-coat" aria-selected="false" tabindex="-1" data-kies="coat"><span>04</span>Keramische coating</button>
+    </div>
+    <div class="panelen">
+      <div class="paneel" role="tabpanel" id="p-was" aria-labelledby="tab-was" hidden><h2>Remstof zit niet alleen aan de voorkant.</h2><p>Velgen, kieren en lak doen we met de hand. Binnen stofzuigen we en maken we ramen en dashboard schoon.</p><p class="feit num"><b data-prijs="quick">v.a. €50</b> 45 tot 60 minuten, zonder afspraak</p><a data-route href="#langs">Rij langs</a></div>
+      <div class="paneel" role="tabpanel" id="p-int" aria-labelledby="tab-int" hidden><h2>Ook waar je nooit kijkt.</h2><p>Brons pakt het interieur mee, met wax op de lak. Zilver gaat dieper en reinigt ook de bekleding. Dit is een echte klus, geen 3D.</p><p class="feit num"><b data-prijs="brons">v.a. €90</b> Brons, 1,5 tot 2 uur. Zilver <span data-prijs="zilver">v.a. €250</span></p><a data-wa="Hoi Wash &amp; Go, ik wil mijn interieur laten doen. Wanneer kan ik komen?" href="#langs">Vraag een moment</a></div>
+      <div class="paneel" role="tabpanel" id="p-pol" aria-labelledby="tab-pol" hidden><h2>Schuif over de motorkap.</h2><p>Links breekt het licht op duizenden krasjes. Rechts is de bovenste laag weer vlak en zie je de lamp als een scherpe lijn.</p><p class="feit num"><b data-prijs="polijsten">na bekijken</b> We kijken eerst samen naar je lak</p><a data-wa="Hoi Wash &amp; Go, ik wil mijn auto laten polijsten. Kan ik langskomen zodat jullie de lak bekijken?" href="#langs">Laat je lak bekijken</a></div>
+      <div class="paneel" role="tabpanel" id="p-coat" aria-labelledby="tab-coat" hidden><h2>Een laag die je niet ziet, wel merkt.</h2><p>Een coating is een paar micrometer dun en hecht zich aan de lak. Water parelt eraf en vuil laat makkelijker los.</p><p class="feit num"><b data-prijs="coating">na bekijken</b> Altijd na polijsten</p><a href="#lagen">Bekijk de laklagen</a></div>
+    </div>
+    <button class="terug" type="button" data-kies="heel" hidden>Hele auto</button>
+    <p class="draai" aria-hidden="true">Sleep om te draaien</p>
+  </div>
+</section>
+
+<section class="lagen" id="lagen" aria-labelledby="t-lagen">
+  <div class="plak">
+    <canvas aria-hidden="true"></canvas>
+    <img class="stil" src="lagen/29.webp" alt="Vijf losse lagen boven elkaar: plaat, primer, rode kleurlak, blanke lak en een dunne coating met waterdruppels (3D-model)" width="1440" height="810" loading="lazy">
+    <div class="lagen-tekst">
+      <h2 id="t-lagen">Onder de glans zitten vijf lagen.</h2>
+      <ol>
+        <li data-l="4"><h3>Keramische coating</h3><p>1 tot 3 micrometer. Hecht aan de blanke lak. Water parelt, vuil laat los. Krasvrij maakt hij niet.</p></li>
+        <li data-l="3"><h3>Blanke lak</h3><p>Ongeveer 40 micrometer, dunner dan een haar. Hier zitten de krasjes en hier polijsten we. Hoe minder eraf, hoe beter.</p></li>
+        <li data-l="2"><h3>Kleurlak</h3><p>De kleur zelf. Is een kras tot hier, dan helpt polijsten niet meer en moet er gespoten worden.</p></li>
+        <li data-l="1"><h3>Primer</h3><p>Zorgt dat de kleur hecht en beschermt tegen roest.</p></li>
+        <li data-l="0"><h3>Plaat</h3><p>Staal, aluminium of kunststof.</p></li>
+      </ol>
+      <p class="schaal">De tekening is niet op schaal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="water" aria-labelledby="t-water">
+  <h2 id="t-water">Coating of niet?</h2>
+  <div><h3>Doen</h3><p>Je rijdt je auto nog jaren en wast hem met de hand, zelf of bij ons. Dan heb je er elke wasbeurt iets aan.</p></div>
+  <div><h3>Laten</h3><p>Je gaat elke week door de wasstraat of doet de auto binnenkort weg. Dan is een handwas met wax genoeg.</p></div>
+  <a data-wa="Hoi Wash &amp; Go, ik twijfel of een coating slim is voor mijn auto. Ik stuur een foto mee." href="#langs">Twijfel je? App ons je auto</a>
+</section>
+
+<section class="resultaat" id="resultaat" aria-labelledby="t-res">
+  <h2 id="t-res">Genoeg 3D. Dit stond er echt.</h2>
+  <div class="wand">
+    <figure><img src="img/r-g.webp" alt="Grijze Mercedes G-klasse in de wasbox van Wash &amp; Go" width="1000" height="1250" loading="lazy"><figcaption>Mercedes G-klasse<span>Aelbrechtskade 12B</span></figcaption></figure>
+    <figure><img src="img/r-rs3.webp" alt="Grijze Audi RS3 in de wasbox, van achteren" width="1000" height="1250" loading="lazy"><figcaption>Audi RS3<span>in de box</span></figcaption></figure>
+    <figure><img src="img/r-rs6.webp" alt="Grijze Audi RS6 voor de deur in laag zonlicht" width="1000" height="1250" loading="lazy"><figcaption>Audi RS6 Avant<span>net buiten</span></figcaption></figure>
+  </div>
+  <div class="zeggen">
+    <blockquote>“Ik herkende mijn eigen auto niet meer toen ze er klaar mee waren. Vooral de vrije inloop maakt het extra fijn.”<cite>Mark1996, Google</cite></blockquote>
+    <blockquote>“Babystoeltje wordt zelfs gedaan en tijdens het wachten voorzien van verse muntthee. Bij deze een vaste klant erbij!”<cite>Zaaks 010, Google</cite></blockquote>
+    <p>4,9 gemiddeld op Google</p>
+  </div>
+</section>
+
+<section class="langs" id="langs" aria-labelledby="t-langs">
+  <div class="langs-kop">
+    <h2 id="t-langs">Aelbrechtskade 12B, Rotterdam</h2>
+    <p class="status" data-open>Zeven dagen per week open</p>
+    <div class="acties"><a class="knop" data-route href="https://www.google.com/maps/dir/?api=1&amp;destination=Aelbrechtskade+12B+3022+HK+Rotterdam">Route starten</a><a class="knop licht" data-wa href="https://wa.me/31639318851">WhatsApp</a><a class="knop licht" href="tel:+31639318851">06 39 31 88 51</a></div>
+    <p class="klein" data-studio="Polijsten en coating doen we ernaast, op 12A.">De wasbox zit op 12B. We werken aan een aparte studio ernaast voor polijsten en coating.</p>
+  </div>
+  <table class="num"><caption class="sr">Openingstijden</caption><tbody>
+    <tr data-dag="1"><th scope="row">Maandag</th><td data-uren>09:00 tot 19:00</td></tr>
+    <tr data-dag="2"><th scope="row">Dinsdag</th><td data-uren>09:00 tot 19:00</td></tr>
+    <tr data-dag="3"><th scope="row">Woensdag</th><td data-uren>09:00 tot 19:00</td></tr>
+    <tr data-dag="4"><th scope="row">Donderdag</th><td data-uren>09:00 tot 19:00</td></tr>
+    <tr data-dag="5"><th scope="row">Vrijdag</th><td data-uren>09:00 tot 19:30</td></tr>
+    <tr data-dag="6"><th scope="row">Zaterdag</th><td data-uren>09:00 tot 19:00</td></tr>
+    <tr data-dag="0"><th scope="row">Zondag</th><td data-uren>10:00 tot 18:00</td></tr>
+  </tbody></table>
+  <div class="vragen">
+    <h2 class="sr">Veelgestelde vragen</h2>
+    <details><summary>Moet ik een afspraak maken?</summary><p>Voor een handwas niet. Voor polijsten en coating wel, want dan kijken we eerst samen naar je lak.</p></details>
+    <details><summary>Wat kost het?</summary><p>Een handwas is <span data-prijs="quick">v.a. €50</span>. <button type="button" data-prijzen>Bekijk alle prijzen</button></p></details>
+    <details><summary>Hoe lang gaat een coating mee?</summary><p>Dat hangt af van het product en van hoe je hem wast. Je hoort het voordat we beginnen, met het onderhoud erbij.</p></details>
+    <details><summary>Krijg je elke kras eruit?</summary><p>Nee. Voel je de kras met je nagel, dan zit hij vaak te diep. Dat zien we als we je lak bekijken.</p></details>
+  </div>
+</section>
+</main>
+<div class="balk" data-balk inert><a data-route href="#langs">Route</a><a data-wa href="#langs">WhatsApp</a></div>
+
+
+<dialog class="prijzen" id="prijzen" aria-labelledby="t-prijs">
+  <form method="dialog"><button aria-label="Sluiten"></button></form>
+  <h2 id="t-prijs">Prijzen</h2>
+  <dl class="num">
+    <div><dt>Handwas, personenauto<small>45 tot 60 min</small></dt><dd data-prijs="quick">v.a. €50</dd></div>
+    <div><dt>Handwas, SUV of jeep</dt><dd data-prijs="quickSuv">v.a. €70</dd></div>
+    <div><dt>Handwas, bus</dt><dd data-prijs="quickBus">v.a. €90</dd></div>
+    <div><dt>Brons<small>interieur, wax, zwarte banden, 1,5 tot 2 uur</small></dt><dd data-prijs="brons">v.a. €90</dd></div>
+    <div><dt>Zilver<small>interieur grondig, bekleding, 2 tot 3 uur</small></dt><dd data-prijs="zilver">v.a. €250</dd></div>
+    <div><dt>Polijsten</dt><dd data-prijs="polijsten">na bekijken</dd></div>
+    <div><dt>Keramische coating</dt><dd data-prijs="coating">na bekijken</dd></div>
+  </dl>
+  <p>Dit zijn vanaf-prijzen. Is je auto zo vuil dat het langer duurt, dan wordt het meer.</p>
+</dialog>
+
+<footer class="voet">
+  <span class="woord" aria-hidden="true"></span>
+  <p>Concept met prijzen van de huidige site. 3D-auto naar een model van Mike Pan (CC0).</p>
+  <p>Website door <a href="https://monoline.nl" target="_blank" rel="noopener">Monoline</a></p>
+</footer>
+<script src="../assets/gegevens.js" defer></script>
+<script src="../assets/basis.js" defer></script>
+<script src="b.js" defer></script>
+</body>
+</html>
