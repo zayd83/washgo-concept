@@ -29,7 +29,7 @@ h1,h2{font-family:var(--kop);letter-spacing:-.018em}
 .scene img{width:100%;height:100%;object-fit:cover;object-position:0 0}
 /* er staat altijd maar één foto aan. Licht springt, het vloeit niet: zo tekent de browser maar een paar keer */
 .scene picture{visibility:hidden}
-.scene[data-licht=uit] .uit,.scene[data-licht=box] .box,.scene[data-licht=aan] .aan{visibility:visible}
+.scene[data-licht=uit] .uit,.scene[data-licht=box] .box,.scene[data-licht=aan] .aan,.scene[data-onder=uit] .uit,.scene[data-onder=box] .box,.scene[data-onder=aan] .aan{visibility:visible}
 .scene::after{content:"";position:absolute;inset:0 0 -1px -2px;background:linear-gradient(90deg,var(--bg),rgba(18,18,16,.6) 13%,rgba(18,18,16,0) 34%),linear-gradient(0deg,var(--bg),rgba(18,18,16,.55) 17%,rgba(18,18,16,0) 40%),linear-gradient(180deg,rgba(18,18,16,.8),rgba(18,18,16,0) 17%)}
 .herotekst{position:relative;padding-inline:var(--rand);max-width:calc(56vw + var(--rand))}
 .herotekst h1{font-size:var(--h1);line-height:.99}

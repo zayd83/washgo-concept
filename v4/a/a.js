@@ -2,7 +2,7 @@
   var D=document,s=D.getElementById('scene'),k=D.getElementById('schakel'),kop=D.getElementById('kop');
   /* licht aan: wacht tot de foto's klaar zijn, dan springt de box aan, en daarna de achterlichten. Daarna alleen met de schakelaar. */
   var im=[].slice.call(s.querySelectorAll('.box img,.aan img')),rij=[];
-  function licht(w){s.dataset.licht=w;k.setAttribute('aria-checked',w!=='uit')}
+  var weg=0;function licht(w){/* de vorige foto blijft er even onder liggen, anders zie je een zwart beeld terwijl de nieuwe wordt uitgepakt */s.dataset.onder=s.dataset.licht;clearTimeout(weg);weg=setTimeout(function(){s.removeAttribute('data-onder')},160);s.dataset.licht=w;k.setAttribute('aria-checked',w!=='uit')}
   if(s.dataset.licht==='uit')k.setAttribute('aria-checked','false');
   function aan(){rij.forEach(clearTimeout);rij=[[180,'box'],[760,'aan']].map(function(q){return setTimeout(licht,q[0],q[1])})}
   if(!WG.rustig)Promise.all(im.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){if(scrollY<innerHeight*.5)setTimeout(aan,220);else licht('aan')});

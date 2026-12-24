@@ -29,8 +29,8 @@
 <section class="hero" id="top">
   <div class="scene" id="scene" data-licht="aan"><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.getElementById("scene").dataset.licht="uit"</script>
     <picture class="uit"><source media="(min-width:760px) and (min-aspect-ratio:1/1)" srcset="img/hero-d-uit-1600.webp" width="1600" height="1281"><img src="img/hero-m-uit-720.webp" width="720" height="1440" alt="" fetchpriority="high"></picture>
-    <picture class="box"><source media="(min-width:760px) and (min-aspect-ratio:1/1)" srcset="img/hero-d-box-1400.webp 1400w, img/hero-d-box-2160.webp 2160w" sizes="max(78vw,125vh)" width="2160" height="1730"><img src="img/hero-m-box-1080.webp" width="1080" height="2160" alt="" decoding="async" fetchpriority="low"></picture>
-    <picture class="aan"><source media="(min-width:760px) and (min-aspect-ratio:1/1)" srcset="img/hero-d-aan-1400.webp 1400w, img/hero-d-aan-2160.webp 2160w" sizes="max(78vw,125vh)" width="2160" height="1730"><img src="img/hero-m-aan-1080.webp" width="1080" height="2160" alt="Zwarte Audi RS3 rijdt ’s avonds de verlichte wasbox van Wash & Go in" decoding="async" fetchpriority="low"></picture>
+    <picture class="box"><source media="(min-width:760px) and (min-aspect-ratio:1/1)" srcset="img/hero-d-box-1400.webp 1400w, img/hero-d-box-2160.webp 2160w" sizes="max(78vw,125vh)" width="2160" height="1730"><img src="img/hero-m-box-1080.webp" width="1080" height="2160" alt="" decoding="sync" fetchpriority="low"></picture>
+    <picture class="aan"><source media="(min-width:760px) and (min-aspect-ratio:1/1)" srcset="img/hero-d-aan-1400.webp 1400w, img/hero-d-aan-2160.webp 2160w" sizes="max(78vw,125vh)" width="2160" height="1730"><img src="img/hero-m-aan-1080.webp" width="1080" height="2160" alt="Zwarte Audi RS3 rijdt ’s avonds de verlichte wasbox van Wash & Go in" decoding="sync" fetchpriority="low"></picture>
   </div>
   <div class="herotekst">
     <h1 id="h1">Rij maar binnen.<br>Het licht is aan.</h1>
@@ -89,10 +89,10 @@
       <p class="regel">Dit zijn vanaf-prijzen. Is je auto zo vuil dat het langer duurt, dan wordt het meer. <button type="button" class="tekstknop" data-vraag="advies">Weet je niet wat je nodig hebt? Vraag advies</button></p>
     </div>
     <div class="beeld" id="beeld" aria-hidden="true">
-      <img class="op" src="img/handwas-850.webp" width="850" height="1062" alt="" loading="lazy" decoding="async">
-      <img data-src="img/interieur-1080.webp" width="1080" height="1350" alt="" decoding="async">
-      <img data-src="img/polijsten-1080.webp" width="1080" height="1350" alt="" decoding="async">
-      <img data-src="img/coating-1080.webp" width="1080" height="1350" alt="" decoding="async">
+      <img class="op" src="img/handwas-850.webp" width="850" height="1062" alt="" loading="lazy" decoding="sync">
+      <img data-src="img/interieur-1080.webp" width="1080" height="1350" alt="" decoding="sync">
+      <img data-src="img/polijsten-1080.webp" width="1080" height="1350" alt="" decoding="sync">
+      <img data-src="img/coating-1080.webp" width="1080" height="1350" alt="" decoding="sync">
     </div>
   </div>
 </section>
