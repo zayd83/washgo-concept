@@ -1,7 +1,10 @@
 /* Lamp boven de lak, als doorzichtige laag over het beeld van de motorkap. Krasjes liggen alle kanten op, maar je ziet alleen de krasjes die dwars op het licht staan.
    Daarom lijkt het alsof ze in cirkels om de lamp liggen. Zo werkt het in het echt ook. Tekent alleen als er iets verandert. */
 window.WG.lamp=function(c,o){
-  o=o||{};var x=c.getContext('2d'),W=0,H=0,S=1,K=[],L={x:0,y:0},doel=null,pol=o.na?1:0,polNaar=pol,bezig=false,zaad=7;
+  o=o||{};
+  /* c vangt vinger en muis. Getekend wordt op een klein doek dat met de lamp meeschuift: veel minder werk dan het hele beeld opnieuw. */
+  var d=document.createElement('canvas');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;inset:auto;left:0;top:0;pointer-events:none;will-change:transform';c.width=c.height=1;c.parentNode.appendChild(d);
+  var x=d.getContext('2d'),R=300,Z=608,W=0,H=0,S=1,K=[],L={x:0,y:0},doel=null,pol=o.na?1:0,polNaar=pol,bezig=false,zaad=7;
   function r(){zaad=(zaad*16807)%2147483647;return zaad/2147483647}
   /* de donkere lak in het beeld (breedte en hoogte van 0 tot 1). Daarbuiten geen lamp en geen krasjes. */
   var VORM=[[0,0.315],[0.082,0.3],[0.125,0.24],[0.27,0.185],[0.41,0.158],[0.545,0.165],[0.62,0.28],[0.7,0.45],[0.8,0.7],[0.885,0.93],[0.91,1],[0,1]],V=[],masker=null,beeld=c.parentNode.querySelector('img');
@@ -18,15 +21,16 @@ window.WG.lamp=function(c,o){
     /* erbuiten: naar de rand, en een stukje naar binnen zodat de lamp heel blijft */
     var mx=0,my=0;V.forEach(function(v){mx+=v[0]/V.length;my+=v[1]/V.length});var l=Math.hypot(mx-best[0],my-best[1])||1,s=Math.min(34,W*.05);return{x:best[0]+(mx-best[0])/l*s,y:best[1]+(my-best[1])/l*s}}
   function maak(){
-    var b=c.getBoundingClientRect();S=Math.min(2,window.devicePixelRatio||1);W=Math.max(1,b.width);H=Math.max(1,b.height);c.width=Math.round(W*S);c.height=Math.round(H*S);
+    var b=c.getBoundingClientRect();W=Math.max(1,b.width);H=Math.max(1,b.height);S=Math.min(W<700?2:1.25,window.devicePixelRatio||1);R=Math.min(330,Math.max(W,H)*.30);Z=Math.ceil(R*2+8);d.width=d.height=Math.round(Z*S);d.style.width=d.style.height=Z+'px';
     vorm();zaad=7;K=[];var n=Math.min(26000,Math.round(W*H/30));
     for(var i=0;i<n;i++){var h=r()*Math.PI,l=14+Math.pow(r(),2)*74,px=r()*W,py=r()*H,k=(r()-.5)*.22,dx=Math.cos(h)*l/2,dy=Math.sin(h)*l/2;K.push([px-dx,py-dy,px+dx,py+dy,px-dy*k,py+dx*k,px,py,Math.cos(h),Math.sin(h),.25+.75*Math.pow(r(),1.6)])}
   }
   function teken(){
-    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(S,0,0,S,0,0);
-    var R=Math.min(330,Math.max(W,H)*.30),lx=L.x,ly=L.y,vuil=1-pol,g;
+    var hx=L.x-Z/2,hy=L.y-Z/2;d.style.transform='translate3d('+hx+'px,'+hy+'px,0)';
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,d.width,d.height);x.setTransform(S,0,0,S,-hx*S,-hy*S);
+    var lx=L.x,ly=L.y,vuil=1-pol,g;
     /* waas: op bekraste lak loopt het licht uit, op gepolijste lak blijft het scherp */
-    g=x.createRadialGradient(lx,ly,0,lx,ly,R*(.5+.4*vuil));g.addColorStop(0,'rgba(214,226,240,'+(.03+.30*vuil)+')');g.addColorStop(.3,'rgba(160,178,200,'+(.0+.13*vuil)+')');g.addColorStop(1,'rgba(120,140,165,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    g=x.createRadialGradient(lx,ly,0,lx,ly,R*(.5+.4*vuil));g.addColorStop(0,'rgba(214,226,240,'+(.03+.30*vuil)+')');g.addColorStop(.3,'rgba(160,178,200,'+(.0+.13*vuil)+')');g.addColorStop(1,'rgba(120,140,165,0)');x.fillStyle=g;x.fillRect(hx,hy,Z,Z);
     /* krasjes, in tien helderheden */
     var bak=[[],[],[],[],[],[],[],[],[],[]],i,k,dx,dy,a,s,f;
     for(i=0;i<K.length;i++){k=K[i];dx=k[6]-lx;dy=k[7]-ly;a=dx*dx+dy*dy;if(a>R*R||a<90)continue;a=Math.sqrt(a);s=(dx*k[8]+dy*k[9])/a;s=s*s;if(s>.05)continue;f=Math.exp(-s/.011)*Math.exp(-a/(R*.34))*k[10]*vuil;if(f<.02)continue;bak[Math.min(9,f*13|0)].push(k)}
