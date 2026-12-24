@@ -17,8 +17,9 @@ window.WG = {
   // Bron: washanddgo.nl, 23-12-2026. De nieuwe prijslijst volgt van de eigenaar.
   diensten: {
     handwas:   { naam: 'Handwas', prijs: { auto: 'v.a. €50', suv: 'v.a. €70', bus: 'v.a. €90' }, tijd: '45 tot 60 minuten', afspraak: false },
-    brons:     { naam: 'Interieur, Brons', prijs: 'v.a. €90', tijd: '1,5 tot 2 uur', afspraak: true, vraag: 'laten doen met Brons, de handwas met interieur en wax' },
-    zilver:    { naam: 'Interieur, Zilver', prijs: 'v.a. €250', tijd: '2 tot 3 uur', afspraak: true, vraag: 'laten doen met Zilver, het grondige interieur' },
+    // Voor SUV en bus staat er op de huidige site geen prijs bij Brons en Zilver. Tot de eigenaar die geeft: op aanvraag.
+    brons:     { naam: 'Interieur basis', prijs: { auto: 'v.a. €90', suv: 'prijs op aanvraag', bus: 'prijs op aanvraag' }, tijd: '1,5 tot 2 uur', afspraak: true, vraag: 'laten doen met Brons, de handwas met interieur en wax' },
+    zilver:    { naam: 'Interieur grondig', prijs: { auto: 'v.a. €250', suv: 'prijs op aanvraag', bus: 'prijs op aanvraag' }, tijd: '2 tot 3 uur', afspraak: true, vraag: 'laten doen met Zilver, het grondige interieur' },
     polijsten: { naam: 'Polijsten', prijs: 'prijs na bekijken', tijd: null, afspraak: true, vraag: 'laten bekijken voor polijsten' },
     coating:   { naam: 'Keramische coating', prijs: 'prijs na bekijken', tijd: null, afspraak: true, vraag: 'laten bekijken voor een keramische coating' },
     advies:    { naam: 'Weet ik nog niet', prijs: 'advies kost niets', tijd: null, afspraak: true }
