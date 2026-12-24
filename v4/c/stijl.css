@@ -21,7 +21,7 @@ h2{font-size:clamp(36px,4vw,64px)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:560px;max-height:1160px}
 .verhaal{display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(24px,3vw,56px) clamp(24px,4.4vh,48px) var(--rand)}
-.verhaal h1{font-size:clamp(56px,min(8.3vw,16vh),148px);line-height:.86;letter-spacing:-.034em}
+.verhaal h1{font-size:clamp(56px,min(7.1vw,15vh),150px);line-height:.86;letter-spacing:-.034em}
 .verhaal p{margin-top:26px;max-width:27em;font-size:clamp(17px,1.25vw,20px)}
 .verhaal .knoppen{margin-top:26px}
 .verhaal .staat{margin-top:22px;font-size:16px;font-weight:560}
@@ -29,7 +29,9 @@ h2{font-size:clamp(36px,4vw,64px)}
 .fotos{position:relative;overflow:hidden;background:#b9c4cc;cursor:pointer;touch-action:pan-y;user-select:none}
 .fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;visibility:hidden;-webkit-user-drag:none}
 .fotos img.op,.fotos img.nieuw{visibility:visible}.fotos img.nieuw{z-index:2}
-.wisser{position:absolute;z-index:3;left:50%;bottom:-6%;width:7px;margin-left:-3.5px;height:128%;transform-origin:50% 100%;background:linear-gradient(90deg,#000 0 42%,#3a3a36 42% 58%,#111 58%);opacity:0;pointer-events:none}
+.wisser{position:absolute;z-index:3;left:50%;bottom:-6%;width:16px;margin-left:-8px;height:150%;transform-origin:50% 100%;background:linear-gradient(90deg,#050505 0 3px,#1d1d1b 3px 9px,#4a4a46 9px 11px,#121211 11px);opacity:0;pointer-events:none}
+.wisser::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:54px;background:linear-gradient(270deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 30%,rgba(255,255,255,0))}
+.wisser.terug::before{right:auto;left:100%;transform:scaleX(-1)}
 .boekvoet{display:flex;align-items:center;gap:22px;height:72px;padding-right:var(--rand);background:var(--inkt);color:#fff;padding-left:24px}
 .boekvoet p{display:grid;line-height:1.25;min-width:12.5em;font-size:16px}.boekvoet b{font-weight:640;font-size:17px}.boekvoet span:not(.sr){color:#bdbcb7;font-size:15px}
 .strepen{display:flex;gap:9px;flex:1;max-width:360px;margin-left:auto}
@@ -66,32 +68,31 @@ form[data-afspraak=ja] .als-was,form[data-afspraak=nee] .als-afspraak{display:no
 .videos{padding-block:clamp(80px,9vw,144px) clamp(32px,3vw,48px)}
 .tussenkop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 40px;align-items:end;margin-bottom:clamp(26px,2.8vw,44px)}
 .tussenkop p{font-size:18px;max-width:27em}
-.strook{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.strook a{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none}
-.strook img{width:100%;aspect-ratio:9/16;object-fit:cover}
-.strook span{position:absolute;left:0;bottom:0;padding:9px 14px;background:var(--inkt);font-weight:600;font-size:15px}
-@media (hover:hover){.strook a:hover span{background:var(--rood)}}
-.strook a:focus-visible{outline-offset:-4px;outline-width:3px}
+.strook{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);width:100%;max-width:calc(var(--maat) + 2*var(--rand));margin-inline:auto;padding-inline:var(--rand)}
+.strook a{position:relative;display:block;color:#fff;text-decoration:none}
+.strook img{width:100%;aspect-ratio:9/15;object-fit:cover}
+.strook a>span{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--inkt);font-weight:620;font-size:16px;transition:background-color .16s}
+@media (hover:hover){.strook a:hover>span{background:var(--rood)}}
+.strook a:focus-visible{outline-offset:3px;outline-width:3px}
 .videos>p{margin-top:14px}
 
 /* handen */
 .handen{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px clamp(36px,6vw,104px);padding-block:clamp(64px,7vw,112px) clamp(88px,10vw,160px);align-items:end}
-.h1f img{width:100%;aspect-ratio:5/6;object-fit:cover}
+.h1f img{width:100%;aspect-ratio:1/1.08;object-fit:cover}
 .handen h2+p{margin:18px 0 34px;font-size:18px;max-width:30em}
-.handen blockquote{padding:18px 0;border-top:1.5px solid var(--inkt);max-width:34em}
+.handen blockquote{padding:18px 0;border-top:1.5px solid var(--inkt)}
 .handen cite{display:block;margin-top:8px;font-style:normal;color:var(--zacht);font-size:16px}
-.h2f{width:min(58%,340px);margin-top:34px}
 
 /* adres: fietspadrood */
 .adres{background:var(--nachtrood);color:#fff;padding-block:clamp(64px,7vw,112px)}
 .adres h2{font-size:clamp(42px,5.4vw,88px)}
-.adresraster{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px clamp(40px,7vw,120px)}
+.adresraster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:48px clamp(40px,7vw,120px)}
 .adres .onder{margin:14px 0 4px;font-size:19px}.adres .staat{font-weight:640;margin-bottom:26px}
 .adres .stip{background:#fff;opacity:.6}.adres .stip:has(+.is-open){background:#fff;opacity:1}
 .adres .lijn{border-color:rgba(255,255,255,.65)}
 @media (hover:hover){.adres .lijn:hover{background:rgba(255,255,255,.12)}.wit:hover{background:var(--tegel)}}
-.adres figure{margin-top:44px;width:min(100%,380px)}figcaption{padding-top:8px;font-size:16px}
-.tijden div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(255,255,255,.32)}
+.adres figure img{width:100%}
+.tijden{margin-top:36px}.tijden div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(255,255,255,.32)}
 .tijden dd{margin:0}.tijden .vandaag{font-weight:760}
 .vragen{margin-top:36px}.vragen details{border-top:1px solid rgba(255,255,255,.32)}
 .vragen summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:58px;font-weight:640}
@@ -124,9 +125,9 @@ dialog::backdrop{background:rgba(23,23,20,.5)}
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;order:2;margin:14px 0 18px}.tabs span{font-size:17px;border-bottom:1px solid rgba(23,23,20,.25)}.tabs input:checked+span{border-bottom:3px solid var(--rood)}
   .led{order:1;margin-inline:calc(var(--rand)*-1);border-inline:0}.uitleg{order:3;gap:18px}.wat{min-height:0;font-size:17px}
   .tussenkop,.handen,.adresraster{grid-template-columns:minmax(0,1fr)}
-  .strook{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.strook::-webkit-scrollbar{display:none}
+  .strook{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--rand);scrollbar-width:none;overscroll-behavior-x:contain}.strook::-webkit-scrollbar{display:none}
   .strook li{flex:0 0 62vw;max-width:300px;scroll-snap-align:start}
-  .h1f{margin-inline:calc(var(--rand)*-1)}.h2f{width:64%}
+  .h1f{margin-inline:calc(var(--rand)*-1)}.adres{padding-top:0}.adres figure{margin-inline:calc(var(--rand)*-1)}.adres figure img{aspect-ratio:1;object-fit:cover;object-position:50% 15%}
   .voet{grid-template-columns:1fr;padding-bottom:110px}
   .adres .knoppen .knop{flex:1 1 40%}.adres .knoppen .wit{flex-basis:100%}
 }

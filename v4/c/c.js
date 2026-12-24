@@ -10,17 +10,18 @@
     return laad(n).then(function(){
       if(nu!==n)return;
       if(bezig){bezig.forEach(function(a){a.cancel()});bezig=null}
-      st.forEach(function(s,i){s.classList.toggle('op',i===n)});naam.textContent=im[n].dataset.naam;
-      if(veeg&&stijl==='wisser'&&!WG.rustig&&im[n].animate)wis(n,richting);else klaar(n);
+      var wisselt=veeg&&stijl==='wisser'&&!WG.rustig&&im[n].animate,zeg=function(){if(nu!==n)return;st.forEach(function(s,i){s.classList.toggle('op',i===n)});naam.textContent=im[n].dataset.naam};
+      if(wisselt){wis(n,richting);setTimeout(zeg,310)}else{klaar(n);zeg()}
       laad(n+1);laad(n+2)});
   }
   /* de wisser draait om een punt onder het midden en neemt de nieuwe foto mee */
   function wis(n,r){
-    var W=vak.clientWidth,H=vak.clientHeight,px=W/2,py=H*1.06,L=Math.hypot(W,H)*1.3,k=[],a=[],N=18,van=-98,tot=98;if(r<0){van=98;tot=-98}
-    for(var i=0;i<=N;i++){var t=i/N,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,g=van+(tot-van)*e,p=[px+'px '+py+'px'],m=5;
+    var W=vak.clientWidth,H=vak.clientHeight,px=W/2,py=H*1.06,L=Math.hypot(W,H)*1.3,k=[],a=[],N=20,hoek=Math.atan2(W/2,H*.06)*180/Math.PI+3,van=-hoek,tot=hoek;if(r<0){van=hoek;tot=-hoek}
+    arm.classList.toggle('terug',r<0);
+    for(var i=0;i<=N;i++){var t=i/N,e=.5-Math.cos(Math.PI*t)/2,g=van+(tot-van)*e,p=[px+'px '+py+'px'],m=5;
       for(var j=0;j<=m;j++){var h=(van+(g-van)*j/m)*Math.PI/180;p.push((px+Math.sin(h)*L).toFixed(1)+'px '+(py-Math.cos(h)*L).toFixed(1)+'px')}
       k.push({clipPath:'polygon('+p.join(',')+')',offset:t});a.push({transform:'rotate('+g.toFixed(2)+'deg)',opacity:1,offset:t})}
-    im[n].classList.add('nieuw');var o={duration:460,easing:'linear',fill:'both'},x=im[n].animate(k,o),y=arm.animate(a,o);bezig=[x,y];
+    im[n].classList.add('nieuw');var o={duration:620,easing:'linear',fill:'both'},x=im[n].animate(k,o),y=arm.animate(a,o);bezig=[x,y];
     x.onfinish=function(){klaar(n);x.cancel();y.cancel();bezig=null};
   }
   var hand=false;function stop(){hand=true}
@@ -41,17 +42,18 @@
   var aan=bol('#ff2d20','#ff9a86'),uit=bol('#2a1212'),grond=D.createElement('canvas');grond.width=B*P;grond.height=H*P;
   (function(){var g=grond.getContext('2d');g.fillStyle='#0d0a0a';g.fillRect(0,0,B*P,H*P);for(var j=0;j<H;j++)for(var i=0;i<B;i++)g.drawImage((i===0||j===0||i===B-1||j===H-1)&&((i+j)%2===0)?aan:uit,i*P,j*P)})();
   function maak(r){var s=D.createElement('canvas');s.width=B;s.height=H;var g=s.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.textAlign='center';g.textBaseline='alphabetic';
-    var h=[19,14],f=function(p){return'bold '+p+'px Arial, Helvetica, sans-serif'};
-    r.forEach(function(t,n){var p=h[n];g.font=f(p);while(g.measureText(t).width>B-10&&p>8){p--;g.font=f(p)}g.fillText(t,B/2,n===0?19:34)});
+    var h=[15,19],f=function(p){return'bold '+p+'px Arial, Helvetica, sans-serif'};
+    r.forEach(function(t,n){var p=h[n];g.font=f(p);while(g.measureText(t).width>B-10&&p>8){p--;g.font=f(p)}g.fillText(t,B/2,n===0?15:35)});
     var d=g.getImageData(0,0,B,H).data,o=new Uint8Array(B*H);for(var i=0;i<B*H;i++)o[i]=d[i*4+3]>118?1:0;return o}
-  function teken(oud,nieuw,s){x.drawImage(grond,0,0);for(var j=1;j<H-1;j++)for(var i=1;i<B-1;i++){var y=j+s,b=y<H?(oud?oud[y*B+i]:0):nieuw[(y-H)*B+i];if(s===0)b=nieuw[j*B+i];if(b)x.drawImage(aan,i*P,j*P)}}
-  function bord(r){var n=maak(r),o=raster;raster=n;clearInterval(anim);if(!o||WG.rustig){teken(null,n,0);return}var s=0;anim=setInterval(function(){s+=4;if(s>=H){clearInterval(anim);teken(null,n,0)}else teken(o,n,s)},32)}
+  function teken(r,s){x.drawImage(grond,0,0);if(!r)return;for(var j=1;j<H-1;j++)for(var i=1;i<B-1;i++){var y=j+s;if(y>=0&&y<H&&r[y*B+i])x.drawImage(aan,i*P,j*P)}}
+  /* oude tekst schuift helemaal weg, bord is even leeg, dan pas komt de nieuwe dienst met zijn eigen prijs */
+  function bord(r){var n=maak(r),o=raster;raster=n;clearInterval(anim);if(!o||WG.rustig){teken(n,0);return}var s=0,fase=0;anim=setInterval(function(){if(!fase){s+=8;teken(o,s);if(s>=H){fase=1;s=-H}}else{s=Math.min(0,s+8);teken(n,s);if(!s)clearInterval(anim)}},30)}
   var wat={handwas:'Buiten met de hand gewassen en gedroogd. Binnen gestofzuigd, ramen en dashboard schoon. Klaar in 45 tot 60 minuten, je kunt erop wachten.',
-    brons:'De handwas, met de basis van het interieur, wax op de lak en zwarte banden. Duurt 1,5 tot 2 uur.',
-    zilver:'De handwas, met een grondig interieur en diep gereinigde bekleding. Duurt 2 tot 3 uur.',
+    brons:'Pakket Brons. De handwas, met de basis van het interieur, wax op de lak en zwarte banden. Duurt 1,5 tot 2 uur.',
+    zilver:'Pakket Zilver. De handwas, met een grondig interieur en diep gereinigde bekleding. Duurt 2 tot 3 uur.',
     polijsten:'Zie je kringen en krasjes als de zon erop staat? Die halen we uit de bovenste laag van je lak. We kijken eerst samen, dan hoor je de prijs.',
     coating:'Een dunne, harde laag over je lak. Water parelt eraf en vuil laat makkelijker los. We polijsten altijd eerst. Tegen steenslag helpt hij niet.',
     advies:'Stuur een paar foto’s van je auto. Dan zeggen we eerlijk wat hij nodig heeft, en wat niet.'};
-  var kort={handwas:'Handwas',brons:'Brons',zilver:'Zilver',polijsten:'Polijsten',coating:'Coating',advies:'Stuur foto’s'},eerst=true;
+  var kort={handwas:'Handwas',brons:'Interieur basis',zilver:'Interieur grondig',polijsten:'Polijsten',coating:'Coating',advies:'Stuur foto’s'},eerst=true;
   WG.formulier(D.getElementById('bordform'),function(s){var p=WG.prijs(s.dienst,s.type);D.getElementById('wat').textContent=wat[s.dienst];var r=[kort[s.dienst],s.dienst==='advies'?'06 39 31 88 51':p.replace('€','€ ')];if(bord.k!==r.join()){bord.k=r.join();bord(r)}});
 })();
