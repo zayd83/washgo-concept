@@ -1,5 +1,5 @@
 /* A. Het licht is aan. Donker, echte avondfoto's, één lichtmoment bovenaan. */
-:root{--bg:#121210;--vlak:#1b1b18;--lijn:rgba(245,244,243,.16);--zacht:#b4b3ae;--h1:clamp(38px,4.7vw,80px);--h2:clamp(30px,3.3vw,54px)}
+:root{--bg:#121210;--vlak:#1b1b18;--lijn:rgba(245,244,243,.16);--zacht:#b4b3ae;--h1:clamp(38px,min(4.7vw,9.4vh),104px);--h2:clamp(30px,3.3vw,64px)}
 body{background:var(--bg);color:var(--wit)}
 h1,h2{font-family:var(--kop);letter-spacing:-.018em}
 .knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font-weight:600;font-size:17px;text-decoration:none;border-radius:2px;white-space:nowrap;transition:background-color .16s,border-color .16s,color .16s}
@@ -26,15 +26,12 @@ h1,h2{font-family:var(--kop);letter-spacing:-.018em}
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1240px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .scene{position:absolute;inset:0 0 0 22%}
 .scene picture{position:absolute;inset:0}
-.scene img{width:100%;height:100%;object-fit:cover;object-position:0 34%}
-.scene .box,.scene .aan{transition:opacity .2s linear}
-.js .scene:not(.licht) .box,.js .scene:not(.licht) .aan,.scene.donker .box,.scene.donker .aan{opacity:0}
-.scene.start .box{animation:tl .85s linear both}
-.scene.start .aan{animation:rem .16s .98s linear both}
-@keyframes tl{0%{opacity:0}7%{opacity:.75}16%{opacity:.12}46%{opacity:.16}53%{opacity:.85}62%,100%{opacity:1}}
-@keyframes rem{from{opacity:0}to{opacity:1}}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),rgba(18,18,16,.6) 13%,rgba(18,18,16,0) 34%),linear-gradient(0deg,var(--bg),rgba(18,18,16,.55) 17%,rgba(18,18,16,0) 40%),linear-gradient(180deg,rgba(18,18,16,.8),rgba(18,18,16,0) 17%)}
-.herotekst{position:relative;padding-inline:var(--rand);max-width:min(760px,56vw + var(--rand))}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+/* er staat altijd maar één foto aan. Licht springt, het vloeit niet: zo tekent de browser maar een paar keer */
+.scene picture{visibility:hidden}
+.scene[data-licht=uit] .uit,.scene[data-licht=box] .box,.scene[data-licht=aan] .aan{visibility:visible}
+.scene::after{content:"";position:absolute;inset:0 0 -1px -2px;background:linear-gradient(90deg,var(--bg),rgba(18,18,16,.6) 13%,rgba(18,18,16,0) 34%),linear-gradient(0deg,var(--bg),rgba(18,18,16,.55) 17%,rgba(18,18,16,0) 40%),linear-gradient(180deg,rgba(18,18,16,.8),rgba(18,18,16,0) 17%)}
+.herotekst{position:relative;padding-inline:var(--rand);max-width:calc(56vw + var(--rand))}
 .herotekst h1{font-size:var(--h1);line-height:.99}
 .herotekst p{margin:20px 0 28px;max-width:34em;font-size:clamp(17px,1.25vw,20px)}
 .herovoet{position:relative;display:flex;align-items:center;gap:36px;margin:clamp(24px,4.4vh,48px) var(--rand) 0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--lijn);font-size:16px}
@@ -51,12 +48,14 @@ h1,h2{font-family:var(--kop);letter-spacing:-.018em}
 h2{font-size:var(--h2)}
 .toneel{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,6.5vw,112px);margin-top:clamp(28px,3.4vw,52px);align-items:start}
 .lijst article{border-top:1px solid var(--lijn)}
-.lijst h3 button{display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;padding:22px 0;font-family:var(--kop);font-weight:500;font-size:clamp(24px,2.1vw,34px);line-height:1.15;letter-spacing:-.01em;color:var(--zacht);transition:color .16s}
-.lijst .prijs{font-family:var(--tekst);font-size:17px;letter-spacing:0;font-weight:500;white-space:nowrap}
+.lijst h3 button{display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;padding:22px 0;font-family:var(--kop);font-weight:500;font-size:clamp(24px,2.1vw,34px);line-height:1.15;letter-spacing:-.01em;color:var(--wit);transition:color .16s}
+.lijst .prijs{color:var(--zacht);font-family:var(--tekst);font-size:17px;letter-spacing:0;font-weight:500;white-space:nowrap}
 .lijst .open h3 button{color:var(--wit)}
-@media (hover:hover){.lijst h3 button:hover{color:var(--wit)}}
-.paneel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s var(--uit),visibility 0s .26s}
-.open .paneel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .26s var(--uit),visibility 0s}
+@media (hover:hover){.lijst article:not(.open) h3 button:hover{color:var(--zilver)}}
+.paneel{display:grid;grid-template-rows:0fr;visibility:hidden;}
+.open .paneel{grid-template-rows:1fr;visibility:visible}
+.open .paneel>div{animation:lees .2s linear}
+@keyframes lees{from{opacity:0}}
 .paneel>div{overflow:hidden;min-height:0;max-width:35em}
 .paneel p{color:#dcdbd7}
 .paneel .knoppen{padding:26px 0 34px}
@@ -66,25 +65,24 @@ h2{font-size:var(--h2)}
 .regel{padding-top:20px;border-top:1px solid var(--lijn);color:var(--zacht);font-size:16px;max-width:none}
 .regel .tekstknop{color:var(--wit)}
 .beeld{position:sticky;top:104px;aspect-ratio:4/5;max-height:calc(100vh - 140px);width:100%;overflow:hidden;background:var(--vlak)}
-.beeld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .34s linear}
-.beeld img.op{opacity:1}
+.beeld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity .22s linear,visibility 0s .22s}
+.beeld img.op{opacity:1;visibility:visible;transition:opacity .22s linear}
 
 /* glans */
-.glans figure{max-width:calc(var(--maat) + 2*var(--rand));margin-inline:auto;padding-inline:0}
-.glans img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.glanstekst{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px clamp(40px,6.5vw,112px);padding-top:clamp(28px,3vw,48px);align-items:start}
-.glanstekst p{color:#dcdbd7;max-width:30em;padding-top:.35em}
-@media (min-width:900px){.glans figure{padding-inline:var(--rand)}}
+.glans{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:32px clamp(40px,6.5vw,112px);align-items:end}
+.glans img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.glans p{margin:18px 0 28px;color:#dcdbd7;max-width:30em}
 
 /* resultaten */
 .werk{padding-block:clamp(88px,11vw,168px)}
-.tussenkop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:clamp(28px,3vw,48px)}
+.werk h2{margin-bottom:clamp(28px,3vw,48px)}
 .raster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(12px,1.6vw,24px)}
-.raster .groot{grid-column:span 8}.raster .hoog{grid-column:span 4}
+.raster .groot{grid-column:span 8}.raster .hoog,.meer{grid-column:span 4}
 .raster figure{display:grid;grid-template-rows:minmax(0,1fr) auto}
 .raster img{width:100%;height:100%;object-fit:cover}
 .raster .groot img{aspect-ratio:3/2}
 @media (min-width:900px){.raster .hoog img{contain:size}}
+.meer{align-self:end;padding:0 8% 34px 0}.meer p{color:#dcdbd7;margin-bottom:10px;font-size:19px;line-height:1.42}
 figcaption{padding-top:10px;color:var(--zacht);font-size:16px}
 
 /* reviews */
@@ -104,9 +102,9 @@ figcaption{padding-top:10px;color:var(--zacht);font-size:16px}
 .staat{margin-bottom:26px;font-weight:600}
 .adres .stip{background:#8d8c87}.adres .stip:has(+.is-open){background:var(--oranje)}
 .adres h3{font-size:19px;font-weight:600;margin:48px 0 8px}
-.tijden div{display:flex;justify-content:space-between;max-width:27em;padding:9px 0;border-bottom:1px solid rgba(23,23,20,.14)}
+.tijden div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(23,23,20,.14)}
 .tijden dd{margin:0}.tijden .vandaag{font-weight:700}
-.vragen{margin-top:44px;border-top:1px solid rgba(23,23,20,.2);max-width:40em}
+.vragen{margin-top:44px;border-top:1px solid rgba(23,23,20,.2)}
 .vragen details{border-bottom:1px solid rgba(23,23,20,.2)}
 .vragen summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:56px;font-weight:600}
 .vragen summary::after{content:"";flex:none;width:11px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
@@ -162,12 +160,12 @@ form[data-afspraak=nee] .samen{order:-2}
 @media (max-width:1100px){.kop nav{display:none}.menuknop{display:block}.kop{gap:20px}}
 @media (max-width:899px){
   .kop .klein{display:none}
-  .toneel,.glanstekst,.stem,.adresraster{grid-template-columns:minmax(0,1fr)}
+  .toneel,.glans,.stem,.adresraster{grid-template-columns:minmax(0,1fr)}
   .beeld{display:none}.mfoto{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 42%;margin-bottom:18px}
-  .raster{display:flex;flex-direction:column;gap:32px;margin-inline:calc(var(--rand)*-1)}
-  .raster .hoog{width:78%}.raster .hoog:nth-of-type(3){align-self:flex-end}
-  .raster .hoog img{height:auto;aspect-ratio:3/4;min-height:0}.raster .hoog:nth-of-type(2) figcaption,.raster .groot figcaption{padding-left:var(--rand)}
-  .adresraster figure{order:2}.adresraster figure img{aspect-ratio:4/3;object-position:50% 40%}
+  .glans figure,.raster figure{margin-inline:calc(var(--rand)*-1)}.glans img{aspect-ratio:1}
+  .raster{display:flex;flex-direction:column;gap:28px}.raster figcaption{padding-left:var(--rand)}
+  .raster .hoog img{height:auto;aspect-ratio:1;object-position:50% 60%}.meer{order:9;padding:0}
+  .adres{padding-top:0}.adresraster figure{margin-inline:calc(var(--rand)*-1)}.adresraster figure img{aspect-ratio:1;object-position:50% 20%}
   .voet{grid-template-columns:1fr;padding-bottom:110px}
 }
 @media (max-width:759.98px),(max-aspect-ratio:0.9999/1){
@@ -194,3 +192,14 @@ form[data-afspraak=nee] .samen{order:-2}
 @keyframes omhoog{from{transform:translateY(60px);opacity:0}}
 @media (max-width:360px){.keuzes span{padding-inline:9px;font-size:15px}.herotekst .knop{font-size:15px}.herovoet{gap:10px}}
 @media (max-height:600px) and (min-width:760px){.hero{min-height:440px}.herotekst h1{font-size:40px}.herotekst p{margin:10px 0 16px}}
+/* kleine telefoons: foto boven, tekst eronder, knoppen nog in beeld */
+@media (max-width:759.98px) and (max-height:660px){
+  .hero{height:auto;min-height:100svh}
+  .scene{inset:0 0 auto;height:92vw}
+  .scene img{object-position:50% 45%}
+  .scene::after{background:linear-gradient(0deg,var(--bg),rgba(18,18,16,.2) 34%,rgba(18,18,16,0) 60%),linear-gradient(180deg,rgba(18,18,16,.8),rgba(18,18,16,0) 24%)}
+  .herotekst{padding-top:72vw}.herotekst h1{font-size:33px}.herotekst p{font-size:16px;margin:10px 0 16px}
+}
+
+@media (max-width:899px) and (max-height:660px){.slot{position:static}}
+.voorbeeld:empty{display:none}
