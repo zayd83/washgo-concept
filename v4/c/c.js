@@ -20,7 +20,7 @@
     arm.classList.toggle('terug',r<0);
     for(var i=0;i<=N;i++){var t=i/N,e=.5-Math.cos(Math.PI*t)/2,g=van+(tot-van)*e,p=[px+'px '+py+'px'],m=5;
       for(var j=0;j<=m;j++){var h=(van+(g-van)*j/m)*Math.PI/180;p.push((px+Math.sin(h)*L).toFixed(1)+'px '+(py-Math.cos(h)*L).toFixed(1)+'px')}
-      k.push({clipPath:'polygon('+p.join(',')+')',offset:t});a.push({transform:'rotate('+g.toFixed(2)+'deg)',opacity:1,offset:t})}
+      k.push({clipPath:'polygon('+p.join(',')+')',offset:t});a.push({transform:'rotate('+g.toFixed(2)+'deg)',opacity:Math.min(1,t*9,(1-t)*9),offset:t})}
     im[n].classList.add('nieuw');var o={duration:620,easing:'linear',fill:'both'},x=im[n].animate(k,o),y=arm.animate(a,o);bezig=[x,y];
     x.onfinish=function(){klaar(n);x.cancel();y.cancel();bezig=null};
   }
@@ -33,8 +33,8 @@
   addEventListener('pointermove',function(e){if(x0===null)return;var d=e.clientX-x0;if(Math.abs(d)>14)weg=true;if(weg){var n=n0-Math.round(d/70);if(n!==nu)toon(n,false)}});
   addEventListener('pointerup',function(){if(x0!==null&&!weg)toon(nu+1,true,1);x0=null});addEventListener('pointercancel',function(){x0=null});
   D.getElementById('boek').addEventListener('keydown',function(e){if(e.key==='ArrowRight'){stop();toon(nu+1,true,1)}else if(e.key==='ArrowLeft'){stop();toon(nu-1,true,-1)}});
-  /* bij binnenkomst drie keer wisselen, daarna rust. Stopt zodra je zelf iets doet. */
-  if(!WG.rustig)addEventListener('load',function(){setTimeout(function(){Promise.all([laad(1),laad(2),laad(3)]).then(function(){var i=0;(function v(){if(hand||i>=3||scrollY>vak.clientHeight*.6)return;i++;toon(nu+1,true,1);setTimeout(v,1300)})()})},500)});
+  /* één keer: de wisser onthult de auto voor de open box en laat hem staan. Daarna alleen als jij het vraagt. */
+  if(WG.rustig)toon(1,false);else{var klaarvoor=function(){laad(1).then(function(){setTimeout(function(){if(!hand&&nu===0&&scrollY<vak.clientHeight*.5)toon(1,true,1)},1500)})};D.readyState==='complete'?klaarvoor():addEventListener('load',klaarvoor)}
 
   /* ---------- ledbord: 112 x 40 lampjes, tekst schuift zoals het echte bord ---------- */
   var c=D.getElementById('led'),x=c.getContext('2d'),B=112,H=40,P=12,raster=null,anim=0;
