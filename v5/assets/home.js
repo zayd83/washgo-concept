@@ -34,7 +34,7 @@ var K={
  interieur:{d:'interieur',meer:['handwas-interieur/?beurt=interieur#pakketten','Vergelijk de beurten'],waarom:'Hier maken we ook de bekleding diep schoon. Dat is wat je nodig hebt bij vlekken en een auto waarin geleefd is. Vastzittende haren rekenen we apart.',inhoud:['De hele handwas','Stoelen, bank, vloer en dashboard grondig schoon','Bekleding diep gereinigd'],let:'Bekleding kan na afloop nog licht vochtig zijn. ',
    vraag:['Zit er iets lastigs in?','checkbox',[['eenstoel','Het is één vlek op één stoel',{extra:'stoel',klein:true}],['haar','Dierenharen',{extra:'haar'}],['geur','Rook of andere lucht',{let:'er zit een lucht in',extra:'ozon'}],['leer','Leren stoelen',{extra:'leer'}]]]},
  polijsten:{d:'polijsten',meer:['polijsten/','Alles over polijsten'],waarom:'Fijne krasjes zitten in de bovenste laag van je lak. Met polijsten gaan de meeste eruit.',inhoud:['Lak eerst bekijken, dan pas een prijs','Machinaal polijsten','Daarna wax als bescherming'],let:'Een kras die je met je nagel voelt wordt minder zichtbaar, maar verdwijnt niet.',
-   vraag:['Voel je de kras met je nagel?','radio',[['nee','Nee',null],['ja','Ja',{let:'er zit een kras in die ik met mijn nagel voel',foto:true,tekst:'Voel je hem met je nagel, dan zit hij dieper. Polijsten maakt hem minder zichtbaar. Stuur eerst een foto, dan weet je of het de moeite waard is.'}],['weetniet','Weet ik niet',{foto:true,tekst:'Geen probleem. Stuur een foto, het liefst schuin tegen het licht in. Dan zeggen wij of polijsten zin heeft.'}]]]},
+   vraag:['Voel je de kras met je nagel?','radio',[['nee','Nee',{hint:'Mooi, dan zitten ze in de bovenste laag. Daar is polijsten voor.'}],['ja','Ja',{let:'er zit een kras in die ik met mijn nagel voel',foto:true,tekst:'Voel je hem met je nagel, dan zit hij dieper. Polijsten maakt hem minder zichtbaar. Stuur eerst een foto, dan weet je of het de moeite waard is.'}],['weetniet','Weet ik niet',{foto:true,tekst:'Geen probleem. Stuur een foto, het liefst schuin tegen het licht in. Dan zeggen wij of polijsten zin heeft.'}]]]},
  coating:{d:'coating',meer:['keramische-coating/','Zo werkt een coating'],waarom:'Een coating houdt je lak langer mooi en maakt wassen makkelijker. We polijsten eerst, want de laag houdt vast wat eronder zit.',inhoud:['Lak voorbereiden en polijsten','Keramische coating aanbrengen','Uitleg over wassen daarna'],let:'Het helpt niet tegen steenslag en maakt je auto niet krasvrij.',
    vraag:['Hoe lang houd je deze auto nog?','radio',[['lang','Twee jaar of langer',null],['tussen','Eén tot twee jaar',{tekst:'Dat is ongeveer zo lang als de laag blijft zitten. Het kan, maar polijsten met wax is dan vaak genoeg.'}],['kort','Korter dan een jaar',{d:'plus',tekst:'Dan verdien je een coating niet terug. Een handwas met wax geeft je auto nu glans en bescherming, voor een klein deel van het geld.'}],['weetniet','Weet ik niet',null]]]},
  advies:{d:'advies',meer:['contact/','Stel je vraag'],waarom:'Stuur drie foto’s via WhatsApp: een van de hele auto, een van de lak schuin tegen het licht in, en een van binnen. Dan zeggen wij wat nodig is, en wat niet.',inhoud:['Kost niets','Je zit nergens aan vast'],let:'Samen kijken bij ons voor de deur kan ook. App even wanneer je komt, dan heeft er iemand tijd.',vraag:null}
@@ -43,8 +43,8 @@ var nuK=null;
 function stand(){
   var w=f.querySelector('[name=wens]:checked');if(!w)return;var k=K[w.value],eerst=nuK!==w.value;nuK=w.value;
   if(eerst){var v=el('a-vraag');v.hidden=!k.vraag;v.querySelector('div').innerHTML='';if(k.vraag){v.querySelector('legend').textContent=k.vraag[0];v.querySelector('div').innerHTML=k.vraag[2].map(function(a){return'<label><input type="'+k.vraag[1]+'" name="extra" value="'+a[0]+'"><span>'+a[1]+'</span></label>'}).join('')}}
-  var gek=$('[name=extra]:checked',f).map(function(i){return k.vraag[2].find(function(a){return a[0]===i.value})[2]}).filter(Boolean),d=k.d,let_=[],ex=[],tekst='',foto=false,extraregel=[];
-  gek.forEach(function(g){if(g.d&&d!=='interieur')d=g.d;if(g.let)let_.push(g.let);if(g.extra)ex.push(W.extra.find(function(x){return x.id===g.extra}));if(g.tekst)tekst=g.tekst;if(g.foto)foto=true;if(g.klein)d='handwas'});
+  var gek=$('[name=extra]:checked',f).map(function(i){return k.vraag[2].find(function(a){return a[0]===i.value})[2]}).filter(Boolean),d=k.d,let_=[],ex=[],tekst='',hint='',foto=false,extraregel=[];
+  gek.forEach(function(g){if(g.d&&d!=='interieur')d=g.d;if(g.let)let_.push(g.let);if(g.extra)ex.push(W.extra.find(function(x){return x.id===g.extra}));if(g.tekst)tekst=g.tekst;if(g.foto)foto=true;if(g.hint)hint=g.hint;if(g.klein)d='handwas'});
   /* wax kiezen en toch grondig interieur nodig: de wax niet kwijtraken */
   if(d==='interieur'&&f.querySelector('[name=extra][value=wax]:checked')){let_.push('ik wil ook graag wax op de lak');extraregel.push('Wax op de lak erbij, prijs hoor je vooraf')}
   if(d==='handwas'&&ex.length&&!tekst)tekst='Een gewone handwas, plus alleen de plekken die jij aanwijst. Dat scheelt een hele interieurbeurt.';
@@ -53,14 +53,14 @@ function stand(){
   el('a-koos').textContent=w.parentNode.querySelector('b').textContent;
   el('a-naam').textContent=dn.naam;el('a-waarom').textContent=tekst||bron.waarom;
   el('a-inhoud').innerHTML=bron.inhoud.concat(ex.map(function(x){return x.naam+' erbij, '+(x.prijs==null?'prijs na een foto':W.euro(x.prijs)+(x.per&&x.id!=='stoel'?' per '+x.per:''))})).concat(extraregel).map(function(x){return'<li>'+x+'</li>'}).join('');
-  el('a-let').textContent=ex.some(function(x){return x.id==='stoel'})?'Andere vlekken in de bekleding en krasjes in de lak gaan hier niet mee weg.':bron.let;
+  el('a-let').textContent=ex.some(function(x){return x.id==='stoel'})?'Andere vlekken in de bekleding en krasjes in de lak gaan hier niet mee weg.':hint||bron.let;
   var bas=dn.prijs&&dn.prijs[W.type],som=bas==null?null:ex.reduce(function(a,x){return a+(x.prijs||0)},bas),haren=ex.some(function(x){return x.prijs==null}),geld=d==='advies'?'':som==null?'op aanvraag':'v.a. '+W.euro(som)+(haren?' + haren':'');
   led.zet(ex.length&&som!=null?dn.kort+' +'+ex.length:dn.kort,d==='advies'?W.telefoonTekst:geld);el('a-prijs').textContent=geld;
   /* eerst een foto: dan is polijsten nog geen advies */
   if(foto&&d==='polijsten'){el('a-naam').textContent='Eerst een foto';el('a-prijs').textContent='';el('a-inhoud').innerHTML='<li>Kost niets</li><li>Je hoort of polijsten zin heeft</li>'+(som==null?'':'<li>Polijsten begint bij '+W.euro(som)+'</li>')}
   var lak=d==='polijsten'||d==='coating',o={dienst:d,type:W.type,extra:ex,let:let_.join(' en '),vorm:foto&&d==='polijsten'?'foto':lak?'kijk':undefined},doe=el('a-doe'),meer=el('a-meer'),plan=ex.some(function(x){return x.plannen}),binnen=d==='handwas'&&!plan&&!W.vraagEerst();
   doe.textContent=binnen?(W.soort==='morgen'?'Route voor morgen':'Route starten'):d==='advies'||o.vorm==='foto'?'Stuur foto’s via WhatsApp':lak?'Laat je lak bekijken':d==='handwas'&&!plan?(W.soort==='laat'?'Vraag of het nog lukt':'Vraag of we open zijn'):'Vraag een afspraak aan';doe.href=binnen?W.route:W.wa(ex.length&&som!=null?W.bericht(o).replace(/( (?:Wanneer|Kan ik|Is het|Lukt|Zijn)[^?]*\?)$/,' Op de site kom ik uit op v.a. '+W.euro(som)+(haren?', zonder de haren':'')+'.$1').replace(/\u202f/g,' '):W.bericht(o));doe.target='_blank';doe.rel='noopener';
-  meer.textContent=bron.meer[1];meer.href=B+bron.meer[0];
+  var mee=/handwas|plus|interieur/.test(d)&&ex.length;meer.textContent=mee?'Bekijk je lijst':bron.meer[1];meer.href=B+(mee?'handwas-interieur/?beurt='+d+'&extra='+ex.map(function(x){return x.id}).join(',')+'#samenstellen':bron.meer[0]);
   el('a-voet').textContent=(d==='advies'?'':W.diensten[d].prijs[W.type]==null?'Hoe lang het duurt hoor je bij de prijs. ':ex.length?'Duurt langer dan '+W.tijd(d,W.type)+', hoe lang precies hoor je vooraf. ':'Duurt '+W.tijd(d,W.type)+'. ')+(binnen?'Geen afspraak nodig.':o.vorm==='foto'?'Opent WhatsApp met je vraag erin. Je zit nergens aan vast.':'Opent WhatsApp met je vraag erin. Het is pas een afspraak als wij hem bevestigen.');
   W.gekozen=o;W.losse();
   if(vakA.hidden){vakA.hidden=false}
@@ -73,5 +73,5 @@ f.addEventListener('change',function(e){
 });
 D.addEventListener('type',stand);D.addEventListener('moment',stand);
 f.addEventListener('submit',function(e){e.preventDefault()});
-stand();
+stand();addEventListener('pageshow',function(){setTimeout(stand,0)});
 })();

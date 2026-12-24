@@ -19,6 +19,8 @@ function stand(){
   var vraag=W.vraagEerst();
   $('[data-nu]').forEach(function(a){if(!a.dataset.nu)a.dataset.nu=a.textContent.trim();a.textContent=vraag?V[s.soort][1]:s.soort==='morgen'?'Route voor morgen':a.dataset.nu;a.href=vraag?W.wa(W.bericht({dienst:'handwas'})):W.route;buiten(a)});
   $('[data-balk] [data-route]:not([data-vast])').forEach(function(a){if(!a.dataset.kort)a.dataset.kort=a.textContent;a.textContent=vraag?kort[s.soort]:a.dataset.kort;a.href=vraag?W.wa(W.bericht({dienst:'handwas'})):W.route});
+  /* is de eerste knop een vraag via WhatsApp, dan staat er Route naast in plaats van nog een keer WhatsApp */
+  $('[data-balkroute]').forEach(function(a){a.hidden=!vraag;a.previousElementSibling.hidden=vraag});
   $('[data-kan]').forEach(function(e){if(!e.dataset.kan)e.dataset.kan=e.textContent.trim();e.textContent=s.soort==='open'?e.dataset.kan:s.soort==='laat'?'Geen afspraak nodig, maar app even of het vandaag nog lukt.':vraag?'Geen afspraak nodig. App wel even of we '+(s.soort==='morgenonbekend'?'morgen':'vandaag')+' open zijn.':'Geen afspraak nodig. '+s.tekst+'.'});
   D.dispatchEvent(new Event('moment'));
 }
@@ -28,7 +30,7 @@ W.zeg=function(e){var x=W.extra.find(function(y){return y.id===e.id})||e,z=x.zeg
 W.bericht=function(o){
   if(!o||!(o.dienst||o.vorm))return W.groet+', ik heb een vraag over mijn auto.';
   var d=W.diensten[o.dienst],model=(o.model||'').replace(/\s+/g,' ').trim(),soort={auto:'auto',suv:'SUV',bus:'bus'}[o.type||'auto'],ding=model?model+(o.type&&o.type!=='auto'?' ('+soort+')':''):soort,
-      ex=(o.extra||[]).map(W.zeg),bij=ex.length?' Graag met: '+ex.join(', ')+'.'+((o.extra||[]).some(function(e){return e.id==='haar'})?' Ik stuur een foto van de haren mee.':''):'',ook=o.let?' Let op: '+o.let+'.':'';
+      ex=(o.extra||[]).map(W.zeg),bij=ex.length?' Graag met: '+ex.join(', ')+'.'+((o.extra||[]).some(function(e){return e.id==='haar'})?' Ik stuur een foto van de haren mee.':''):'',ook=o.let?' Let op: '+o.let+(/[?!]$/.test(o.let)?'':'.'):'';
   /* eerst kijken of eerst een foto: dan bestel je nog niets */
   if(o.vorm==='vraag')return W.groet+', ik heb een vraag over '+({polijsten:'polijsten',coating:'een keramische coating',handwas:'een handwas of het interieur'}[o.dienst]||'mijn auto')+'.';
   if(o.vorm==='kijk')return W.groet+(o.dienst==='coating'?', ik denk aan een keramische coating voor mijn '+ding+'. Wanneer kan ik mijn lak laten bekijken?':', ik wil de lak van mijn '+ding+' laten bekijken, om te zien of polijsten zin heeft. Wanneer kan ik langskomen?');

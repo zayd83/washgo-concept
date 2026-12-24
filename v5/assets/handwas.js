@@ -10,7 +10,12 @@ D.body.dataset.dienst='handwas';
 /* stippen op het interieur */
 $('[data-plek]').forEach(function(k){k.addEventListener('click',function(){$('[data-plek]').forEach(function(x){var a=x===k;x.classList.toggle('op',a);x.setAttribute('aria-pressed',a);el('pt-'+x.dataset.plek).classList.toggle('op',a)})})});
 /* beurt samenstellen */
-var f=el('samenform'),led=el('bonled'),wens={};if(wilx)f.querySelector('[name=basis][value='+wil+']').checked=true;
+var f=el('samenform'),led=el('bonled'),wens={};
+/* extra's uit de keuzehulp gaan mee, en na de terugknop tellen de vinkjes die nog aan staan */
+((location.search.match(/[?&]extra=([\w,]+)/)||[])[1]||'').split(',').forEach(function(x){if(x&&f.querySelector('[name=x][value='+x+']')){wens[x]=true;geraakt=true}});
+function herstel(){$('[name=x]:checked',f).forEach(function(i){if(!i.disabled){wens[i.value]=true;geraakt=true}});reken()}
+addEventListener('pageshow',function(){setTimeout(herstel,0)});
+if(wilx)f.querySelector('[name=basis][value='+wil+']').checked=true;
 var dubbel={interieur:['stoel','bekleding'],plus:['glans'],buiten:['stoel','haar','bekleding','plafond','leer','alcantara','mat','ozon'],binnen:['glans','motor','koplamp']};
 var naam={buiten:'Alleen buiten',binnen:'Alleen binnen'};
 function reken(){

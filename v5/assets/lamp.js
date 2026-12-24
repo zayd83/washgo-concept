@@ -21,7 +21,7 @@ window.WG.lamp=function(c,o){
     /* erbuiten: naar de rand, en een stukje naar binnen zodat de lamp heel blijft */
     var mx=0,my=0;V.forEach(function(v){mx+=v[0]/V.length;my+=v[1]/V.length});var l=Math.hypot(mx-best[0],my-best[1])||1,s=Math.min(34,W*.05);return{x:best[0]+(mx-best[0])/l*s,y:best[1]+(my-best[1])/l*s}}
   function maak(){
-    var b=c.getBoundingClientRect();W=Math.max(1,b.width);H=Math.max(1,b.height);S=Math.min(W<700?2:1.25,window.devicePixelRatio||1);R=Math.min(330,Math.max(W,H)*.30);Z=Math.ceil(R*2+8);d.width=d.height=Math.round(Z*S);d.style.width=d.style.height=Z+'px';
+    var b=c.getBoundingClientRect();W=Math.max(1,b.width);H=Math.max(1,b.height);S=Math.min(W<700?2:1,window.devicePixelRatio||1);R=Math.min(270,Math.max(W,H)*.30);Z=Math.ceil(R*2+8);d.width=d.height=Math.round(Z*S);d.style.width=d.style.height=Z+'px';
     vorm();zaad=7;K=[];var n=Math.min(26000,Math.round(W*H/30));
     for(var i=0;i<n;i++){var h=r()*Math.PI,l=14+Math.pow(r(),2)*74,px=r()*W,py=r()*H,k=(r()-.5)*.22,dx=Math.cos(h)*l/2,dy=Math.sin(h)*l/2;K.push([px-dx,py-dy,px+dx,py+dy,px-dy*k,py+dx*k,px,py,Math.cos(h),Math.sin(h),.25+.75*Math.pow(r(),1.6)])}
   }
