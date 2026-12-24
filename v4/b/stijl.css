@@ -9,7 +9,7 @@ h2{font-size:var(--h2)}
 @media (hover:hover){.rood:hover{background:var(--nachtrood)}.lijn:hover{border-color:var(--inkt)}}
 .knoppen{display:flex;flex-wrap:wrap;gap:12px}
 .tekstlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:.28em}
-.stip{display:inline-block;width:8px;height:8px;margin-right:10px;background:#8d8c87;vertical-align:.08em}.stip:has(+.is-open){background:var(--oranje)}
+.stip{display:inline-block;width:8px;height:8px;margin-right:10px;background:#8d8c87;vertical-align:.08em}.stip:has(+.is-open){background:#17803f}
 
 .kop{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:32px;height:76px;background:var(--wit);box-shadow:0 0 0 100vmax var(--wit);clip-path:inset(0 -100vmax)}
 .kop .route{min-height:44px;padding:0 20px;font-size:16px;background:var(--inkt);color:#fff}.kop .bel{display:none;align-items:center;min-height:44px;font-weight:600}
@@ -159,3 +159,5 @@ dialog::backdrop{background:rgba(23,23,20,.5)}
 .onderlijst{grid-column:1;padding-top:16px;max-width:34em}
 @media (max-width:360px){.balk .keuze b{white-space:normal;font-size:15px;line-height:1.15}}
 :root{--kopbalk:76px}@media (max-width:899px){:root{--kopbalk:62px}}
+
+.adres .stip:has(+.is-open){background:#5fe08c}
