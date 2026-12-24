@@ -37,7 +37,7 @@ h1,h2{font-family:var(--kop);letter-spacing:-.018em}
 .herovoet{position:relative;display:flex;align-items:center;gap:36px;margin:clamp(24px,4.4vh,48px) var(--rand) 0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--lijn);font-size:16px}
 .herovoet p a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px}
 .stip{display:inline-block;width:8px;height:8px;margin-right:10px;background:var(--zilver);vertical-align:.08em}
-.stip:has(+.is-open){background:var(--oranje)}
+.stip:has(+.is-open){background:#46c878}
 .schakel{margin-left:auto;display:flex;align-items:center;gap:12px;min-height:44px;margin-block:-10px}
 .schakel i{position:relative;width:46px;height:26px;border:1px solid rgba(245,244,243,.5);border-radius:3px}
 .schakel i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:var(--zilver);border-radius:1px;transition:transform .16s var(--uit),background-color .16s}
@@ -99,7 +99,7 @@ figcaption{padding-top:10px;color:var(--zacht);font-size:16px}
 .adresraster figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .adres .onder{margin:14px 0 18px;max-width:30em}
 .staat{margin-bottom:26px;font-weight:600}
-.adres .stip{background:#8d8c87}.adres .stip:has(+.is-open){background:var(--oranje)}
+.adres .stip{background:#8d8c87}.adres .stip:has(+.is-open){background:#17803f}
 .adres h3{font-size:19px;font-weight:600;margin:48px 0 8px}
 .tijden div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(23,23,20,.14)}
 .tijden dd{margin:0}.tijden .vandaag{font-weight:700}
@@ -163,7 +163,7 @@ form[data-afspraak=nee] .samen{order:-2}
   .beeld{display:none}.mfoto{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 42%;margin-bottom:18px}
   .glans figure,.raster figure{margin-inline:calc(var(--rand)*-1)}.glans img{aspect-ratio:1}
   .raster{display:flex;flex-direction:column;gap:28px}.raster figcaption{padding-left:var(--rand)}
-  .raster .hoog img{height:auto;aspect-ratio:1;object-position:50% 12%}
+  .raster .hoog img{height:auto;aspect-ratio:1;object-position:50% 70%}
   .adres{padding-top:0}.adresraster figure{margin-inline:calc(var(--rand)*-1)}.adresraster figure img{aspect-ratio:1;object-position:50% 20%}
   .voet{grid-template-columns:1fr;padding-bottom:110px}
 }
