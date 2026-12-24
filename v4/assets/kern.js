@@ -3,36 +3,25 @@
   var G=window.WG,D=document,$=function(s,r){return [].slice.call((r||D).querySelectorAll(s))};
   WG.rustig=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- open of dicht, in Nederlandse tijd ---------- */
-  function deel(dt){var o={};new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(dt).forEach(function(p){o[p.type]=p.value});
-    return{dag:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),uur:(+o.hour%24)+(+o.minute)/60,datum:o.year+'-'+o.month+'-'+o.day}}
-  function uur(u){var h=Math.floor(u),m=Math.round((u-h)*60);return('0'+h).slice(-2)+':'+('0'+m).slice(-2)}
-  function urenVan(t){var f=G.feestdagen[t.datum];return f?{feest:f.naam,uren:f.uren}:{uren:G.tijden[t.dag]}}
-  /* ?nu=2026-12-28T14:00 achter het adres zet de klok, om een ander moment te bekijken */
-  var proef=(location.search.match(/[?&]nu=([^&]+)/)||[])[1];
-  WG.nu=function(){return proef?new Date(decodeURIComponent(proef)):new Date()};
-  WG.stand=function(dt){
-    dt=dt||WG.nu();var t=deel(dt),v=urenVan(t),m=deel(new Date(dt.getTime()+864e5)),w=urenVan(m),r=v.uren;
-    if(v.feest&&r===null)return{soort:'onbekend',open:false,tekst:v.feest+': app even of we open zijn',kort:'App even of we open zijn'};
-    if(r&&r!=='dicht'){
-      if(t.uur>=r[1]-1&&t.uur<r[1])return{soort:'laat',open:true,tekst:'Open tot '+uur(r[1])+', app even of het nog lukt',kort:'Open tot '+uur(r[1])};
-      if(t.uur>=r[0]&&t.uur<r[1])return{soort:'open',open:true,tekst:'Nu open tot '+uur(r[1]),kort:'Open tot '+uur(r[1])};
-      if(t.uur<r[0])return{soort:'straks',open:false,tekst:'Vandaag open vanaf '+uur(r[0]),kort:'Open vanaf '+uur(r[0])};
-    }
-    if(w.feest&&w.uren===null)return{soort:'morgenonbekend',open:false,tekst:'Nu gesloten, morgen is het '+w.feest,kort:'Nu gesloten'};
-    if(w.uren==='dicht')return{soort:'dicht',open:false,tekst:'Nu gesloten',kort:'Nu gesloten'};
-    return{soort:'morgen',open:false,tekst:'Morgen open vanaf '+uur(w.uren[0]),kort:'Morgen vanaf '+uur(w.uren[0])};
-  };
+  /* open of dicht staat in klok.js, die laadt bovenaan zodat de eerste tekst meteen klopt */
   /* per soort moment: de slotvraag in het bericht, en de knop die daarbij hoort */
   var V={open:['Is het nu druk?','Vraag of het nu druk is'],laat:['Lukt dat vandaag nog?','Vraag of het nog lukt'],straks:['Is het vandaag druk?','Vraag of het vandaag druk is'],
-    morgen:['Is het morgen druk?','Vraag of het morgen druk is'],onbekend:['Zijn jullie vandaag open?','Vraag of we open zijn'],morgenonbekend:['Zijn jullie morgen open?','Vraag of we morgen open zijn'],dicht:['Wanneer kan ik terecht?','Vraag wanneer je terecht kunt']};
-  function stand(){var s=WG.stand(),t=deel(WG.nu()),nieuw=WG.soort!==s.soort;WG.soort=s.soort;
+    morgen:['Is het morgen druk?','Vraag of het morgen druk is'],onbekend:['Zijn jullie vandaag open?','Vraag of we open zijn'],morgenonbekend:['Zijn jullie morgen open?','Vraag of we morgen open zijn'],dicht:['Wanneer kan ik terecht?','Vraag wanneer je terecht kunt']},
+    kort={laat:'Lukt het nog?',onbekend:'Zijn we open?',morgenonbekend:'Zijn we open?',dicht:'Wanneer open?'};
+  var laatste;
+  function stand(){var s=WG.stand(),t=WG.deel(WG.nu()),nieuw=laatste!==s.soort;WG.soort=laatste=s.soort;
     $('[data-open]').forEach(function(e){e.textContent=e.dataset.open==='kort'?s.kort:s.tekst;e.classList.toggle('is-open',s.open)});
-    $('[data-dag]').forEach(function(e){var d=+e.dataset.dag,u=e.querySelector('[data-uren]');e.classList.toggle('vandaag',d===t.dag);if(u)u.textContent=uur(G.tijden[d][0])+' tot '+uur(G.tijden[d][1])});
+    /* openingstijden: de komende zeven dagen, met feestdagen erin */
+    $('[data-dag]').forEach(function(e){var d=+e.dataset.dag,u=e.querySelector('[data-uren]'),x=WG.urenVan(WG.deel(new Date(WG.nu().getTime()+((d-t.dag+7)%7)*864e5))),n=e.querySelector('dt');
+      e.classList.toggle('vandaag',d===t.dag);if(!n.dataset.naam)n.dataset.naam=n.textContent;n.textContent=n.dataset.naam+(x.feest?', '+x.feest:'');
+      u.textContent=x.uren===null?'app even':x.uren==='dicht'?'gesloten':WG.uur(x.uren[0])+' tot '+WG.uur(x.uren[1])});
     if(!nieuw)return;D.documentElement.dataset.dag=s.soort;
     /* is het de vraag of we open zijn, dan is vragen de hoofdknop en niet de route */
     var vraag=/onbekend|dicht|laat/.test(s.soort);
     $('[data-nu]').forEach(function(a){if(!a.dataset.nu)a.dataset.nu=a.textContent.trim();a.textContent=vraag?V[s.soort][1]:a.dataset.nu;a.href=vraag?WG.wa(WG.bericht({dienst:'handwas'})):G.route;a.target='_blank';a.rel='noopener'});
+    $('[data-balk] [data-route]').forEach(function(a){if(!a.dataset.kort)a.dataset.kort=a.textContent;a.textContent=vraag?kort[s.soort]:a.dataset.kort;a.href=vraag?WG.wa(WG.bericht({dienst:'handwas'})):G.route});
+    $('[data-weg]').forEach(function(e){e.hidden=vraag});
+    $('[data-kan]').forEach(function(e){if(!e.dataset.kan)e.dataset.kan=e.textContent.trim();e.textContent=s.soort==='open'?e.dataset.kan:s.soort==='laat'?'Geen afspraak nodig, maar app even of het vandaag nog lukt.':vraag?'Geen afspraak nodig. '+(s.soort==='onbekend'?'App wel even of we vandaag open zijn.':s.soort==='dicht'?'App even wanneer we weer open zijn.':'App wel even of we morgen open zijn.'):'Geen afspraak nodig. '+s.tekst+'.'});
     $('[data-druk]').forEach(function(e){e.textContent=V[s.soort][1];e.hidden=vraag});
     D.dispatchEvent(new Event('moment'));
   }
@@ -49,8 +38,8 @@
     if(o.dienst==='advies')return G.groet+', ik weet nog niet wat mijn '+ding+' nodig heeft. Kan ik een paar foto’s sturen voor advies?';
     return G.groet+', ik wil graag mijn '+ding+' '+d.vraag+'. Wanneer zou ik langs kunnen komen?';
   };
-  $('[data-route]').forEach(function(a){a.href=G.route;a.target='_blank';a.rel='noopener'});
   $('[data-reviews]').forEach(function(a){a.href=G.reviews;a.target='_blank';a.rel='noopener'});
+  $('[data-route]').forEach(function(a){a.href=G.route;a.target='_blank';a.rel='noopener'});
   /* algemene WhatsApp-knop: neemt je keuze mee als je er een gemaakt hebt */
   WG.gekozen=null;function losse(){$('[data-wa]').forEach(function(a){a.href=WG.wa(WG.bericht(WG.gekozen));a.target='_blank';a.rel='noopener'})}
   stand();losse();setInterval(stand,60000);D.addEventListener('moment',losse);
@@ -64,6 +53,7 @@
       f.dataset.dienst=s.dienst||'geen';f.dataset.afspraak=d.afspraak?'ja':'nee';
       uit('naam').forEach(function(e){e.textContent=d.naam});
       uit('prijs').forEach(function(e){e.textContent=leeg?'Kies eerst een behandeling':WG.prijs(s.dienst,s.type)});
+      uit('uitleg').forEach(function(e){e.textContent=d.uitleg||''});
       uit('tijd').forEach(function(e){e.textContent=d.tijd||'';e.hidden=!d.tijd});
       uit('bericht').forEach(function(e){e.textContent=tekst});
       uit('wa').forEach(function(e){e.href=WG.wa(tekst);e.classList.toggle('nogniet',leeg);leeg?e.setAttribute('aria-disabled','true'):e.removeAttribute('aria-disabled')});

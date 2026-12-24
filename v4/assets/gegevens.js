@@ -16,12 +16,12 @@ window.WG = {
   },
   // Bron: washanddgo.nl, 23-12-2026. De nieuwe prijslijst volgt van de eigenaar.
   diensten: {
-    handwas:   { naam: 'Handwas', prijs: { auto: 'v.a. €50', suv: 'v.a. €70', bus: 'v.a. €90' }, tijd: '45 tot 60 minuten', afspraak: false },
+    handwas:   { naam: 'Handwas', uitleg: 'Buiten met de hand, binnen gestofzuigd, ramen en dashboard schoon.', prijs: { auto: 'v.a. €50', suv: 'v.a. €70', bus: 'v.a. €90' }, tijd: '45 tot 60 minuten', afspraak: false },
     // Voor SUV en bus staat er op de huidige site geen prijs bij Brons en Zilver. Tot de eigenaar die geeft: op aanvraag.
-    brons:     { naam: 'Interieur basis', prijs: { auto: 'v.a. €90', suv: 'prijs op aanvraag', bus: 'prijs op aanvraag' }, tijd: '1,5 tot 2 uur', afspraak: true, vraag: 'laten doen met Brons, de handwas met interieur en wax' },
-    zilver:    { naam: 'Interieur grondig', prijs: { auto: 'v.a. €250', suv: 'prijs op aanvraag', bus: 'prijs op aanvraag' }, tijd: '2 tot 3 uur', afspraak: true, vraag: 'laten doen met Zilver, het grondige interieur' },
-    polijsten: { naam: 'Polijsten', prijs: 'prijs na bekijken', tijd: null, afspraak: true, vraag: 'laten bekijken voor polijsten' },
-    coating:   { naam: 'Keramische coating', prijs: 'prijs na bekijken', tijd: null, afspraak: true, vraag: 'laten bekijken voor een keramische coating' },
-    advies:    { naam: 'Weet ik nog niet', prijs: 'advies kost niets', tijd: null, afspraak: true }
+    brons:     { naam: 'Interieur basis', uitleg: 'De handwas, met de basis van het interieur, wax op de lak en zwarte banden.', prijs: { auto: 'v.a. €90', suv: 'prijs op aanvraag', bus: 'prijs op aanvraag' }, tijd: '1,5 tot 2 uur', afspraak: true, vraag: 'laten doen met Brons, de handwas met interieur en wax' },
+    zilver:    { naam: 'Interieur grondig', uitleg: 'De handwas, met een grondig interieur en diep gereinigde bekleding.', prijs: { auto: 'v.a. €250', suv: 'prijs op aanvraag', bus: 'prijs op aanvraag' }, tijd: '2 tot 3 uur', afspraak: true, vraag: 'laten doen met Zilver, het grondige interieur' },
+    polijsten: { naam: 'Polijsten', uitleg: 'Haalt kringen en fijne krasjes uit je lak. We kijken eerst samen, dan hoor je de prijs.', prijs: 'prijs na bekijken', tijd: null, afspraak: true, vraag: 'laten bekijken voor polijsten' },
+    coating:   { naam: 'Keramische coating', uitleg: 'Een beschermlaag op gepolijste lak. Vuil laat makkelijker los. We kijken eerst samen.', prijs: 'prijs na bekijken', tijd: null, afspraak: true, vraag: 'laten bekijken voor een keramische coating' },
+    advies:    { naam: 'Weet ik nog niet', uitleg: 'Stuur een paar foto’s. Dan zeggen we wat je auto nodig heeft.', prijs: 'advies kost niets', tijd: null, afspraak: true }
   }
 };
