@@ -6,7 +6,7 @@
   /* laktekening: begint vuil, wordt schoon zodra hij in beeld is of je kiest */
   lak.dataset.stand='vuil';
   function zet(s){st=s;lak.dataset.stand=s;[].forEach.call(D.querySelectorAll('.ziet button'),function(b){b.setAttribute('aria-pressed',b.dataset.stand===s)});knop.textContent=tekst[s]}
-  D.querySelector('.ziet').addEventListener('click',function(e){var b=e.target.closest('button');if(b)zet(b.dataset.stand)});
+  D.querySelector('.ziet').addEventListener('click',function(e){var b=e.target.closest('button');if(b){var y=b.getBoundingClientRect().top;zet(b.dataset.stand);form.kies(st);/* wat je aantikt blijft onder je duim */var v=b.getBoundingClientRect().top;if(v!==y)scrollBy({top:v-y,behavior:'instant'})}});
   knop.textContent=tekst.handwas;
   if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){setTimeout(function(){if(lak.dataset.stand==='vuil')lak.dataset.stand='handwas'},700);o.disconnect()}},{threshold:.6}).observe(lak);else lak.dataset.stand='handwas';
   knop.addEventListener('click',function(){form.kies(st);f.scrollIntoView({behavior:WG.rustig?'auto':'smooth',block:'center'});f.querySelector('[name=dienst]:checked').focus({preventScroll:true})});
