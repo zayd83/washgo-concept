@@ -10,7 +10,7 @@ h2{font-size:clamp(36px,4vw,64px)}
 @media (hover:hover){.rood:hover{background:var(--nachtrood)}.lijn:hover{background:rgba(23,23,20,.06)}.klein:hover{background:#000}}
 .knoppen{display:flex;flex-wrap:wrap;gap:12px}
 .tekstlink{display:inline-flex;align-items:center;min-height:44px;font-weight:640;text-underline-offset:.28em;text-decoration-thickness:1.5px}
-.stip{display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:#8d8c87;vertical-align:.06em}.stip:has(+.is-open){background:var(--led)}
+.stip{display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:#8d8c87;vertical-align:.06em}.stip:has(+.is-open){background:#17803f}
 
 .kop{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:32px;height:68px;padding-inline:var(--rand);background:#fff}
 .merk{display:grid;place-items:center;height:44px;margin-right:auto}.merk svg{fill:currentColor}
@@ -28,7 +28,7 @@ h2{font-size:clamp(36px,4vw,64px)}
 .boek{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}
 .fotos{position:relative;overflow:hidden;background:#b9c4cc;cursor:pointer;touch-action:pan-y;user-select:none}
 .fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 66%;visibility:hidden;-webkit-user-drag:none}
-.fotos img:nth-child(2){object-position:50% 34%}
+.fotos img:nth-child(2){object-position:50% 0}
 .fotos img.op,.fotos img.nieuw{visibility:visible}.fotos img.nieuw{z-index:2}
 .wisser{position:absolute;z-index:3;left:50%;bottom:-6%;width:16px;margin-left:-8px;height:150%;transform-origin:50% 100%;background:linear-gradient(90deg,#050505 0 3px,#1d1d1b 3px 9px,#4a4a46 9px 11px,#121211 11px);opacity:0;pointer-events:none}
 .wisser::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:54px;background:linear-gradient(270deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 30%,rgba(255,255,255,0))}
@@ -89,7 +89,7 @@ form[data-afspraak=ja] .als-was,form[data-afspraak=nee] .als-afspraak{display:no
 .adres h2{font-size:clamp(42px,5.4vw,88px)}
 .adresraster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;gap:48px clamp(40px,7vw,120px)}
 .adres .onder{margin:14px 0 4px;font-size:19px}.adres .staat{font-weight:640;margin-bottom:26px}
-.adres .stip{background:#fff;opacity:.6}.adres .stip:has(+.is-open){background:#fff;opacity:1}
+.adres .stip{background:#fff;opacity:.6}.adres .stip:has(+.is-open){background:#5fe08c;opacity:1}
 .adres .lijn{border-color:rgba(255,255,255,.65)}
 @media (hover:hover){.adres .lijn:hover{background:rgba(255,255,255,.12)}.wit:hover{background:var(--tegel)}}
 .adres figure img{width:100%}@media (min-width:900px){.adres figure img{height:100%;object-fit:cover;contain:size;object-position:50% 40%}}
@@ -168,3 +168,5 @@ dialog::backdrop{background:rgba(23,23,20,.5)}
 }
 
 .ziet [aria-pressed=true]::before{border-color:var(--rood);background:radial-gradient(circle,#fff 0 3px,var(--rood) 3.6px)}
+
+@media (min-width:1500px) and (min-aspect-ratio:7/4){.hero{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}}
