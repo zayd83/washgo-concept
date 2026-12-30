@@ -286,3 +286,6 @@ dialog{border:0;padding:0;color:var(--tekst);background:var(--zwart)}dialog::bac
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.vragen details::details-content{transition:none}}
 @media print{body::before,.kop,.onderbalk,.heldfoto{display:none}body{background:#fff;color:#000}}
 .spec+.klein{margin-top:20px}
+/* ons werk: twee groepen van drie */
+.werkgroep{margin-top:48px}.werkgroep+.werkgroep{margin-top:64px}.werkgroep .galerij{margin-top:26px}
+@media(max-width:640px){.werkgroep{margin-top:34px}.werkgroep+.werkgroep{margin-top:44px}.werkgroep .galerij{margin-top:20px}.galerij.trio li:first-child{grid-column:1/-1}}
