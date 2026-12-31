@@ -52,9 +52,9 @@ var WG=(typeof window!=='undefined'?window:globalThis).WG={
     {id:'glanslaag',naam:'Glanslaag',zeg:['een glanslaag'],prijs:30,wat:'Extra glans op de lak',waar:'buiten',in:'shine'},
     {id:'bandengel',naam:'Bandenverzorging, 4 banden',zeg:['bandenverzorging'],prijs:5,wat:'Met bandengel, voor een donkere glans',waar:'buiten',in:'shine'},
     {id:'motor',naam:'Motorruimte reinigen',zeg:['de motorruimte'],prijs:50,wat:'Kunststofdelen reinigen en verzorgen met behoud van de originele afwerking',waar:'buiten',in:'showroom'},
-    {id:'stickers',naam:'Stickers verwijderen',zeg:['stickers verwijderen'],prijs:60,per:'uur',wat:'Berekend per heel uur',waar:'buiten'},
+    {id:'stickers',naam:'Stickers verwijderen',zeg:['stickers verwijderen'],prijs:60,per:'uur',wat:'Uurtarief',waar:'buiten'},
     {id:'stoelen',naam:'Stoelen, stoffen bekleding',zeg:['alle stoffen bekleding diep reinigen'],prijs:150,wat:'Dieptereiniging en vlekbehandeling',waar:'binnen',in:'deep'},
-    {id:'stoel',naam:'Stoel afzonderlijk',zeg:['één stoel diep reinigen','stoelen diep reinigen'],prijs:40,per:'stoel',wat:'Per stoel, dieptereiniging',waar:'binnen',in:'deep'},
+    {id:'stoel',naam:'Dieptereiniging per stoel',zeg:['één stoel diep reinigen','stoelen diep reinigen'],prijs:40,per:'stoel',wat:'Voor stoffen bekleding',waar:'binnen',in:'deep'},
     {id:'mat',naam:'Dieptereiniging van vloermatten',zeg:['één vloermat diep reinigen','vloermatten diep reinigen'],prijs:15,per:'mat',wat:'Per mat, bij vlekken of hardnekkig vuil',waar:'binnen',in:'deep'},
     {id:'leer',naam:'Leerbehandeling',zeg:['een leerbehandeling'],prijs:130,wat:'Reiniging en verzorging',waar:'binnen'},
     {id:'alcantara',naam:'Alcantarabehandeling',zeg:['een alcantarabehandeling'],prijs:60,wat:'Voor het stuur van alcantara, zoals bij AMG en RS',waar:'binnen'},
@@ -64,7 +64,7 @@ var WG=(typeof window!=='undefined'?window:globalThis).WG={
   ],
   /* Los polijsten, per polijststap (Bilal, 30-12-2026) */
   polijststap:250,
-  toeslag:'ongeveer 25%',
+  toeslag:'25% of meer',
 
   /* Alleen op offerte. De eigenaar wil hier nog geen prijzen (25-12-2026) */
   offerte:{
