@@ -302,3 +302,6 @@ dialog{border:0;padding:0;color:var(--tekst);background:var(--zwart)}dialog::bac
 
 /* privacypagina: lucht boven de voet */
 .privacy{padding-bottom:88px}@media(max-width:700px){.privacy{padding-bottom:56px}}
+
+/* lange kop op de privacyverklaring past op smalle telefoons */
+@media(max-width:400px){.p-privacy .paginakop h1{font-size:clamp(30px,10.6vw,42px)}}

@@ -8,7 +8,7 @@ var WG=(typeof window!=='undefined'?window:globalThis).WG={
   telefoon:'+31639318851', telefoonTekst:'06 39 31 88 51',
   email:'poetsbedrijf.washgo@hotmail.com',
   adres:{straat:'Aelbrechtskade 12B',postcode:'3022 HK',plaats:'Rotterdam'},
-  bedrijf:{kvk:'42194604',btw:null,privacyAkkoord:false},
+  bedrijf:{kvk:'42194604',btw:'NL005572259B03',privacyAkkoord:true},
   tiktok:{naam:'@washandgo.nl',url:'https://www.tiktok.com/@washandgo.nl',volgers:'ruim 20.000',peil:'19 december 2026'},
   reviews:{url:'https://www.google.com/maps/search/?api=1&query=Wash+%26+Go+Aelbrechtskade+12B+Rotterdam',cijfer:'4,9',aantal:39,peil:'25 december 2026',
     /* Echte Google-reviews, letterlijk. (…) = ingekort. */
